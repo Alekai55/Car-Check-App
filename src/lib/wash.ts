@@ -1,5 +1,5 @@
-import type { NewWash, WashPlace, WashType } from '@/db/washes';
-import { fromIsoDate, parseDecimal, toIsoDate } from '@/lib/format';
+import type { NewWash, Wash, WashPlace, WashType } from '@/db/washes';
+import { decimalToInput, fromIsoDate, parseDecimal, toIsoDate } from '@/lib/format';
 
 export const WASH_TYPE_LABELS: Record<WashType, string> = {
   exterior: 'Exterior',
@@ -20,6 +20,25 @@ export type WashForm = {
   price: string;
   notes: string;
 };
+
+export const EMPTY_WASH_FORM = (): WashForm => ({
+  date: new Date(),
+  type: 'exterior',
+  place: 'tunnel',
+  price: '',
+  notes: '',
+});
+
+/** Stored wash -> editable form values. */
+export function washToForm(wash: Wash): WashForm {
+  return {
+    date: fromIsoDate(wash.date),
+    type: wash.type,
+    place: wash.place,
+    price: decimalToInput(wash.price),
+    notes: wash.notes ?? '',
+  };
+}
 
 export type WashValidation = { ok: true; wash: NewWash } | { ok: false; error: string };
 

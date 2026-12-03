@@ -5,6 +5,11 @@ export function parseDecimal(text: string): number | undefined {
   return Number(normalized);
 }
 
+/** Number back into an editable input with Spanish decimal comma: 35.5 -> '35,5'; null -> ''. */
+export function decimalToInput(value: number | null): string {
+  return value === null ? '' : String(value).replace('.', ',');
+}
+
 /** Local calendar date as 'YYYY-MM-DD' (not UTC, so late-night entries keep their day). */
 export function toIsoDate(date: Date): string {
   const y = date.getFullYear();

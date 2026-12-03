@@ -8,13 +8,17 @@ import { useTheme } from '@/hooks/use-theme';
 import { formatDate, formatEuro, formatKm, formatLiters, formatPricePerLiter } from '@/lib/format';
 import { refuelTotal } from '@/lib/refuel';
 
-type Props = { refuel: Refuel; onLongPress: () => void };
+type Props = { refuel: Refuel; onPress: () => void; onLongPress: () => void };
 
-export function RefuelCard({ refuel, onLongPress }: Props) {
+export function RefuelCard({ refuel, onPress, onLongPress }: Props) {
   const theme = useTheme();
 
   return (
-    <Pressable onLongPress={onLongPress} accessibilityHint="Mantén pulsado para eliminar">
+    <Pressable
+      onPress={onPress}
+      onLongPress={onLongPress}
+      accessibilityRole="button"
+      accessibilityHint="Toca para editar; mantén pulsado para eliminar">
       {({ pressed }) => (
         <GlassCard style={pressed && styles.pressed}>
           <View style={styles.row}>

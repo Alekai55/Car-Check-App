@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 2026-12-03
-**Fase:** plan inicial completo (vehículo, repostajes con estadísticas y lavados)
+**Fase:** repostajes y lavados editables
 
 ## Hecho
 - Idea definida y alcance de la versión 1 (`docs/VISION.md`)
@@ -16,6 +16,7 @@
 - Repostajes: lista con tarjetas de cristal, hoja modal "Nuevo repostaje" (fecha nativa, litros, €/L, km, depósito lleno, total en vivo), eliminar con pulsación larga. Si los km del repostaje superan los del coche, se actualizan.
 - Lavados: resumen "Último lavado hace N días", lista, hoja "Nuevo lavado" (fecha, tipo y lugar con selector segmentado nativo, precio y notas opcionales), eliminar con pulsación larga.
 - Estadísticas en Repostajes: consumo medio y del último tramo (L/100 km), precio medio del litro (ponderado por litros), gasto de este mes y media mensual desde el primer repostaje.
+- Editar repostajes y lavados: tocar una tarjeta abre el mismo formulario (`form.tsx`, con `?id=`) con los datos cargados y botón "Eliminar". Pulsación larga en la lista sigue eliminando.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK

@@ -49,7 +49,7 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Decisión:** el formulario se abre como hoja modal con Cancelar/Guardar en la cabecera. La fecha usa el `DatePicker` nativo de SwiftUI de `@expo/ui` (ya incluido en la plantilla).
 - **Descartado:** `@react-native-community/datetimepicker` (otra dependencia más para lo mismo).
 - **Detalle:** fechas guardadas como texto `YYYY-MM-DD` en hora local; números aceptan coma o punto decimal; el total se calcula (litros × €/L) y no se guarda. Al guardar un repostaje con más km que el coche, se actualizan los km del coche.
-- **Eliminar:** pulsación larga sobre la tarjeta con confirmación. Editar queda para más adelante.
+- **Eliminar:** pulsación larga sobre la tarjeta con confirmación, o botón "Eliminar" dentro de la edición.
 
 ## 2026-12-03 · Lavados
 - **Decisión:** tipo (Exterior/Interior/Completo) y lugar (Túnel/Boxes/A mano) como listas cerradas con el selector segmentado nativo de `@expo/ui`; precio y notas opcionales.
@@ -60,3 +60,8 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Consumo medio:** suma de litros de todos los tramos completos entre depósitos llenos ÷ suma de km × 100 (ponderado por km, no media de medias). Los repostajes se ordenan por km del cuentakilómetros, no por fecha. Los parciales anteriores al primer depósito lleno se ignoran.
 - **Precio medio:** ponderado por litros (gasto total ÷ litros totales).
 - **Gasto medio mensual:** gasto total en combustible ÷ meses naturales desde el mes del primer repostaje hasta el actual, ambos incluidos. Los lavados no cuentan (por ahora).
+
+## 2026-12-03 · Editar con el mismo formulario
+- **Decisión:** una sola pantalla `form.tsx` por sección para crear y editar; si recibe `?id=` carga el registro y guarda con `UPDATE`.
+- **Motivo:** no duplicar formularios ni validaciones.
+- **Detalle:** editar un repostaje con más km que el coche también actualiza los km del coche; nunca los baja.

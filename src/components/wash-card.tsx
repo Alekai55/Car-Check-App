@@ -8,13 +8,17 @@ import { useTheme } from '@/hooks/use-theme';
 import { formatDate, formatEuro } from '@/lib/format';
 import { WASH_PLACE_LABELS, WASH_TYPE_LABELS } from '@/lib/wash';
 
-type Props = { wash: Wash; onLongPress: () => void };
+type Props = { wash: Wash; onPress: () => void; onLongPress: () => void };
 
-export function WashCard({ wash, onLongPress }: Props) {
+export function WashCard({ wash, onPress, onLongPress }: Props) {
   const theme = useTheme();
 
   return (
-    <Pressable onLongPress={onLongPress} accessibilityHint="Mantén pulsado para eliminar">
+    <Pressable
+      onPress={onPress}
+      onLongPress={onLongPress}
+      accessibilityRole="button"
+      accessibilityHint="Toca para editar; mantén pulsado para eliminar">
       {({ pressed }) => (
         <GlassCard style={pressed && styles.pressed}>
           <View style={styles.row}>

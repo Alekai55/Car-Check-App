@@ -5,7 +5,7 @@ import { TabStack } from '@/components/tab-stack';
 export default function Layout() {
   return (
     <TabStack title="Lavados">
-      <Stack.Screen name="new" options={{ title: 'Nuevo lavado', presentation: 'modal' }} />
+      <Stack.Screen name="form" options={{ title: 'Lavado', presentation: 'modal' }} />
     </TabStack>
   );
 }

@@ -38,7 +38,7 @@ export default function RefuelsScreen() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <HeaderButton icon="plus" accessibilityLabel="Añadir repostaje" onPress={() => router.push('/refuels/new')} />
+            <HeaderButton icon="plus" accessibilityLabel="Añadir repostaje" onPress={() => router.push('/refuels/form')} />
           ),
         }}
       />
@@ -54,7 +54,12 @@ export default function RefuelsScreen() {
         <>
           <RefuelStats refuels={refuels} />
           {refuels.map((refuel) => (
-            <RefuelCard key={refuel.id} refuel={refuel} onLongPress={() => confirmDelete(refuel)} />
+            <RefuelCard
+              key={refuel.id}
+              refuel={refuel}
+              onPress={() => router.push({ pathname: '/refuels/form', params: { id: refuel.id } })}
+              onLongPress={() => confirmDelete(refuel)}
+            />
           ))}
         </>
       )}

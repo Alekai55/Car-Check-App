@@ -41,7 +41,7 @@ export default function WashesScreen() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <HeaderButton icon="plus" accessibilityLabel="Añadir lavado" onPress={() => router.push('/washes/new')} />
+            <HeaderButton icon="plus" accessibilityLabel="Añadir lavado" onPress={() => router.push('/washes/form')} />
           ),
         }}
       />
@@ -64,7 +64,12 @@ export default function WashesScreen() {
             </ThemedText>
           </GlassCard>
           {washes.map((wash) => (
-            <WashCard key={wash.id} wash={wash} onLongPress={() => confirmDelete(wash)} />
+            <WashCard
+              key={wash.id}
+              wash={wash}
+              onPress={() => router.push({ pathname: '/washes/form', params: { id: wash.id } })}
+              onLongPress={() => confirmDelete(wash)}
+            />
           ))}
         </>
       )}

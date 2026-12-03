@@ -1,5 +1,5 @@
-import type { NewRefuel } from '@/db/refuels';
-import { parseDecimal, toIsoDate } from '@/lib/format';
+import type { NewRefuel, Refuel } from '@/db/refuels';
+import { decimalToInput, fromIsoDate, parseDecimal, toIsoDate } from '@/lib/format';
 import { parseKm } from '@/lib/vehicle';
 
 export type RefuelForm = {
@@ -9,6 +9,25 @@ export type RefuelForm = {
   odometerKm: string;
   isFullTank: boolean;
 };
+
+export const EMPTY_REFUEL_FORM = (): RefuelForm => ({
+  date: new Date(),
+  liters: '',
+  pricePerLiter: '',
+  odometerKm: '',
+  isFullTank: true,
+});
+
+/** Stored refuel -> editable form values. */
+export function refuelToForm(refuel: Refuel): RefuelForm {
+  return {
+    date: fromIsoDate(refuel.date),
+    liters: decimalToInput(refuel.liters),
+    pricePerLiter: decimalToInput(refuel.pricePerLiter),
+    odometerKm: String(refuel.odometerKm),
+    isFullTank: refuel.isFullTank,
+  };
+}
 
 export type RefuelValidation = { ok: true; refuel: NewRefuel } | { ok: false; error: string };
 
