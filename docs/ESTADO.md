@@ -17,6 +17,7 @@
 - Lavados: resumen "Último lavado hace N días", lista, hoja "Nuevo lavado" (fecha, tipo y lugar con selector segmentado nativo, precio y notas opcionales), eliminar con pulsación larga.
 - Estadísticas en Repostajes: consumo medio y del último tramo (L/100 km), precio medio del litro (ponderado por litros), gasto de este mes y media mensual desde el primer repostaje.
 - Editar repostajes y lavados: tocar una tarjeta abre el mismo formulario (`form.tsx`, con `?id=`) con los datos cargados y botón "Eliminar". Pulsación larga en la lista sigue eliminando.
+- Copia de seguridad en Ajustes: exportar a `.json` (menú Compartir) e importar (reemplaza todo)
 - Publicada con EAS Update (rama `preview`, `npm run publish:ios`) para abrirla en Expo Go sin el PC
 - Botones de cabecera nativos (`UIBarButtonItem`) y botón "Añadir" dentro de cada lista.
 
@@ -41,8 +42,7 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 6. ✅ Consumo medio y gasto mensual (funciones en `src/lib/stats.ts`)
 
 ## Siguientes hitos (después)
-0. Exportar/importar datos (JSON) para poder migrar sin perder nada.
-0. App instalable: web app en Vercel (PWA) o app nativa con Apple Developer. Ver `DECISIONES.md`.
+1. App instalable: web app en Vercel (PWA) o app nativa con Apple Developer. Ver `DECISIONES.md`.
 1. Mantenimiento: aceite y neumáticos.
 2. Seguro con aviso de renovación.
 3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).

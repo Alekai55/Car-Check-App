@@ -4,6 +4,7 @@ import { SymbolView } from 'expo-symbols';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { BackupSection } from '@/components/backup-section';
 import { FormField } from '@/components/form-field';
 import { GlassCard } from '@/components/glass-card';
 import { PrimaryButton } from '@/components/primary-button';
@@ -28,15 +29,15 @@ export default function SettingsScreen() {
   const [form, setForm] = useState<VehicleForm>(EMPTY_FORM);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
 
+  const load = useCallback(() => {
+    getVehicle(db).then((vehicle) => {
+      setSaved(vehicle);
+      if (vehicle) setForm(toForm(vehicle));
+    });
+  }, [db]);
+
   // Reload on focus: a new refuel may have moved the odometer forward.
-  useFocusEffect(
-    useCallback(() => {
-      getVehicle(db).then((vehicle) => {
-        setSaved(vehicle);
-        if (vehicle) setForm(toForm(vehicle));
-      });
-    }, [db]),
-  );
+  useFocusEffect(load);
 
   const update = (field: keyof VehicleForm) => (text: string) => {
     setForm((current) => ({ ...current, [field]: text }));
@@ -96,6 +97,8 @@ export default function SettingsScreen() {
           {message.text}
         </ThemedText>
       )}
+
+      <BackupSection onImported={load} />
     </Screen>
   );
 }

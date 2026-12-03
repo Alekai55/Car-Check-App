@@ -82,3 +82,9 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Opción en estudio:** exportar a web con Expo y alojar en Vercel (gratis), instalando como PWA desde Safari. Implica sustituir los componentes nativos de SwiftUI (`@expo/ui`) y las pestañas nativas por equivalentes web con efecto cristal, y comprobar `expo-sqlite` en web.
 - **Alternativa:** cuenta Apple Developer (99 €/año) + EAS Build para app nativa real.
 - **Antes de migrar:** añadir exportar/importar datos para no perder lo registrado en Expo Go.
+
+## 2026-12-03 · Exportar/importar datos (JSON)
+- **Decisión:** en Ajustes, "Exportar datos" crea `car-check-AAAA-MM-DD.json` y abre el menú Compartir de iOS (guardar en Archivos/iCloud Drive, AirDrop…). "Importar copia" abre el selector de archivos y **reemplaza todos los datos** tras confirmar, en una sola transacción.
+- **Dependencias:** `expo-sharing` (menú Compartir) y `expo-file-system` (escribir el archivo y elegirlo con `File.pickFileAsync`). Oficiales de Expo, incluidas en Expo Go, sin red.
+- **Descartado:** `expo-document-picker` (`expo-file-system` ya trae selector); copiar/pegar texto (frágil con muchos datos).
+- **Formato:** `{ app: "car-check", version: 1, exportedAt, vehicle, refuels[], washes[] }` sin ids. Validación en `src/lib/backup.ts`: si un solo registro es inválido, no se importa nada.
