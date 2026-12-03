@@ -23,6 +23,7 @@ Lee `docs/ESTADO.md` al empezar cada sesión y actualízalo al terminar.
 - `npx expo start`: arranca el servidor de desarrollo (escanear el QR con Expo Go)
 - `npx tsc --noEmit`: comprobar tipos
 - `npx expo lint`: revisar el código
+- `npm run publish:ios`: publica la versión actual con EAS Update (rama `preview`) para abrirla en Expo Go sin el PC
 - `npx expo install <paquete>`: añadir dependencias (versión compatible con el SDK). Ver `AGENTS.md`.
 
 ## Reglas de trabajo

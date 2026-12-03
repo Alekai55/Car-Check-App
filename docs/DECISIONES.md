@@ -70,3 +70,15 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Problema:** en el iPhone (iOS 27) no se podían añadir repostajes ni lavados: el botón "+" hecho con un `Pressable` dentro de `headerRight` no respondía bien dentro de la barra de cristal.
 - **Decisión:** usar `unstable_headerLeftItems` / `unstable_headerRightItems` (botones `UIBarButtonItem` nativos, helpers en `src/components/header-items.ts`) para "+", "Cancelar" y "Guardar". Además, un botón "Añadir" visible dentro de cada lista.
 - **Riesgo:** la API es "unstable" en Expo Router; revisar al actualizar el SDK.
+
+## 2026-12-03 · EAS Update para usar la app sin el PC (provisional)
+- **Decisión:** proyecto vinculado a expo.dev (`@alekai/car-check`) y publicado con EAS Update en la rama `preview` (`npm run publish:ios`). Se abre en Expo Go sin `npx expo start`.
+- **Motivo:** poder usar y probar la app de verdad mientras se decide la instalación definitiva.
+- **Privacidad:** a Expo se sube solo el código de la app; los datos siguen en el iPhone.
+- **Limitación:** los datos viven dentro de Expo Go; no se trasladan solos a otra instalación.
+
+## 2026-12-03 · Objetivo: app instalable propia (web app)
+- **Deseo del usuario:** tener su propia app instalada que guarde los datos de forma fiable, aunque no sea nativa (vale una web añadida a la pantalla de inicio).
+- **Opción en estudio:** exportar a web con Expo y alojar en Vercel (gratis), instalando como PWA desde Safari. Implica sustituir los componentes nativos de SwiftUI (`@expo/ui`) y las pestañas nativas por equivalentes web con efecto cristal, y comprobar `expo-sqlite` en web.
+- **Alternativa:** cuenta Apple Developer (99 €/año) + EAS Build para app nativa real.
+- **Antes de migrar:** añadir exportar/importar datos para no perder lo registrado en Expo Go.
