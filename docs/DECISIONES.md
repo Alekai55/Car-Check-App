@@ -38,3 +38,9 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 ## 2026-12-03 · Plantilla SDK 58 con rutas en `src/app/`
 - **Decisión:** mantener la estructura de `create-expo-app` (pantallas en `src/app/`) en lugar de `app/` en la raíz.
 - **Motivo:** es la convención actual de la plantilla; todo el código queda bajo `src/`.
+
+## 2026-12-03 · Migraciones con `PRAGMA user_version`
+- **Decisión:** el esquema se crea y actualiza con una lista de migraciones en `src/db/migrations.ts`, numeradas con `user_version` de SQLite. Una migración ya publicada no se edita; se añade otra al final.
+- **Motivo:** poder añadir tablas (repostajes, lavados…) sin perder los datos ya guardados en el iPhone.
+- **Descartado:** un ORM como Drizzle (más dependencias para un esquema pequeño).
+- **Detalle:** un solo vehículo con `id = 1`, creado en la primera migración con los datos del Daewoo Lacetti.

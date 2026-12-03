@@ -1,0 +1,35 @@
+import type { SQLiteDatabase } from 'expo-sqlite';
+
+/**
+ * Schema migrations, tracked with SQLite's `user_version`.
+ * Never edit a migration that has shipped: add a new one at the end.
+ */
+const MIGRATIONS: ((db: SQLiteDatabase) => Promise<void>)[] = [
+  // v1: single vehicle
+  async (db) => {
+    await db.execAsync(`
+      CREATE TABLE vehicle (
+        id INTEGER PRIMARY KEY NOT NULL,
+        plate TEXT NOT NULL,
+        model TEXT NOT NULL,
+        current_km INTEGER
+      );
+    `);
+    await db.runAsync('INSERT INTO vehicle (id, plate, model, current_km) VALUES (1, ?, ?, NULL)', '8008CSK', 'Daewoo Lacetti');
+  },
+];
+
+export async function migrateDbIfNeeded(db: SQLiteDatabase) {
+  await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+
+  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  let version = row?.user_version ?? 0;
+
+  while (version < MIGRATIONS.length) {
+    await db.withTransactionAsync(async () => {
+      await MIGRATIONS[version](db);
+      await db.execAsync(`PRAGMA user_version = ${version + 1}`);
+    });
+    version += 1;
+  }
+}

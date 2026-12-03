@@ -11,6 +11,7 @@ export const Colors = {
     backgroundSelected: '#D9EEDF',
     tint: '#1F8A4C',
     tintSoft: 'rgba(31, 138, 76, 0.14)',
+    danger: '#C62828',
   },
   dark: {
     text: '#E9F7EE',
@@ -20,6 +21,7 @@ export const Colors = {
     backgroundSelected: '#173A27',
     tint: '#4ADE80',
     tintSoft: 'rgba(74, 222, 128, 0.16)',
+    danger: '#FF6B6B',
   },
 } as const;
 

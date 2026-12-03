@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 2026-12-03
-**Fase:** navegación y estética listas (pantallas vacías)
+**Fase:** vehículo guardado en SQLite (Ajustes funcional)
 
 ## Hecho
 - Idea definida y alcance de la versión 1 (`docs/VISION.md`)
@@ -11,6 +11,8 @@
 - `CLAUDE.md` y `docs/` dentro del repositorio
 - Pestañas nativas Repostajes · Lavados · Ajustes con iconos SF Symbols, títulos grandes y tarjetas `GlassCard` (`src/components/glass-card.tsx`)
 - Quitados los ejemplos y archivos web de la plantilla; añadido ESLint (`npx expo lint`)
+- Base de datos `car-check.db` con migraciones por `user_version` (`src/db/migrations.ts`); vehículo inicial Daewoo Lacetti 8008CSK
+- Ajustes: editar modelo, matrícula y km (validación en `src/lib/vehicle.ts`)
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
@@ -27,7 +29,7 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 ## Plan de menos a más (un commit por paso)
 1. ✅ Proyecto Expo, documentos movidos y nombre cambiado
 2. ✅ Pestañas con Liquid Glass y paleta verde (pantallas vacías)
-3. Vehículo en SQLite y pantalla de Ajustes
+3. ✅ Vehículo en SQLite y pantalla de Ajustes
 4. Repostajes: tabla, formulario y lista que se conserva al cerrar la app
 5. Lavados: tabla, formulario y lista
 6. Consumo medio y gasto mensual (funciones en `src/lib/`)
