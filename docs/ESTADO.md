@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 2026-12-03
-**Fase:** repostajes funcionando (añadir, listar, eliminar)
+**Fase:** primera entrega completa (vehículo, repostajes y lavados)
 
 ## Hecho
 - Idea definida y alcance de la versión 1 (`docs/VISION.md`)
@@ -14,11 +14,12 @@
 - Base de datos `car-check.db` con migraciones por `user_version` (`src/db/migrations.ts`); vehículo inicial Daewoo Lacetti 8008CSK
 - Ajustes: editar modelo, matrícula y km (validación en `src/lib/vehicle.ts`)
 - Repostajes: lista con tarjetas de cristal, hoja modal "Nuevo repostaje" (fecha nativa, litros, €/L, km, depósito lleno, total en vivo), eliminar con pulsación larga. Si los km del repostaje superan los del coche, se actualizan.
+- Lavados: resumen "Último lavado hace N días", lista, hoja "Nuevo lavado" (fecha, tipo y lugar con selector segmentado nativo, precio y notas opcionales), eliminar con pulsación larga.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
 - **refuel:** id, date, liters, price_per_liter, odometer_km, is_full_tank
-- **wash:** id, date, type (exterior, interior, full), price, place, notes
+- **wash:** id, date, type (exterior, interior, full), place (tunnel, self_service, hand), price (opcional), notes (opcional)
 - **maintenance:** id, date, type, odometer_km, notes, cost
 - **document:** id, type (insurance, itv...), expires_on, notes
 
@@ -32,7 +33,7 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 2. ✅ Pestañas con Liquid Glass y paleta verde (pantallas vacías)
 3. ✅ Vehículo en SQLite y pantalla de Ajustes
 4. ✅ Repostajes: tabla, formulario y lista que se conserva al cerrar la app
-5. Lavados: tabla, formulario y lista
+5. ✅ Lavados: tabla, formulario y lista
 6. Consumo medio y gasto mensual (funciones en `src/lib/`)
 
 ## Siguientes hitos (después)

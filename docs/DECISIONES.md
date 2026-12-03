@@ -50,3 +50,8 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Descartado:** `@react-native-community/datetimepicker` (otra dependencia más para lo mismo).
 - **Detalle:** fechas guardadas como texto `YYYY-MM-DD` en hora local; números aceptan coma o punto decimal; el total se calcula (litros × €/L) y no se guarda. Al guardar un repostaje con más km que el coche, se actualizan los km del coche.
 - **Eliminar:** pulsación larga sobre la tarjeta con confirmación. Editar queda para más adelante.
+
+## 2026-12-03 · Lavados
+- **Decisión:** tipo (Exterior/Interior/Completo) y lugar (Túnel/Boxes/A mano) como listas cerradas con el selector segmentado nativo de `@expo/ui`; precio y notas opcionales.
+- **Motivo:** registrar un lavado con dos toques; las listas cerradas permiten estadísticas más adelante.
+- **Detalle:** se guardan claves en inglés (`full`, `self_service`…) y las etiquetas en español viven en `src/lib/wash.ts`. Fila de fecha común en `src/components/date-field.tsx`.

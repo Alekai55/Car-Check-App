@@ -1,10 +1,9 @@
-import { DatePicker, Host } from '@expo/ui/swift-ui';
-import { labelsHidden, tint } from '@expo/ui/swift-ui/modifiers';
 import { router, Stack } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
 
+import { DateField } from '@/components/date-field';
 import { FormField } from '@/components/form-field';
 import { GlassCard } from '@/components/glass-card';
 import { HeaderButton } from '@/components/header-button';
@@ -61,18 +60,7 @@ export default function NewRefuelScreen() {
       />
 
       <GlassCard style={styles.form}>
-        <View style={[styles.row, styles.separator, { borderBottomColor: theme.backgroundSelected }]}>
-          <ThemedText>Fecha</ThemedText>
-          <Host matchContents>
-            <DatePicker
-              selection={form.date}
-              range={{ end: new Date() }}
-              displayedComponents={['date']}
-              onDateChange={(date) => set('date', date)}
-              modifiers={[labelsHidden(), tint(theme.tint)]}
-            />
-          </Host>
-        </View>
+        <DateField value={form.date} onChange={(date) => set('date', date)} />
         <FormField
           label="Litros"
           value={form.liters}
@@ -121,9 +109,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: Spacing.two,
-  },
-  separator: {
-    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   totalCard: {
     flexDirection: 'row',

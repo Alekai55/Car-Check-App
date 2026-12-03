@@ -32,6 +32,21 @@ const MIGRATIONS: ((db: SQLiteDatabase) => Promise<void>)[] = [
       CREATE INDEX refuel_date ON refuel (date DESC, odometer_km DESC);
     `);
   },
+  // v3: washes. type: exterior | interior | full; place: tunnel | self_service | hand
+  async (db) => {
+    await db.execAsync(`
+      CREATE TABLE wash (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        date TEXT NOT NULL,
+        type TEXT NOT NULL,
+        place TEXT NOT NULL,
+        price REAL,
+        notes TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+      CREATE INDEX wash_date ON wash (date DESC);
+    `);
+  },
 ];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {

@@ -1,14 +1,84 @@
+import { router, Stack, useFocusEffect } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import { SymbolView } from 'expo-symbols';
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
+
 import { EmptyState } from '@/components/empty-state';
+import { GlassCard } from '@/components/glass-card';
+import { HeaderButton } from '@/components/header-button';
 import { Screen } from '@/components/screen';
+import { ThemedText } from '@/components/themed-text';
+import { WashCard } from '@/components/wash-card';
+import { Spacing } from '@/constants/theme';
+import { deleteWash, listWashes, type Wash } from '@/db/washes';
+import { useTheme } from '@/hooks/use-theme';
+import { formatDate } from '@/lib/format';
+import { daysSince, formatDaysAgo } from '@/lib/wash';
 
 export default function WashesScreen() {
+  const db = useSQLiteContext();
+  const theme = useTheme();
+  const [washes, setWashes] = useState<Wash[] | null>(null);
+
+  const load = useCallback(() => {
+    listWashes(db).then(setWashes);
+  }, [db]);
+
+  useFocusEffect(load);
+
+  const confirmDelete = (wash: Wash) => {
+    Alert.alert('Eliminar lavado', `¿Eliminar el lavado del ${formatDate(wash.date)}?`, [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Eliminar', style: 'destructive', onPress: () => deleteWash(db, wash.id).then(load) },
+    ]);
+  };
+
+  const last = washes?.[0];
+
   return (
     <Screen>
-      <EmptyState
-        icon="drop.fill"
-        title="Sin lavados"
-        message="Aquí aparecerán los días que lavas el coche."
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <HeaderButton icon="plus" accessibilityLabel="Añadir lavado" onPress={() => router.push('/washes/new')} />
+          ),
+        }}
       />
+      {washes === null ? (
+        <ActivityIndicator />
+      ) : !last ? (
+        <EmptyState icon="drop.fill" title="Sin lavados" message="Pulsa + para apuntar el día que lavas el coche." />
+      ) : (
+        <>
+          <GlassCard style={styles.summary}>
+            <SymbolView name="sparkles" size={32} tintColor={theme.tint} />
+            <View style={styles.summaryText}>
+              <ThemedText type="small" themeColor="textSecondary">
+                Último lavado
+              </ThemedText>
+              <ThemedText type="subtitle">{formatDaysAgo(daysSince(last.date))}</ThemedText>
+            </View>
+            <ThemedText themeColor="textSecondary">
+              {washes.length} {washes.length === 1 ? 'lavado' : 'lavados'}
+            </ThemedText>
+          </GlassCard>
+          {washes.map((wash) => (
+            <WashCard key={wash.id} wash={wash} onLongPress={() => confirmDelete(wash)} />
+          ))}
+        </>
+      )}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  summary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+  },
+  summaryText: {
+    flex: 1,
+  },
+});
