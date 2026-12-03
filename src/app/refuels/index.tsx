@@ -6,6 +6,7 @@ import { ActivityIndicator, Alert } from 'react-native';
 import { EmptyState } from '@/components/empty-state';
 import { HeaderButton } from '@/components/header-button';
 import { RefuelCard } from '@/components/refuel-card';
+import { RefuelStats } from '@/components/refuel-stats';
 import { Screen } from '@/components/screen';
 import { deleteRefuel, listRefuels, type Refuel } from '@/db/refuels';
 import { formatDate } from '@/lib/format';
@@ -50,9 +51,12 @@ export default function RefuelsScreen() {
           message="Pulsa + para apuntar el primero: fecha, litros, precio y kilómetros."
         />
       ) : (
-        refuels.map((refuel) => (
-          <RefuelCard key={refuel.id} refuel={refuel} onLongPress={() => confirmDelete(refuel)} />
-        ))
+        <>
+          <RefuelStats refuels={refuels} />
+          {refuels.map((refuel) => (
+            <RefuelCard key={refuel.id} refuel={refuel} onLongPress={() => confirmDelete(refuel)} />
+          ))}
+        </>
       )}
     </Screen>
   );

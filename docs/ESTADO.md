@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 2026-12-03
-**Fase:** primera entrega completa (vehículo, repostajes y lavados)
+**Fase:** plan inicial completo (vehículo, repostajes con estadísticas y lavados)
 
 ## Hecho
 - Idea definida y alcance de la versión 1 (`docs/VISION.md`)
@@ -15,6 +15,7 @@
 - Ajustes: editar modelo, matrícula y km (validación en `src/lib/vehicle.ts`)
 - Repostajes: lista con tarjetas de cristal, hoja modal "Nuevo repostaje" (fecha nativa, litros, €/L, km, depósito lleno, total en vivo), eliminar con pulsación larga. Si los km del repostaje superan los del coche, se actualizan.
 - Lavados: resumen "Último lavado hace N días", lista, hoja "Nuevo lavado" (fecha, tipo y lugar con selector segmentado nativo, precio y notas opcionales), eliminar con pulsación larga.
+- Estadísticas en Repostajes: consumo medio y del último tramo (L/100 km), precio medio del litro (ponderado por litros), gasto de este mes y media mensual desde el primer repostaje.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
@@ -34,7 +35,7 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 3. ✅ Vehículo en SQLite y pantalla de Ajustes
 4. ✅ Repostajes: tabla, formulario y lista que se conserva al cerrar la app
 5. ✅ Lavados: tabla, formulario y lista
-6. Consumo medio y gasto mensual (funciones en `src/lib/`)
+6. ✅ Consumo medio y gasto mensual (funciones en `src/lib/stats.ts`)
 
 ## Siguientes hitos (después)
 1. Mantenimiento: aceite y neumáticos.

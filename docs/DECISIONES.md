@@ -55,3 +55,8 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Decisión:** tipo (Exterior/Interior/Completo) y lugar (Túnel/Boxes/A mano) como listas cerradas con el selector segmentado nativo de `@expo/ui`; precio y notas opcionales.
 - **Motivo:** registrar un lavado con dos toques; las listas cerradas permiten estadísticas más adelante.
 - **Detalle:** se guardan claves en inglés (`full`, `self_service`…) y las etiquetas en español viven en `src/lib/wash.ts`. Fila de fecha común en `src/components/date-field.tsx`.
+
+## 2026-12-03 · Estadísticas de repostajes
+- **Consumo medio:** suma de litros de todos los tramos completos entre depósitos llenos ÷ suma de km × 100 (ponderado por km, no media de medias). Los repostajes se ordenan por km del cuentakilómetros, no por fecha. Los parciales anteriores al primer depósito lleno se ignoran.
+- **Precio medio:** ponderado por litros (gasto total ÷ litros totales).
+- **Gasto medio mensual:** gasto total en combustible ÷ meses naturales desde el mes del primer repostaje hasta el actual, ambos incluidos. Los lavados no cuentan (por ahora).
