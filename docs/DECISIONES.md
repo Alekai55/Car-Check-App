@@ -1,0 +1,40 @@
+# Decisiones técnicas
+
+Formato: fecha, decisión, motivo, alternativas descartadas.
+
+## 2026-11-30 · Expo + TypeScript
+- **Decisión:** usar Expo (React Native) con TypeScript.
+- **Motivo:** una sola base de código para Android e iOS, y se puede probar en el iPhone desde Windows con Expo Go.
+- **Descartado:** PWA (más simple, pero con menos acceso a notificaciones en iOS); desarrollo nativo por separado (el doble de trabajo).
+
+## 2026-11-30 · Datos locales con SQLite
+- **Decisión:** guardar todo en `expo-sqlite`, sin servidor ni cuenta.
+- **Motivo:** uso personal, máxima privacidad y cero coste.
+- **Descartado:** backend en la nube (complejidad innecesaria en la versión 1).
+- **Consecuencia:** si se pierde el móvil se pierden los datos. Se añadirá exportación o copia de seguridad más adelante.
+
+## 2026-11-30 · Cálculo del consumo por depósito lleno
+- **Decisión:** el consumo (L/100 km) se calcula entre dos repostajes marcados como "depósito lleno": litros repostados en el segundo, divididos por los km recorridos entre ambos, por 100.
+- **Motivo:** es el método fiable; sin marcar el depósito lleno el cálculo sale distorsionado.
+- **Detalle:** los repostajes parciales intermedios se suman a los litros del tramo.
+
+## 2026-11-30 · Avisos con notificaciones locales
+- **Decisión:** avisar de renovaciones con `expo-notifications` programadas en el dispositivo.
+- **Motivo:** no requiere servidor.
+- **Pendiente:** comprobar el comportamiento en iOS y Android al reiniciar el móvil.
+
+## 2026-12-03 · Nombre: Car-Check
+- **Decisión:** la app se llama Car-Check (antes "Mi Coche", provisional).
+
+## 2026-12-03 · Primero solo iOS
+- **Decisión:** desarrollar y probar solo en iPhone (iOS 27). Android se adapta más adelante.
+- **Motivo:** el uso diario será en el iPhone personal.
+
+## 2026-12-03 · Estética Liquid Glass y tonos verdes
+- **Decisión:** pestañas nativas de Expo Router (`expo-router/native-tabs`), que en iOS 26+ ya usan Liquid Glass, y superficies con `expo-glass-effect`. Paleta verde.
+- **Motivo:** aspecto nativo de iOS actual, sin librerías de terceros (ambos vienen en la plantilla del SDK 58).
+- **Descartado:** imitar el cristal con `expo-blur` (solo haría falta para Android).
+
+## 2026-12-03 · Plantilla SDK 58 con rutas en `src/app/`
+- **Decisión:** mantener la estructura de `create-expo-app` (pantallas en `src/app/`) en lugar de `app/` en la raíz.
+- **Motivo:** es la convención actual de la plantilla; todo el código queda bajo `src/`.

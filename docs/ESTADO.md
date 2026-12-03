@@ -1,0 +1,43 @@
+# Estado del proyecto
+
+**Última actualización:** 2026-12-03
+**Fase:** proyecto Expo creado (plantilla SDK 58, sin funcionalidad propia todavía)
+
+## Hecho
+- Idea definida y alcance de la versión 1 (`docs/VISION.md`)
+- Stack decidido (`docs/DECISIONES.md`)
+- Nombre definitivo: **Car-Check** (repositorio `Alekai55/Car-Check-App`)
+- Proyecto Expo creado con `create-expo-app` (SDK 58, rutas en `src/app/`)
+- `CLAUDE.md` y `docs/` dentro del repositorio
+
+## Modelo de datos (borrador)
+- **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
+- **refuel:** id, date, liters, price_per_liter, odometer_km, is_full_tank
+- **wash:** id, date, type (exterior, interior, full), price, place, notes
+- **maintenance:** id, date, type, odometer_km, notes, cost
+- **document:** id, type (insurance, itv...), expires_on, notes
+
+## Pantallas (primera entrega)
+Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
+- Repostajes y Lavados: una lista y un botón "+" que abre un formulario rápido.
+- Ajustes: datos del vehículo.
+
+## Plan de menos a más (un commit por paso)
+1. ✅ Proyecto Expo, documentos movidos y nombre cambiado
+2. Pestañas con Liquid Glass y paleta verde (pantallas vacías)
+3. Vehículo en SQLite y pantalla de Ajustes
+4. Repostajes: tabla, formulario y lista que se conserva al cerrar la app
+5. Lavados: tabla, formulario y lista
+6. Consumo medio y gasto mensual (funciones en `src/lib/`)
+
+## Siguientes hitos (después)
+1. Mantenimiento: aceite y neumáticos.
+2. Seguro con aviso de renovación.
+3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
+4. Adaptar a Android.
+
+## Bloqueos y dudas
+- Decidir si se paga la cuenta de Apple Developer (99 €/año). Hace falta para instalar la app en el iPhone sin Expo Go.
+
+## Al cerrar cada sesión
+Actualizar este archivo (hecho, siguiente paso) y anotar en `DECISIONES.md` lo que se haya decidido.
