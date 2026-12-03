@@ -6,7 +6,8 @@ import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/empty-state';
 import { GlassCard } from '@/components/glass-card';
-import { HeaderButton } from '@/components/header-button';
+import { iconItem } from '@/components/header-items';
+import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { WashCard } from '@/components/wash-card';
@@ -36,21 +37,25 @@ export default function WashesScreen() {
 
   const last = washes?.[0];
 
+  const add = () => router.push('/washes/form');
+
   return (
     <Screen>
       <Stack.Screen
         options={{
-          headerRight: () => (
-            <HeaderButton icon="plus" accessibilityLabel="Añadir lavado" onPress={() => router.push('/washes/form')} />
-          ),
+          unstable_headerRightItems: () => [iconItem('Añadir lavado', 'plus', add)],
         }}
       />
       {washes === null ? (
         <ActivityIndicator />
       ) : !last ? (
-        <EmptyState icon="drop.fill" title="Sin lavados" message="Pulsa + para apuntar el día que lavas el coche." />
+        <>
+          <EmptyState icon="drop.fill" title="Sin lavados" message="Apunta el día que lavas el coche." />
+          <PrimaryButton title="Añadir lavado" onPress={add} />
+        </>
       ) : (
         <>
+          <PrimaryButton title="Añadir lavado" onPress={add} />
           <GlassCard style={styles.summary}>
             <SymbolView name="sparkles" size={32} tintColor={theme.tint} />
             <View style={styles.summaryText}>

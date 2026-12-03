@@ -6,7 +6,7 @@ import { ActivityIndicator, Alert, StyleSheet } from 'react-native';
 import { DateField } from '@/components/date-field';
 import { FormField } from '@/components/form-field';
 import { GlassCard } from '@/components/glass-card';
-import { HeaderButton } from '@/components/header-button';
+import { textItem } from '@/components/header-items';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
 import { SegmentedField } from '@/components/segmented-field';
@@ -74,10 +74,8 @@ export default function WashFormScreen() {
       <Stack.Screen
         options={{
           title: id === null ? 'Nuevo lavado' : 'Editar lavado',
-          headerLeft: () => <HeaderButton label="Cancelar" accessibilityLabel="Cancelar" onPress={() => router.back()} />,
-          headerRight: () => (
-            <HeaderButton label="Guardar" bold accessibilityLabel="Guardar lavado" onPress={onSave} disabled={saving} />
-          ),
+          unstable_headerLeftItems: () => [textItem('Cancelar', () => router.back())],
+          unstable_headerRightItems: () => [textItem('Guardar', onSave, { prominent: true, disabled: saving })],
         }}
       />
 

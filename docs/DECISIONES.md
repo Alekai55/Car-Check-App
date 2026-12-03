@@ -65,3 +65,8 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Decisión:** una sola pantalla `form.tsx` por sección para crear y editar; si recibe `?id=` carga el registro y guarda con `UPDATE`.
 - **Motivo:** no duplicar formularios ni validaciones.
 - **Detalle:** editar un repostaje con más km que el coche también actualiza los km del coche; nunca los baja.
+
+## 2026-12-03 · Botones de cabecera nativos
+- **Problema:** en el iPhone (iOS 27) no se podían añadir repostajes ni lavados: el botón "+" hecho con un `Pressable` dentro de `headerRight` no respondía bien dentro de la barra de cristal.
+- **Decisión:** usar `unstable_headerLeftItems` / `unstable_headerRightItems` (botones `UIBarButtonItem` nativos, helpers en `src/components/header-items.ts`) para "+", "Cancelar" y "Guardar". Además, un botón "Añadir" visible dentro de cada lista.
+- **Riesgo:** la API es "unstable" en Expo Router; revisar al actualizar el SDK.

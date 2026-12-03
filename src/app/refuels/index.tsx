@@ -4,7 +4,8 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert } from 'react-native';
 
 import { EmptyState } from '@/components/empty-state';
-import { HeaderButton } from '@/components/header-button';
+import { iconItem } from '@/components/header-items';
+import { PrimaryButton } from '@/components/primary-button';
 import { RefuelCard } from '@/components/refuel-card';
 import { RefuelStats } from '@/components/refuel-stats';
 import { Screen } from '@/components/screen';
@@ -33,25 +34,29 @@ export default function RefuelsScreen() {
     ]);
   };
 
+  const add = () => router.push('/refuels/form');
+
   return (
     <Screen>
       <Stack.Screen
         options={{
-          headerRight: () => (
-            <HeaderButton icon="plus" accessibilityLabel="Añadir repostaje" onPress={() => router.push('/refuels/form')} />
-          ),
+          unstable_headerRightItems: () => [iconItem('Añadir repostaje', 'plus', add)],
         }}
       />
       {refuels === null ? (
         <ActivityIndicator />
       ) : refuels.length === 0 ? (
-        <EmptyState
-          icon="fuelpump.fill"
-          title="Sin repostajes"
-          message="Pulsa + para apuntar el primero: fecha, litros, precio y kilómetros."
-        />
+        <>
+          <EmptyState
+            icon="fuelpump.fill"
+            title="Sin repostajes"
+            message="Apunta el primero: fecha, litros, precio y kilómetros."
+          />
+          <PrimaryButton title="Añadir repostaje" onPress={add} />
+        </>
       ) : (
         <>
+          <PrimaryButton title="Añadir repostaje" onPress={add} />
           <RefuelStats refuels={refuels} />
           {refuels.map((refuel) => (
             <RefuelCard

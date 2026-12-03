@@ -17,6 +17,7 @@
 - Lavados: resumen "Último lavado hace N días", lista, hoja "Nuevo lavado" (fecha, tipo y lugar con selector segmentado nativo, precio y notas opcionales), eliminar con pulsación larga.
 - Estadísticas en Repostajes: consumo medio y del último tramo (L/100 km), precio medio del litro (ponderado por litros), gasto de este mes y media mensual desde el primer repostaje.
 - Editar repostajes y lavados: tocar una tarjeta abre el mismo formulario (`form.tsx`, con `?id=`) con los datos cargados y botón "Eliminar". Pulsación larga en la lista sigue eliminando.
+- Botones de cabecera nativos (`UIBarButtonItem`) y botón "Añadir" dentro de cada lista.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
