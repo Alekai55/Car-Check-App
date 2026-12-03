@@ -1,6 +1,7 @@
+import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { SymbolView } from 'expo-symbols';
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { FormField } from '@/components/form-field';
@@ -11,7 +12,8 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { getVehicle, saveVehicle, type Vehicle } from '@/db/vehicle';
 import { useTheme } from '@/hooks/use-theme';
-import { formatKm, validateVehicle, type VehicleForm } from '@/lib/vehicle';
+import { formatKm } from '@/lib/format';
+import { validateVehicle, type VehicleForm } from '@/lib/vehicle';
 
 const EMPTY_FORM: VehicleForm = { plate: '', model: '', currentKm: '' };
 
@@ -26,12 +28,15 @@ export default function SettingsScreen() {
   const [form, setForm] = useState<VehicleForm>(EMPTY_FORM);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
 
-  useEffect(() => {
-    getVehicle(db).then((vehicle) => {
-      setSaved(vehicle);
-      if (vehicle) setForm(toForm(vehicle));
-    });
-  }, [db]);
+  // Reload on focus: a new refuel may have moved the odometer forward.
+  useFocusEffect(
+    useCallback(() => {
+      getVehicle(db).then((vehicle) => {
+        setSaved(vehicle);
+        if (vehicle) setForm(toForm(vehicle));
+      });
+    }, [db]),
+  );
 
   const update = (field: keyof VehicleForm) => (text: string) => {
     setForm((current) => ({ ...current, [field]: text }));

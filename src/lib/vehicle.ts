@@ -28,8 +28,3 @@ export function validateVehicle(form: VehicleForm): VehicleValidation {
 
   return { ok: true, vehicle: { plate, model, currentKm } };
 }
-
-/** "123456" -> "123.456 km" */
-export function formatKm(km: number | null): string {
-  return km === null ? '—' : `${km.toLocaleString('es-ES')} km`;
-}

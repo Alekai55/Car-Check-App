@@ -44,3 +44,9 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Motivo:** poder añadir tablas (repostajes, lavados…) sin perder los datos ya guardados en el iPhone.
 - **Descartado:** un ORM como Drizzle (más dependencias para un esquema pequeño).
 - **Detalle:** un solo vehículo con `id = 1`, creado en la primera migración con los datos del Daewoo Lacetti.
+
+## 2026-12-03 · Repostajes: formulario y formato
+- **Decisión:** el formulario se abre como hoja modal con Cancelar/Guardar en la cabecera. La fecha usa el `DatePicker` nativo de SwiftUI de `@expo/ui` (ya incluido en la plantilla).
+- **Descartado:** `@react-native-community/datetimepicker` (otra dependencia más para lo mismo).
+- **Detalle:** fechas guardadas como texto `YYYY-MM-DD` en hora local; números aceptan coma o punto decimal; el total se calcula (litros × €/L) y no se guarda. Al guardar un repostaje con más km que el coche, se actualizan los km del coche.
+- **Eliminar:** pulsación larga sobre la tarjeta con confirmación. Editar queda para más adelante.

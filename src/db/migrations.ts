@@ -17,6 +17,21 @@ const MIGRATIONS: ((db: SQLiteDatabase) => Promise<void>)[] = [
     `);
     await db.runAsync('INSERT INTO vehicle (id, plate, model, current_km) VALUES (1, ?, ?, NULL)', '8008CSK', 'Daewoo Lacetti');
   },
+  // v2: refuels. `date` is a local 'YYYY-MM-DD' string.
+  async (db) => {
+    await db.execAsync(`
+      CREATE TABLE refuel (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        date TEXT NOT NULL,
+        liters REAL NOT NULL,
+        price_per_liter REAL NOT NULL,
+        odometer_km INTEGER NOT NULL,
+        is_full_tank INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+      CREATE INDEX refuel_date ON refuel (date DESC, odometer_km DESC);
+    `);
+  },
 ];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {
