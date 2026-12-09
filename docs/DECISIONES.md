@@ -88,3 +88,9 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Dependencias:** `expo-sharing` (menú Compartir) y `expo-file-system` (escribir el archivo y elegirlo con `File.pickFileAsync`). Oficiales de Expo, incluidas en Expo Go, sin red.
 - **Descartado:** `expo-document-picker` (`expo-file-system` ya trae selector); copiar/pegar texto (frágil con muchos datos).
 - **Formato:** `{ app: "car-check", version: 1, exportedAt, vehicle, refuels[], washes[] }` sin ids. Validación en `src/lib/backup.ts`: si un solo registro es inválido, no se importa nada.
+
+## 2026-12-09 · App nativa en el iPhone con Sideloadly (sin cuenta de pago)
+- **Decisión:** generar un `.ipa` sin firmar con GitHub Actions (`.github/workflows/ios-ipa.yml`, runner `xcode-27`) e instalarlo con Sideloadly, que lo firma con un Apple ID gratuito.
+- **Motivo:** app nativa real sin pagar Apple Developer (99 €/año) ni tener Mac.
+- **Descartado:** EAS Build/TestFlight (exigen cuenta de pago para instalar en el dispositivo); PWA (habría que sustituir los componentes nativos).
+- **Consecuencias:** la app caduca cada 7 días y hay que refrescarla con Sideloadly (tiene refresco automático por wifi); máx. 3 apps con Apple ID gratuito. `ios.bundleIdentifier` = `com.alekai.carcheck`: no cambiarlo, o se pierden los datos al reinstalar. Los datos de Expo Go no pasan solos: exportar JSON en Expo Go e importarlo en la app instalada.

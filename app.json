@@ -8,6 +8,7 @@
     "scheme": "carcheck",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.alekai.carcheck",
       "icon": "./assets/expo.icon"
     },
     "android": {
