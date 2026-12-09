@@ -1,0 +1,53 @@
+# Genera un .ipa SIN firmar para instalarlo con Sideloadly (Apple ID gratuito).
+# Se lanza a mano: Actions > "iOS IPA (sin firmar)" > Run workflow.
+name: iOS IPA (sin firmar)
+
+on:
+  workflow_dispatch:
+  # Solo para probar cambios en este mismo workflow.
+  pull_request:
+    paths:
+      - .github/workflows/ios-ipa.yml
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generar proyecto nativo iOS
+        run: npx expo prebuild --platform ios --clean --no-install
+
+      - name: Instalar pods
+        working-directory: ios
+        run: pod install
+
+      - name: Compilar sin firma
+        working-directory: ios
+        run: |
+          WS=$(basename *.xcworkspace .xcworkspace)
+          xcodebuild -workspace "$WS.xcworkspace" -scheme "$WS" \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Empaquetar .ipa
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -qry ../car-check.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: car-check-ipa
+          path: car-check.ipa
+          retention-days: 14

@@ -42,14 +42,14 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 6. ✅ Consumo medio y gasto mensual (funciones en `src/lib/stats.ts`)
 
 ## Siguientes hitos (después)
-1. App instalable: web app en Vercel (PWA) o app nativa con Apple Developer. Ver `DECISIONES.md`.
+1. App instalable: app nativa con Sideloadly. Lanzar el workflow `iOS IPA (sin firmar)` e instalar el .ipa. Ver `DECISIONES.md`.
 1. Mantenimiento: aceite y neumáticos.
 2. Seguro con aviso de renovación.
 3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
 4. Adaptar a Android.
 
 ## Bloqueos y dudas
-- Decidir si se paga la cuenta de Apple Developer (99 €/año). Hace falta para instalar la app en el iPhone sin Expo Go.
+- ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).
 
 ## Al cerrar cada sesión
 Actualizar este archivo (hecho, siguiente paso) y anotar en `DECISIONES.md` lo que se haya decidido.
