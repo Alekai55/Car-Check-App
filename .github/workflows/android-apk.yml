@@ -1,0 +1,51 @@
+# Genera un .apk instalable directamente en Android (sin Google Play ni cuenta).
+# Va firmado con la clave de depuración que crea `expo prebuild`: vale para
+# instalarlo a mano, no para publicarlo en la tienda.
+# Se lanza a mano: Actions > "Android APK" > Run workflow.
+name: Android APK
+
+on:
+  workflow_dispatch:
+  # Solo para probar cambios en este mismo workflow.
+  pull_request:
+    paths:
+      - .github/workflows/android-apk.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: npm ci
+
+      - name: Generar proyecto nativo Android
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - name: Compilar APK (release)
+        working-directory: android
+        run: |
+          ./gradlew assembleRelease --no-daemon \
+            -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+
+      - name: Copiar .apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk car-check.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: car-check-apk
+          path: car-check.apk
+          retention-days: 14

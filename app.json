@@ -12,6 +12,7 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.alekai.carcheck",
       "adaptiveIcon": {
         "backgroundColor": "#1F8A4C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

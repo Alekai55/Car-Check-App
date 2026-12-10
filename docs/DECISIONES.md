@@ -104,3 +104,8 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Motivo:** las pestañas nativas (`expo-router/native-tabs`) son `UITabBar` con Liquid Glass en iOS y barra Material 3 en Android; `@expo/ui` ofrece SwiftUI (`@expo/ui/swift-ui`) y Jetpack Compose (`@expo/ui/jetpack-compose`). Flutter dibuja sus propios widgets: Liquid Glass solo con paquetes de terceros (vistas nativas incrustadas). Migrar = reescribir todo.
 - **Cómo:** pantallas comunes; cuando el diseño difiera, archivos `*.ios.tsx` / `*.android.tsx` (Metro elige el suyo) o `Platform.OS`. `GlassCard` en Android → tarjeta Material.
 - **APK Android:** workflow de GitHub Actions (`expo prebuild` + `gradlew assembleRelease`), gratis y sin cuenta; se instala el `.apk` directamente.
+
+## 2026-12-10 · APK de Android para probar
+- **Decisión:** `.github/workflows/android-apk.yml` (runner `ubuntu-latest`, Java 17) compila un `.apk` release firmado con la clave de depuración que genera `expo prebuild`, para arm64 y armv7. Se descarga como artefacto `car-check-apk`.
+- **Motivo:** ver la app en Android gratis, sin cuenta de Google Play.
+- **Consecuencias:** `android.package` = `com.alekai.carcheck`: no cambiarlo. La clave de depuración cambia en cada compilación, así que para instalar una versión nueva hay que desinstalar la anterior (se pierden los datos: exportar JSON antes). Si se usa a diario, crear una clave propia guardada en los secretos de GitHub.
