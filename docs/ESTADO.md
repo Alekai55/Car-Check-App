@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-03
+**Última actualización:** 2026-12-10
 **Fase:** en uso real vía Expo Go + EAS Update; siguiente gran paso: app instalable
 
 ## Hecho
@@ -20,6 +20,8 @@
 - Copia de seguridad en Ajustes: exportar a `.json` (menú Compartir) e importar (reemplaza todo)
 - Publicada con EAS Update (rama `preview`, `npm run publish:ios`) para abrirla en Expo Go sin el PC
 - Botones de cabecera nativos (`UIBarButtonItem`) y botón "Añadir" dentro de cada lista.
+- Logo propio: icono iOS (Liquid Glass por capas), icono adaptativo Android, splash y favicon.
+- Decidido seguir con Expo para iOS + Android (no Flutter). Ver `DECISIONES.md`.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
@@ -46,7 +48,7 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 1. Mantenimiento: aceite y neumáticos.
 2. Seguro con aviso de renovación.
 3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
-4. Adaptar a Android.
+4. Adaptar a Android: workflow que genere el `.apk` y variantes Material (`*.android.tsx`).
 
 ## Bloqueos y dudas
 - ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).
