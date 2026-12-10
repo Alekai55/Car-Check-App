@@ -94,3 +94,13 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Motivo:** app nativa real sin pagar Apple Developer (99 €/año) ni tener Mac.
 - **Descartado:** EAS Build/TestFlight (exigen cuenta de pago para instalar en el dispositivo); PWA (habría que sustituir los componentes nativos).
 - **Consecuencias:** la app caduca cada 7 días y hay que refrescarla con Sideloadly (tiene refresco automático por wifi); máx. 3 apps con Apple ID gratuito. `ios.bundleIdentifier` = `com.alekai.carcheck`: no cambiarlo, o se pierden los datos al reinstalar. Los datos de Expo Go no pasan solos: exportar JSON en Expo Go e importarlo en la app instalada.
+
+## 2026-12-10 · Logo de la app
+- **Decisión:** icono verde con coche y portapapeles (`assets/images/logo-source.jpeg`, original). De él salen `icon.png` (fondo a sangre, sin esquinas: iOS y Android las recortan), el icono por capas de iOS 26+ (`assets/expo.icon`, símbolo blanco sobre degradado verde `#1F8A4C`, con efecto Liquid Glass), el icono adaptativo de Android (primer plano en zona segura, fondo verde, monocromo para iconos temáticos), splash y favicon.
+
+## 2026-12-10 · iOS + Android: seguir con Expo, no migrar a Flutter
+- **Pregunta:** usar Flutter para la lógica común y código nativo para el diseño de cada sistema.
+- **Decisión:** seguir con Expo (React Native). Ya hace eso: lógica y datos compartidos (`src/lib`, `src/db`) y componentes nativos reales en cada sistema.
+- **Motivo:** las pestañas nativas (`expo-router/native-tabs`) son `UITabBar` con Liquid Glass en iOS y barra Material 3 en Android; `@expo/ui` ofrece SwiftUI (`@expo/ui/swift-ui`) y Jetpack Compose (`@expo/ui/jetpack-compose`). Flutter dibuja sus propios widgets: Liquid Glass solo con paquetes de terceros (vistas nativas incrustadas). Migrar = reescribir todo.
+- **Cómo:** pantallas comunes; cuando el diseño difiera, archivos `*.ios.tsx` / `*.android.tsx` (Metro elige el suyo) o `Platform.OS`. `GlassCard` en Android → tarjeta Material.
+- **APK Android:** workflow de GitHub Actions (`expo prebuild` + `gradlew assembleRelease`), gratis y sin cuenta; se instala el `.apk` directamente.
