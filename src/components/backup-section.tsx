@@ -2,7 +2,7 @@ import { File, Paths } from 'expo-file-system';
 import { useSQLiteContext } from 'expo-sqlite';
 import * as Sharing from 'expo-sharing';
 import { useState } from 'react';
-import { Alert, StyleSheet } from 'react-native';
+import { Alert, Platform, StyleSheet } from 'react-native';
 
 import { GlassCard } from '@/components/glass-card';
 import { PrimaryButton } from '@/components/primary-button';
@@ -13,11 +13,13 @@ import { backupFileName, buildBackup, parseBackup, type BackupData } from '@/lib
 
 type Props = { onImported: () => void };
 
+const CLOUD_EXAMPLE = Platform.OS === 'ios' ? 'iCloud Drive' : 'Google Drive';
+
 function summary(data: BackupData): string {
   return `${data.refuels.length} repostajes y ${data.washes.length} lavados`;
 }
 
-/** Export all data to a .json file (iOS share sheet) and import it back. */
+/** Export all data to a .json file (system share sheet) and import it back. */
 export function BackupSection({ onImported }: Props) {
   const db = useSQLiteContext();
   const [busy, setBusy] = useState(false);
@@ -78,8 +80,8 @@ export function BackupSection({ onImported }: Props) {
       </ThemedText>
       <GlassCard style={styles.card}>
         <ThemedText themeColor="textSecondary">
-          Guarda todos tus datos en un archivo (por ejemplo en iCloud Drive) para no perderlos al cambiar de móvil o de
-          app.
+          Guarda todos tus datos en un archivo (por ejemplo en {CLOUD_EXAMPLE}) para no perderlos al cambiar de móvil o
+          de app.
         </ThemedText>
         <PrimaryButton title="Exportar datos" onPress={onExport} disabled={busy} />
         <PrimaryButton title="Importar copia" variant="secondary" onPress={onImport} disabled={busy} />

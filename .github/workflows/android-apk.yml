@@ -6,10 +6,16 @@ name: Android APK
 
 on:
   workflow_dispatch:
-  # Solo para probar cambios en este mismo workflow.
+  # En cada PR que toque la app: comprueba que compila en Android y deja el .apk
+  # descargable en el resumen de la ejecución.
   pull_request:
     paths:
       - .github/workflows/android-apk.yml
+      - src/**
+      - assets/**
+      - app.json
+      - package.json
+      - package-lock.json
 
 jobs:
   build:

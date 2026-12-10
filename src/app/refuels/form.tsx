@@ -6,7 +6,7 @@ import { ActivityIndicator, Alert, StyleSheet, Switch, View } from 'react-native
 import { DateField } from '@/components/date-field';
 import { FormField } from '@/components/form-field';
 import { GlassCard } from '@/components/glass-card';
-import { textItem } from '@/components/header-items';
+import { headerButtons } from '@/components/header-items';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
@@ -71,8 +71,10 @@ export default function RefuelFormScreen() {
       <Stack.Screen
         options={{
           title: id === null ? 'Nuevo repostaje' : 'Editar repostaje',
-          unstable_headerLeftItems: () => [textItem('Cancelar', () => router.back())],
-          unstable_headerRightItems: () => [textItem('Guardar', onSave, { prominent: true, disabled: saving })],
+          ...headerButtons({
+            left: [{ label: 'Cancelar', onPress: () => router.back(), iosOnly: true }],
+            right: [{ label: 'Guardar', onPress: onSave, prominent: true, disabled: saving }],
+          }),
         }}
       />
 

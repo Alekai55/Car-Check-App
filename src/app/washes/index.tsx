@@ -6,7 +6,7 @@ import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/empty-state';
 import { GlassCard } from '@/components/glass-card';
-import { iconItem } from '@/components/header-items';
+import { headerButtons } from '@/components/header-items';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
@@ -43,21 +43,21 @@ export default function WashesScreen() {
     <Screen>
       <Stack.Screen
         options={{
-          unstable_headerRightItems: () => [iconItem('Añadir lavado', 'plus', add)],
+          ...headerButtons({ right: [{ label: 'Añadir lavado', icon: { ios: 'plus', android: 'add' }, onPress: add }] }),
         }}
       />
       {washes === null ? (
         <ActivityIndicator />
       ) : !last ? (
         <>
-          <EmptyState icon="drop.fill" title="Sin lavados" message="Apunta el día que lavas el coche." />
+          <EmptyState icon={{ ios: 'drop.fill', android: 'water_drop' }} title="Sin lavados" message="Apunta el día que lavas el coche." />
           <PrimaryButton title="Añadir lavado" onPress={add} />
         </>
       ) : (
         <>
           <PrimaryButton title="Añadir lavado" onPress={add} />
           <GlassCard style={styles.summary}>
-            <SymbolView name="sparkles" size={32} tintColor={theme.tint} />
+            <SymbolView name={{ ios: 'sparkles', android: 'auto_awesome' }} size={32} tintColor={theme.tint} />
             <View style={styles.summaryText}>
               <ThemedText type="small" themeColor="textSecondary">
                 Último lavado

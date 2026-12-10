@@ -22,7 +22,8 @@
 - Botones de cabecera nativos (`UIBarButtonItem`) y botón "Añadir" dentro de cada lista.
 - Logo propio: icono iOS (Liquid Glass por capas), icono adaptativo Android, splash y favicon.
 - Decidido seguir con Expo para iOS + Android (no Flutter). Ver `DECISIONES.md`.
-- Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
+- Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android. Se lanza a mano y también en cada PR que toque la app.
+- Primera adaptación a Android (probado en Nokia G21, Android 13): iconos Material en pestañas y pantallas, cabecera sólida sin título grande (ya no se solapa ni invade la barra de estado), botones de cabecera propios en Android (`headerButtons` en `src/components/header-items.tsx`), tarjetas con borde en vez de cristal y texto de copia de seguridad sin iCloud.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
@@ -49,7 +50,7 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 1. Mantenimiento: aceite y neumáticos.
 2. Seguro con aviso de renovación.
 3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
-4. Adaptar a Android: probar el `.apk` y crear variantes Material (`*.android.tsx`) donde haga falta.
+4. Android: instalar el `.apk` del PR y repasar pantallas y formularios (fecha, selector segmentado).
 
 ## Bloqueos y dudas
 - ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).
