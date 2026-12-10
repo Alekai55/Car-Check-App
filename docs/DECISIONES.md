@@ -26,7 +26,7 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 ## 2026-12-03 · Nombre: Car-Check
 - **Decisión:** la app se llama Car-Check (antes "Mi Coche", provisional).
 
-## 2026-12-03 · Primero solo iOS
+## 2026-12-03 · Primero solo iOS (sustituida el 2026-12-10)
 - **Decisión:** desarrollar y probar solo en iPhone (iOS 27). Android se adapta más adelante.
 - **Motivo:** el uso diario será en el iPhone personal.
 
@@ -109,3 +109,10 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Decisión:** `.github/workflows/android-apk.yml` (runner `ubuntu-latest`, Java 17) compila un `.apk` release firmado con la clave de depuración que genera `expo prebuild`, para arm64 y armv7. Se descarga como artefacto `car-check-apk`.
 - **Motivo:** ver la app en Android gratis, sin cuenta de Google Play.
 - **Consecuencias:** `android.package` = `com.alekai.carcheck`: no cambiarlo. La clave de depuración cambia en cada compilación, así que para instalar una versión nueva hay que desinstalar la anterior (se pierden los datos: exportar JSON antes). Si se usa a diario, crear una clave propia guardada en los secretos de GitHub.
+
+## 2026-12-10 · iOS y Android a la vez, cada uno con su diseño
+- **Decisión:** desarrollar las dos plataformas en paralelo. Lógica y datos comunes; interfaz propia de cada sistema: Liquid Glass y SwiftUI en iOS, Material 3 Expressive y Jetpack Compose en Android (Material You, FAB, Snackbar, diseño de tablet).
+- **Motivo:** el objetivo no es solo tener la app, sino probar qué ofrece el diseño de cada sistema y cómo conviven en la misma app.
+- **Sustituye a:** "Primero solo iOS" (2026-12-03).
+- **Cómo:** variantes `*.ios.tsx` / `*.android.tsx` con la misma API; comparativa y notas de pruebas en `docs/PLATAFORMAS.md`. Las funciones nuevas se entregan para los dos sistemas.
+- **Pruebas:** iPhone con Expo Go o el `.ipa`; Android con Expo Go o el `.apk` del workflow. `@expo/ui/jetpack-compose` viene incluido en Expo Go.
