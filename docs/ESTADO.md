@@ -32,6 +32,7 @@
 - Animación de entrada ajustada a Android (splash con coche dentro del círculo, fundido, tamaño según pantalla) y arranque cuando la imagen está lista.
 - Android: iconos de la barra rellenos al seleccionar.
 - Pestaña Mantenimiento (iOS y Android) con cartel "En mantenimiento".
+- Guía `docs/COMO-FUNCIONA.md`: cambios nativos vs. de código, código en iOS y Android, GitHub y workflows, cuándo generar APK/IPA.
 - Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
 
 ## Modelo de datos (borrador)
@@ -76,6 +77,7 @@ Orden detallado en `docs/PLATAFORMAS.md`.
 - En paralelo: instalar el `.ipa` con Sideloadly (ver `DECISIONES.md`).
 
 ## Bloqueos y dudas
+- `Auto-merge`: la parte `pull_request_target` termina en "startup failure". Los PR que solo tocan docs o workflows no se fusionan solos (no lanzan `Android APK`).
 - Secreto `EXPO_TOKEN` en GitHub (lo hace el usuario) para que se publique solo en Expo Go.
 - ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).
 
