@@ -42,12 +42,7 @@ Atajos útiles en la terminal mientras está en marcha:
   La primera vez pide instalar una herramienta (`@expo/ngrok`): responde que sí. Es más lento, pero suele funcionar siempre. Por el túnel solo pasa el código de la app; los datos siguen en el móvil.
 
 ### Sin el PC encendido
-Para usar la última versión sin `npx expo start`, se publica en Expo (EAS Update):
-```
-npm run publish:ios -- --message "texto"
-npm run publish:android -- --message "texto"
-```
-Luego se abre desde Expo Go (o desde el QR de la actualización en expo.dev > car-check > Updates).
+Ver el punto **5. Usar la app con el PC apagado**.
 
 ---
 
@@ -106,3 +101,62 @@ La app de Expo Go y la app instalada son **apps distintas**: los datos **no pasa
 - Repite el workflow e instala el archivo nuevo **encima** del anterior: los datos se conservan.
 - Si Android dice "La aplicación no se ha instalado", exporta los datos, desinstala Car-Check, instala la nueva e importa la copia.
 - Haz una copia de seguridad (Exportar datos) de vez en cuando: los datos solo viven en el móvil.
+
+---
+
+## 5. Usar la app con el PC apagado
+
+Hay dos formas. Las dos funcionan sin `npx expo start` y sin el PC encendido.
+
+| | Expo Go + publicación automática | App instalada (`.apk` / `.ipa`) |
+|---|---|---|
+| Cómo llegan los cambios | Solos, unos minutos después de cada cambio en `main` | Hay que instalar un archivo nuevo |
+| PC necesario | No | Android: no. iPhone: sí cada 7 días (refresco de Sideloadly) |
+| Icono y nombre propios | No (se abre dentro de Expo Go) | Sí |
+
+Recomendación: **Expo Go** en el iPhone para el día a día (no caduca) y en el Android, cualquiera de las dos.
+
+### Expo Go con publicación automática (configurar una sola vez)
+
+Cada vez que se fusiona un cambio en `main`, GitHub publica la app en Expo (workflow **Publicar en Expo Go**). Para eso GitHub necesita una "llave" de tu cuenta de Expo, el **EXPO_TOKEN**.
+
+**1. Cuenta de Expo** (gratis). El proyecto ya está en la cuenta `alekai` de expo.dev. Si no recuerdas la contraseña, entra en https://expo.dev, pulsa **Log in** > **Forgot password**.
+
+**2. Crear el token en Expo**
+1. Entra en https://expo.dev con la cuenta `alekai`.
+2. Arriba a la derecha, toca tu avatar > **Account settings** > **Access tokens** (directo: https://expo.dev/settings/access-tokens).
+3. Comprueba que arriba pone la cuenta `alekai`.
+4. Pulsa **Create token**. Nombre: `github-car-check`. Pulsa **Create**.
+5. **Copia el token** que aparece (solo se enseña una vez).
+
+**3. Guardarlo en GitHub**
+1. Abre el repositorio en GitHub > pestaña **Settings** > **Secrets and variables** > **Actions** (directo: https://github.com/Alekai55/Car-Check-App/settings/secrets/actions/new).
+2. Si no se abre el formulario, pulsa el botón verde **New repository secret**.
+3. Rellena:
+4. **Name:** `EXPO_TOKEN` (así, en mayúsculas). **Secret:** pega el token. Pulsa **Add secret**.
+
+**4. Primera publicación**
+1. GitHub > pestaña **Actions** > **Publicar en Expo Go** (a la izquierda) > **Run workflow** > **Run workflow**.
+2. Tarda unos 3-5 minutos. Cuando salga el círculo verde, entra en la ejecución: abajo aparecen los enlaces.
+
+**5. Abrirla en los móviles** (iPhone y Android igual)
+1. Abre **Expo Go** > pestaña o icono de perfil > **Log in** con la misma cuenta de Expo (`alekai`).
+2. En la pantalla de inicio de Expo Go aparece el proyecto **car-check**. Tócalo > rama **preview** > abre la última actualización.
+3. Otra forma: en el resumen de la ejecución de GitHub abre el enlace de expo.dev ("Esta versión") y escanea su QR (iPhone: con la Cámara; Android: con "Scan QR code" de Expo Go).
+
+Desde entonces ya no hace falta el PC: cada cambio que entra en `main` se publica solo, y Expo Go lo descarga la siguiente vez que abres la app (si no aparece, ciérrala del todo y vuelve a abrirla).
+
+**A mano, desde el PC** (opcional): `npm run publish:ios -- --message "texto"` y `npm run publish:android -- --message "texto"`.
+
+### Qué llega solo y qué no
+- **Llega solo:** todo el código de la app (pantallas, cálculos, textos, colores, imágenes que usan las pantallas).
+- **No llega:** lo nativo, que vive en la app instalada: icono, nombre, pantalla de inicio (splash), permisos y librerías nuevas con código nativo. En Expo Go eso da igual (se ve el de Expo Go); en la app instalada hace falta un `.apk` / `.ipa` nuevo.
+- La app instalada (`.apk` / `.ipa`) **no** recibe estas publicaciones: lleva el código dentro y funciona sola, sin PC ni internet, pero solo cambia al instalar un archivo nuevo.
+
+### Los datos
+- Los datos de Expo Go se guardan en el móvil, dentro de Expo Go. Al publicar una versión nueva **no se borran**.
+- Expo Go y la app instalada no comparten datos. Para pasar de una a otra: **Ajustes > Exportar datos** en una e **Importar copia** en la otra.
+- A Expo solo se sube el código de la app, nunca tus repostajes ni lavados.
+
+### Si Expo Go dice "proyecto incompatible"
+Car-Check usa el **SDK 58**. Actualiza Expo Go desde la App Store / Google Play. Si la tienda todavía no tiene la versión para SDK 58, usa la app instalada (`.apk` / `.ipa`) hasta que salga.
