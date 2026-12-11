@@ -111,6 +111,11 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Por qué un workflow:** el auto-merge nativo de GitHub y las reglas de rama no están disponibles en repositorios privados con el plan gratuito.
 - **Consecuencias:** las ramas que no empiezan por `claude/` y los PR en borrador no se fusionan solos. Para revisar un cambio antes, abrir el PR como borrador. Un cambio fusionado se deshace con "Revert" en el PR.
 
+## 2026-12-11 · Auto-merge con `pull_request` en vez de `pull_request_target`
+- **Problema:** la parte de `Auto-merge` que se lanza al abrir el PR acababa en "startup failure". Desde el 2 de diciembre de 2026 GitHub bloquea `pull_request_target` por defecto en repositorios públicos ([aviso](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2)). Los PR que no lanzan `Android APK` (solo docs) no se fusionaban.
+- **Decisión:** usar `pull_request`. Las ramas `claude/...` son de este repositorio, así que el token tiene permiso de escritura y no hace falta `pull_request_target` ni cambiar la política de Actions.
+- **Consecuencia:** lo que fusiona `github.token` no dispara `push`, así que `Auto-merge` lanza `Publicar en Expo Go` (`workflow_dispatch`, con el título del PR como mensaje) cuando el PR toca la app.
+
 ## 2026-12-11 · Expo Go en iPhone y Android a la vez
 - **Decisión:** seguir probando con Expo Go en los dos móviles (`npx expo start`, mismo QR). No hace falta *development build*: Expo Go incluye `expo-glass-effect`, las pestañas nativas y `@expo/ui` (SwiftUI y Jetpack Compose).
 - **Android:** `@expo/ui/swift-ui` no existe en Android, así que `DateField` y `SegmentedField` tienen variante `*.android.tsx` con la misma API: diálogo de fecha Material 3 (`DatePickerDialog`) y `SingleChoiceSegmentedButtonRow`. Sin dependencias nuevas.
