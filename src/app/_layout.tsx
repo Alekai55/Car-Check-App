@@ -12,6 +12,7 @@ import { migrateDbIfNeeded } from '@/db/migrations';
 
 // The entry animation takes over from the native splash once it is on screen.
 SplashScreen.preventAutoHideAsync();
+SplashScreen.setOptions({ duration: 250, fade: true });
 
 export default function RootLayout() {
   const [showIntro, setShowIntro] = useState(true);
@@ -30,7 +31,7 @@ export default function RootLayout() {
         <View style={styles.root}>
           <AppTabs />
           {showIntro && (
-            <IntroAnimation onLayout={() => SplashScreen.hideAsync()} onFinish={() => setShowIntro(false)} />
+            <IntroAnimation onReady={() => SplashScreen.hideAsync()} onFinish={() => setShowIntro(false)} />
           )}
         </View>
       </SQLiteProvider>

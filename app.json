@@ -32,7 +32,11 @@
         {
           "backgroundColor": "#1F8A4C",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200
+          "imageWidth": 200,
+          "android": {
+            "image": "./assets/images/splash-icon-android.png",
+            "imageWidth": 288
+          }
         }
       ],
       "expo-sqlite",
