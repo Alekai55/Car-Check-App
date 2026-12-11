@@ -27,6 +27,7 @@
 - Primera adaptación a Android (probado en Nokia G21, Android 13): iconos Material en pestañas y pantallas, cabecera sólida sin título grande (ya no se solapa ni invade la barra de estado), botones de cabecera propios en Android (`headerButtons` en `src/components/header-items.tsx`), tarjetas con borde en vez de cristal y texto de copia de seguridad sin iCloud.
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
 - Workflow `Auto-merge`: los PR de Claude (ramas `claude/...`) se fusionan solos en `main` cuando sus comprobaciones pasan.
+- Animación de entrada inspirada en el logo (iOS y Android): splash nativo con el coche → portapapeles y ticks animados → la app. Ver `DECISIONES.md`.
 - Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
 
 ## Modelo de datos (borrador)

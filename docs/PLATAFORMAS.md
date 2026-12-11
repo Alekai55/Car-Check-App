@@ -34,3 +34,4 @@ Car-Check es una sola app con dos caras: la misma lógica y los mismos datos, y 
 
 ## Notas de pruebas
 Anotar aquí lo que se vea al probar en cada dispositivo: qué gusta, qué falla y qué se descarta.
+- **Animación de entrada (compartida):** misma animación en los dos sistemas. En iOS el splash nativo muestra el coche a 200 pt y la animación arranca igual, sin salto. En Android 12+ el splash del sistema recorta el icono en un círculo, así que puede verse un pequeño salto al empezar: comprobar en el Nokia G21. En Expo Go se ve el splash de Expo Go, no el nuestro.

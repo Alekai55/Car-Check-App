@@ -134,3 +134,8 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Sustituye a:** "Primero solo iOS" (2026-12-03).
 - **Cómo:** variantes `*.ios.tsx` / `*.android.tsx` con la misma API; comparativa y notas de pruebas en `docs/PLATAFORMAS.md`. Las funciones nuevas se entregan para los dos sistemas.
 - **Pruebas:** iPhone con Expo Go o el `.ipa`; Android con Expo Go o el `.apk` del workflow. `@expo/ui/jetpack-compose` viene incluido en Expo Go.
+
+## 2026-12-11 · Animación de entrada con las capas del logo
+- **Decisión:** al abrir la app, el splash nativo (ahora solo el coche, centrado, sobre `#1F8A4C`) da paso a `IntroAnimation` (`src/components/intro-animation.tsx`): el coche se coloca en su sitio del logo, entra el portapapeles con muelle y cada fila se "tacha" con su tick. Después el logo crece y se desvanece mostrando la app (~2,6 s).
+- **Cómo:** capas PNG generadas desde `assets/expo.icon/Assets/car-check-symbol.png` con `scripts/make-intro-layers.py` (coche completado en espejo, portapapeles con halo verde, líneas y ticks sueltos). Animado con `react-native-reanimated` (ya instalado). Sin dependencias nuevas; alternativa descartada: Lottie o `react-native-svg` (dependencia extra para algo que se resuelve con imágenes).
+- **Compartida en iOS y Android:** es una pieza de marca, no un control del sistema. Con "Reducir movimiento" activado solo hace un fundido corto.
