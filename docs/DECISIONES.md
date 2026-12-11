@@ -105,6 +105,13 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Cómo:** pantallas comunes; cuando el diseño difiera, archivos `*.ios.tsx` / `*.android.tsx` (Metro elige el suyo) o `Platform.OS`. `GlassCard` en Android → tarjeta Material.
 - **APK Android:** workflow de GitHub Actions (`expo prebuild` + `gradlew assembleRelease`), gratis y sin cuenta; se instala el `.apk` directamente.
 
+## 2026-12-11 · Expo Go en iPhone y Android a la vez
+- **Decisión:** seguir probando con Expo Go en los dos móviles (`npx expo start`, mismo QR). No hace falta *development build*: Expo Go incluye `expo-glass-effect`, las pestañas nativas y `@expo/ui` (SwiftUI y Jetpack Compose).
+- **Android:** `@expo/ui/swift-ui` no existe en Android, así que `DateField` y `SegmentedField` tienen variante `*.android.tsx` con la misma API: diálogo de fecha Material 3 (`DatePickerDialog`) y `SingleChoiceSegmentedButtonRow`. Sin dependencias nuevas.
+- **Detalle:** Material 3 trabaja con días UTC; la fecha se convierte a día local al entrar y salir del diálogo.
+- **Cuándo cambiar a development build:** widgets, librerías nativas que no sean de Expo o notificaciones push remotas.
+- **Guía para el usuario:** `docs/PROBAR-EN-MOVIL.md`.
+
 ## 2026-12-10 · APK de Android para probar
 - **Decisión:** `.github/workflows/android-apk.yml` (runner `ubuntu-latest`, Java 17) compila un `.apk` release firmado con la clave de depuración que genera `expo prebuild`, para arm64 y armv7. Se descarga como artefacto `car-check-apk`.
 - **Motivo:** ver la app en Android gratis, sin cuenta de Google Play.

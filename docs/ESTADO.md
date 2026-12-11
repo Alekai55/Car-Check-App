@@ -39,6 +39,10 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 - Repostajes y Lavados: una lista y un botón "+" que abre un formulario rápido.
 - Ajustes: datos del vehículo.
 
+## Probar en el móvil
+- Expo Go en iPhone y Android a la vez con `npx expo start` (mismo QR). Guía para el usuario y versión final: `docs/PROBAR-EN-MOVIL.md`.
+- Fecha y selector segmentado ya tienen versión Android (Jetpack Compose): `date-field.android.tsx`, `segmented-field.android.tsx`. Pendiente probarlos en el Nokia G21.
+
 ## Plan de menos a más (un commit por paso)
 1. ✅ Proyecto Expo, documentos movidos y nombre cambiado
 2. ✅ Pestañas con Liquid Glass y paleta verde (pantallas vacías)
