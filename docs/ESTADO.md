@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-10
+**Última actualización:** 2026-12-11
 **Fase:** en uso real en iPhone; siguiente gran paso: versión Android con diseño Material propio
 
 ## Hecho
@@ -20,6 +20,7 @@
 - Copia de seguridad en Ajustes: exportar a `.json` (menú Compartir) e importar (reemplaza todo)
 - Publicada con EAS Update (rama `preview`, `npm run publish:ios`) para abrirla en Expo Go sin el PC
 - Botones de cabecera nativos (`UIBarButtonItem`) y botón "Añadir" dentro de cada lista.
+- Repostajes: quitado el botón "+" de la cabecera (iOS y Android); se añade solo con el botón "Añadir repostaje" de la lista.
 - Logo propio: icono iOS (Liquid Glass por capas), icono adaptativo Android, splash y favicon.
 - Decidido seguir con Expo para iOS + Android (no Flutter). Ver `DECISIONES.md`.
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android. Se lanza a mano y también en cada PR que toque la app.
