@@ -21,7 +21,7 @@ import { Brand } from '@/constants/theme';
  *
  * - iOS: the splash car is 200 pt, same as here, so the hand-off is seamless.
  * - Android 12+: the system splash shows a smaller car inside a circle, so the car here
- *   starts at that size and cross-fades in, then grows to fit the screen (tablets too).
+ *   starts at that size, then grows to fit the screen (tablets too).
  */
 
 const SIZE = 200; // logo box in pt; same as the iOS splash `imageWidth`
@@ -59,7 +59,7 @@ const CAR_WIDTH = ((795 - 178) * SIZE) / CROP_SIDE;
 const ANDROID_START_SCALE = (288 * 0.6 * ((795 - 178) / CROP_SIDE)) / CAR_WIDTH;
 
 type Props = {
-  /** Called once the first frame is drawn: hide the native splash here. */
+  /** Called once the car image is loaded: hide the native splash here. */
   onReady: () => void;
   onFinish: () => void;
 };
@@ -78,7 +78,6 @@ export function IntroAnimation({ onReady, onFinish }: Props) {
   const lines = [useSharedValue(0), useSharedValue(0), useSharedValue(0), useSharedValue(0)];
   const checks = [useSharedValue(0), useSharedValue(0), useSharedValue(0), useSharedValue(0)];
   const exit = useSharedValue(0);
-  const enter = useSharedValue(IS_ANDROID ? 0 : 1);
 
   // Start once the car image is on screen; fall back in case `onLoadEnd` never fires.
   useEffect(() => {
@@ -95,7 +94,6 @@ export function IntroAnimation({ onReady, onFinish }: Props) {
     };
 
     if (reduceMotion) {
-      enter.value = 1;
       car.value = 1;
       board.value = 1;
       lines.forEach((v) => (v.value = 1));
@@ -105,7 +103,6 @@ export function IntroAnimation({ onReady, onFinish }: Props) {
     }
 
     const out = Easing.out(Easing.cubic);
-    enter.value = withTiming(1, { duration: 300, easing: out });
     car.value = withDelay(T.car, withTiming(1, { duration: 500, easing: out }));
     board.value = withDelay(T.board, withSpring(1, { damping: 11, stiffness: 140 }));
     ROWS.forEach((_, i) => {
@@ -123,7 +120,7 @@ export function IntroAnimation({ onReady, onFinish }: Props) {
   }));
 
   const logoStyle = useAnimatedStyle(() => ({
-    opacity: enter.value * (1 - exit.value),
+    opacity: 1 - exit.value,
     transform: [
       { scale: (startScale + (finalScale - startScale) * car.value) * (1 + exit.value * 0.25) },
     ],
