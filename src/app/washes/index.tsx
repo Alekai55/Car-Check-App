@@ -1,4 +1,4 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useState } from 'react';
@@ -6,7 +6,6 @@ import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/empty-state';
 import { GlassCard } from '@/components/glass-card';
-import { headerButtons } from '@/components/header-items';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
@@ -41,11 +40,6 @@ export default function WashesScreen() {
 
   return (
     <Screen>
-      <Stack.Screen
-        options={{
-          ...headerButtons({ right: [{ label: 'Añadir lavado', icon: { ios: 'plus', android: 'add' }, onPress: add }] }),
-        }}
-      />
       {washes === null ? (
         <ActivityIndicator />
       ) : !last ? (
