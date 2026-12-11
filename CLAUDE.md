@@ -13,6 +13,7 @@ App personal para llevar el control del coche: repostajes, lavados, mantenimient
 - Diseño por sistema y comparativa: `docs/PLATAFORMAS.md`
 - Decisiones técnicas y motivos: `docs/DECISIONES.md`
 - Estado actual y próximos pasos: `docs/ESTADO.md`
+- Guía para el usuario (nativo vs. código, iOS/Android, GitHub y workflows, cuándo generar APK/IPA): `docs/COMO-FUNCIONA.md`
 
 Lee `docs/ESTADO.md` al empezar cada sesión y actualízalo al terminar.
 

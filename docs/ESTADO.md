@@ -27,11 +27,12 @@
 - Primera adaptación a Android (probado en Nokia G21, Android 13): iconos Material en pestañas y pantallas, cabecera sólida sin título grande (ya no se solapa ni invade la barra de estado), botones de cabecera propios en Android (`headerButtons` en `src/components/header-items.tsx`), tarjetas con borde en vez de cristal y texto de copia de seguridad sin iCloud.
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
 - Workflow `Publicar en Expo Go` (`.github/workflows/eas-update.yml`): publica en EAS Update (rama `preview`) cada cambio en `main`. `EXPO_TOKEN` guardado; primera publicación OK el 2026-12-11 (iOS y Android). Guía: `docs/PROBAR-EN-MOVIL.md`, punto 5.
-- Workflow `Auto-merge`: los PR de Claude (ramas `claude/...`) se fusionan solos en `main` cuando sus comprobaciones pasan.
+- Workflow `Auto-merge`: los PR de Claude (ramas `claude/...`) se fusionan solos en `main` cuando sus comprobaciones pasan, también los de solo documentación (arreglado el "startup failure": ahora usa `pull_request`). Tras fusionar un PR que toca la app, lanza `Publicar en Expo Go`.
 - Animación de entrada inspirada en el logo (iOS y Android): splash nativo con el coche → portapapeles y ticks animados → la app. Ver `DECISIONES.md`.
 - Animación de entrada ajustada a Android (splash con coche dentro del círculo, fundido, tamaño según pantalla) y arranque cuando la imagen está lista.
 - Android: iconos de la barra rellenos al seleccionar.
 - Pestaña Mantenimiento (iOS y Android) con cartel "En mantenimiento".
+- Guía `docs/COMO-FUNCIONA.md`: cambios nativos vs. de código, código en iOS y Android, GitHub y workflows, cuándo generar APK/IPA.
 - Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
 
 ## Modelo de datos (borrador)
