@@ -26,7 +26,7 @@
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android. Se lanza a mano y también en cada PR que toque la app.
 - Primera adaptación a Android (probado en Nokia G21, Android 13): iconos Material en pestañas y pantallas, cabecera sólida sin título grande (ya no se solapa ni invade la barra de estado), botones de cabecera propios en Android (`headerButtons` en `src/components/header-items.tsx`), tarjetas con borde en vez de cristal y texto de copia de seguridad sin iCloud.
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
-- Workflow `Publicar en Expo Go` (`.github/workflows/eas-update.yml`): publica en EAS Update (rama `preview`) cada cambio en `main`. Falta que el usuario guarde `EXPO_TOKEN` en GitHub. Guía: `docs/PROBAR-EN-MOVIL.md`, punto 5.
+- Workflow `Publicar en Expo Go` (`.github/workflows/eas-update.yml`): publica en EAS Update (rama `preview`) cada cambio en `main`. `EXPO_TOKEN` guardado; primera publicación OK el 2026-12-11 (iOS y Android). Guía: `docs/PROBAR-EN-MOVIL.md`, punto 5.
 - Workflow `Auto-merge`: los PR de Claude (ramas `claude/...`) se fusionan solos en `main` cuando sus comprobaciones pasan.
 - Animación de entrada inspirada en el logo (iOS y Android): splash nativo con el coche → portapapeles y ticks animados → la app. Ver `DECISIONES.md`.
 - Animación de entrada ajustada a Android (splash con coche dentro del círculo, fundido, tamaño según pantalla) y arranque cuando la imagen está lista.
@@ -76,7 +76,6 @@ Orden detallado en `docs/PLATAFORMAS.md`.
 - En paralelo: instalar el `.ipa` con Sideloadly (ver `DECISIONES.md`).
 
 ## Bloqueos y dudas
-- Secreto `EXPO_TOKEN` en GitHub (lo hace el usuario) para que se publique solo en Expo Go.
 - ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).
 
 ## Al cerrar cada sesión
