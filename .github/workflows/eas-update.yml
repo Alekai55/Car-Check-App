@@ -3,10 +3,16 @@
 # Necesita el secreto EXPO_TOKEN (ver docs/PROBAR-EN-MOVIL.md, "Sin el PC").
 # Si no está, el workflow avisa y termina sin error.
 # También se puede lanzar a mano: Actions > "Publicar en Expo Go" > Run workflow.
+# El workflow Auto-merge lo lanza así tras fusionar un PR que toca la app
+# (lo que fusiona el token de Actions no dispara `push`).
 name: Publicar en Expo Go
 
 on:
   workflow_dispatch:
+    inputs:
+      message:
+        description: Mensaje de la actualización
+        required: false
   push:
     branches: [main]
     paths:
@@ -68,7 +74,7 @@ jobs:
       - name: Publicar actualización
         if: steps.token.outputs.ok == 'true'
         env:
-          MESSAGE: ${{ github.event.head_commit.message || 'Publicación manual' }}
+          MESSAGE: ${{ inputs.message || github.event.head_commit.message || 'Publicación manual' }}
         run: |
           set -euo pipefail
           msg=$(printf '%s' "$MESSAGE" | head -n1)

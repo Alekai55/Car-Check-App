@@ -220,7 +220,7 @@ sequenceDiagram
   APK-->>AM: "he terminado" (bien o mal)
   AM->>AM: ¿todas las comprobaciones en verde?
   AM->>M: sí → fusiona (squash) y borra la rama
-  M->>EX: push a main que toca la app
+  AM->>EX: si el PR toca la app, lo lanza
   EX->>M2: eas update → rama preview
 ```
 
@@ -281,7 +281,7 @@ Importante: como no se compila en cada PR, **un cambio puede romper la compilaci
 
 | | |
 |---|---|
-| **Cuándo** | En cada push a `main` que toque `src/`, `assets/`, `app.json`, `package.json` o `package-lock.json`, y a mano |
+| **Cuándo** | Cuando `Auto-merge` fusiona un PR que toca la app, en cada push a `main` que toque `src/`, `assets/`, `app.json`, `package.json` o `package-lock.json` (por ejemplo, una fusión a mano), y a mano |
 | **Máquina** | Linux, máx. 30 min |
 | **Secretos** | `EXPO_TOKEN` (ya configurado: las últimas ejecuciones han ido bien). Sin él, avisa y termina sin error |
 | **Resultado** | Nueva versión en la rama `preview` de EAS Update + enlaces en el resumen |
@@ -296,17 +296,19 @@ Ojo con la versión: el enlace fijo lleva `runtime-version=1.0.0` escrito a mano
 
 | | |
 |---|---|
-| **Cuándo** | Al abrir/actualizar un PR (`pull_request_target`) **y** al terminar `Android APK` o `iOS IPA` en un PR (`workflow_run`) |
+| **Cuándo** | Al abrir/actualizar un PR (`pull_request`) **y** al terminar `Android APK` o `iOS IPA` en un PR (`workflow_run`) |
 | **Solo actúa si** | La rama empieza por `claude/`, es de este repositorio y el PR **no es borrador** |
 | **Máquina** | Linux, máx. 5 min |
 | **Secretos** | Ninguno: usa el permiso automático de GitHub (`github.token`) para fusionar |
-| **Resultado** | Fusiona en `main` (squash: todo el PR queda como un commit) y borra la rama |
+| **Resultado** | Fusiona en `main` (squash: todo el PR queda como un commit), borra la rama y, si el PR toca la app, lanza `Publicar en Expo Go` |
 
 Pasos: espera 45 s a que arranquen las demás comprobaciones → busca el PR → mira todas las comprobaciones del último commit: si **alguna falla**, no fusiona (y sale en rojo); si **alguna sigue en marcha**, no hace nada y espera a que el workflow que termina lo vuelva a llamar; si **todo está en verde**, fusiona.
 
 No descarga ni ejecuta el código del PR (solo habla con la API de GitHub), por seguridad.
 
-⚠️ **Fallo detectado al escribir esta guía:** la parte que se dispara al abrir el PR (`pull_request_target`) termina con **"startup failure"** (GitHub no llega a arrancarla). Los PR que tocan la app se fusionan igualmente, porque el aviso de "Android APK terminado" (`workflow_run`) sí funciona. Pero **los PR que solo cambian documentos o workflows no lanzan "Android APK" y se quedan abiertos**: es lo que le pasa al #16. Hasta arreglarlo, esos PR se fusionan a mano (botón **Merge** en GitHub).
+Por qué lanza `Publicar en Expo Go` él mismo: lo que fusiona el permiso automático de GitHub no dispara otros workflows con `push` (GitHub lo evita para que no se encadenen sin fin).
+
+Historia: al principio se disparaba con `pull_request_target` y acababa en **"startup failure"**, porque desde el 2 de diciembre de 2026 GitHub bloquea ese disparador por defecto en repositorios públicos. Los PR que solo tocaban documentos se quedaban abiertos. Ahora usa `pull_request`, que funciona igual para ramas de este mismo repositorio.
 
 ### Para revisar un cambio antes de que se fusione
 

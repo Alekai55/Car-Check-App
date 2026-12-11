@@ -3,13 +3,18 @@
 # Si el PR lanza otras comprobaciones (por ejemplo "Android APK"), espera a que
 # terminen y solo fusiona si han ido bien. Si alguna falla, el PR se queda abierto.
 #
-# Usa `pull_request_target` y `workflow_run` para que funcione también con PR
-# abiertos antes de añadir este archivo. No descarga ni ejecuta el código del PR:
-# solo llama a la API de GitHub.
+# Se dispara con `pull_request` (no `pull_request_target`: desde el 2 de
+# diciembre de 2026 GitHub lo bloquea por defecto en repositorios públicos y
+# acababa en "startup failure"). Como las ramas `claude/...` son de este mismo
+# repositorio, el token tiene permiso de escritura igualmente.
+# No descarga ni ejecuta el código del PR: solo llama a la API de GitHub.
+#
+# Lo que fusiona `github.token` no dispara otros workflows con `push`, así que,
+# si el PR toca la app, lanza a mano "Publicar en Expo Go" después de fusionar.
 name: Auto-merge
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
   workflow_run:
     workflows: ["Android APK", "iOS IPA (sin firmar)"]
@@ -19,6 +24,7 @@ permissions:
   contents: write
   pull-requests: write
   checks: read
+  actions: write # para lanzar "Publicar en Expo Go" tras fusionar
 
 concurrency:
   group: automerge-${{ github.event.pull_request.head.ref || github.event.workflow_run.head_branch }}
@@ -27,7 +33,7 @@ concurrency:
 jobs:
   automerge:
     if: >-
-      (github.event_name == 'pull_request_target'
+      (github.event_name == 'pull_request'
         && github.event.pull_request.head.repo.full_name == github.repository
         && startsWith(github.event.pull_request.head.ref, 'claude/')
         && !github.event.pull_request.draft)
@@ -44,7 +50,7 @@ jobs:
     steps:
       # Margen para que GitHub cree las comprobaciones de los otros workflows.
       - name: Esperar a que arranquen las comprobaciones
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         run: sleep 45
 
       - name: Fusionar si todo está en verde
@@ -77,3 +83,14 @@ jobs:
           gh api -X PUT "repos/$REPO/pulls/$number/merge" -f merge_method=squash -f sha="$sha"
           echo "PR #$number fusionado en main."
           gh api -X DELETE "repos/$REPO/git/refs/heads/$HEAD_BRANCH" || true
+
+          # Mismos archivos que vigila eas-update.yml en `push`.
+          app=$(gh api "repos/$REPO/pulls/$number/files?per_page=100" --jq '[.[].filename
+            | select(test("^(src/|assets/)") or IN("app.json", "package.json", "package-lock.json"))] | length')
+          if [ "$app" -gt 0 ]; then
+            title=$(jq -r .title <<<"$pr")
+            gh api -X POST "repos/$REPO/actions/workflows/eas-update.yml/dispatches" \
+              -f ref=main -f "inputs[message]=$title (#$number)" \
+              && echo "Lanzado 'Publicar en Expo Go'." \
+              || echo "::warning::No se pudo lanzar 'Publicar en Expo Go'."
+          fi
