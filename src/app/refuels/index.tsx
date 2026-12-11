@@ -1,10 +1,9 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert } from 'react-native';
 
 import { EmptyState } from '@/components/empty-state';
-import { headerButtons } from '@/components/header-items';
 import { PrimaryButton } from '@/components/primary-button';
 import { RefuelCard } from '@/components/refuel-card';
 import { RefuelStats } from '@/components/refuel-stats';
@@ -38,11 +37,6 @@ export default function RefuelsScreen() {
 
   return (
     <Screen>
-      <Stack.Screen
-        options={{
-          ...headerButtons({ right: [{ label: 'Añadir repostaje', icon: { ios: 'plus', android: 'add' }, onPress: add }] }),
-        }}
-      />
       {refuels === null ? (
         <ActivityIndicator />
       ) : refuels.length === 0 ? (
