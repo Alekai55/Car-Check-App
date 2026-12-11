@@ -22,6 +22,8 @@
 - Botones de cabecera nativos (`UIBarButtonItem`) y botón "Añadir" dentro de cada lista.
 - Logo propio: icono iOS (Liquid Glass por capas), icono adaptativo Android, splash y favicon.
 - Decidido seguir con Expo para iOS + Android (no Flutter). Ver `DECISIONES.md`.
+- Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android. Se lanza a mano y también en cada PR que toque la app.
+- Primera adaptación a Android (probado en Nokia G21, Android 13): iconos Material en pestañas y pantallas, cabecera sólida sin título grande (ya no se solapa ni invade la barra de estado), botones de cabecera propios en Android (`headerButtons` en `src/components/header-items.tsx`), tarjetas con borde en vez de cristal y texto de copia de seguridad sin iCloud.
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
 - Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
 
@@ -45,6 +47,12 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 5. ✅ Lavados: tabla, formulario y lista
 6. ✅ Consumo medio y gasto mensual (funciones en `src/lib/stats.ts`)
 
+## Siguientes hitos (después)
+1. App instalable: app nativa con Sideloadly. Lanzar el workflow `iOS IPA (sin firmar)` e instalar el .ipa. Ver `DECISIONES.md`.
+1. Mantenimiento: aceite y neumáticos.
+2. Seguro con aviso de renovación.
+3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
+4. Android: instalar el `.apk` del PR y repasar pantallas y formularios (fecha, selector segmentado).
 ## Siguientes hitos
 Orden detallado en `docs/PLATAFORMAS.md`.
 1. Android base: iconos Material en pestañas, tarjeta Material en lugar de `GlassCard`, FAB "Añadir". Probar con el `.apk`.

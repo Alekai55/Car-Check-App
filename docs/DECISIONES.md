@@ -110,6 +110,11 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Motivo:** ver la app en Android gratis, sin cuenta de Google Play.
 - **Consecuencias:** `android.package` = `com.alekai.carcheck`: no cambiarlo. La clave de depuración cambia en cada compilación, así que para instalar una versión nueva hay que desinstalar la anterior (se pierden los datos: exportar JSON antes). Si se usa a diario, crear una clave propia guardada en los secretos de GitHub.
 
+## 2026-12-10 · Adaptación a Android sin dependencias nuevas
+- Iconos: SF Symbols en iOS y Material Symbols en Android con lo que ya trae `expo-symbols` (`name={{ ios, android }}`) y la prop `md` de las pestañas nativas. Alternativa descartada: `@expo/vector-icons` (dependencia extra innecesaria).
+- Cabecera: en Android no hay título grande ni cabecera transparente, así que se usa una cabecera sólida del color de fondo (`Platform.select` en `tab-stack.tsx`).
+- Botones de cabecera: `unstable_header*Items` solo existe en iOS; `headerButtons()` usa botones nativos en iOS y `headerRight` con React en Android. "Cancelar" no se muestra en Android (ya está la flecha atrás).
+- Se prefiere `Platform.select` dentro del componente a archivos `.android.tsx` mientras las diferencias sean pequeñas.
 ## 2026-12-10 · iOS y Android a la vez, cada uno con su diseño
 - **Decisión:** desarrollar las dos plataformas en paralelo. Lógica y datos comunes; interfaz propia de cada sistema: Liquid Glass y SwiftUI en iOS, Material 3 Expressive y Jetpack Compose en Android (Material You, FAB, Snackbar, diseño de tablet).
 - **Motivo:** el objetivo no es solo tener la app, sino probar qué ofrece el diseño de cada sistema y cómo conviven en la misma app.
