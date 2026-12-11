@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 2026-12-10
-**Fase:** en uso real vía Expo Go + EAS Update; siguiente gran paso: app instalable
+**Fase:** en uso real en iPhone; siguiente gran paso: versión Android con diseño Material propio
 
 ## Hecho
 - Idea definida y alcance de la versión 1 (`docs/VISION.md`)
@@ -23,6 +23,7 @@
 - Logo propio: icono iOS (Liquid Glass por capas), icono adaptativo Android, splash y favicon.
 - Decidido seguir con Expo para iOS + Android (no Flutter). Ver `DECISIONES.md`.
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
+- Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
@@ -44,12 +45,16 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 5. ✅ Lavados: tabla, formulario y lista
 6. ✅ Consumo medio y gasto mensual (funciones en `src/lib/stats.ts`)
 
-## Siguientes hitos (después)
-1. App instalable: app nativa con Sideloadly. Lanzar el workflow `iOS IPA (sin firmar)` e instalar el .ipa. Ver `DECISIONES.md`.
-1. Mantenimiento: aceite y neumáticos.
-2. Seguro con aviso de renovación.
-3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
-4. Adaptar a Android: probar el `.apk` y crear variantes Material (`*.android.tsx`) donde haga falta.
+## Siguientes hitos
+Orden detallado en `docs/PLATAFORMAS.md`.
+1. Android base: iconos Material en pestañas, tarjeta Material en lugar de `GlassCard`, FAB "Añadir". Probar con el `.apk`.
+2. Formularios Android con Jetpack Compose (fecha, selectores).
+3. Material You y eliminar con "Deshacer" en Android.
+4. Tablet Android: barra lateral y dos columnas.
+5. Mantenimiento (aceite, neumáticos) para los dos sistemas.
+6. Seguro con aviso de renovación.
+7. Exclusivas: widgets de iOS y Android.
+- En paralelo: instalar el `.ipa` con Sideloadly (ver `DECISIONES.md`).
 
 ## Bloqueos y dudas
 - ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).
