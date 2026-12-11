@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 2026-12-10
-**Fase:** en uso real vía Expo Go + EAS Update; siguiente gran paso: app instalable
+**Fase:** en uso real en iPhone; siguiente gran paso: versión Android con diseño Material propio
 
 ## Hecho
 - Idea definida y alcance de la versión 1 (`docs/VISION.md`)
@@ -24,6 +24,8 @@
 - Decidido seguir con Expo para iOS + Android (no Flutter). Ver `DECISIONES.md`.
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android. Se lanza a mano y también en cada PR que toque la app.
 - Primera adaptación a Android (probado en Nokia G21, Android 13): iconos Material en pestañas y pantallas, cabecera sólida sin título grande (ya no se solapa ni invade la barra de estado), botones de cabecera propios en Android (`headerButtons` en `src/components/header-items.tsx`), tarjetas con borde en vez de cristal y texto de copia de seguridad sin iCloud.
+- Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
+- Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
@@ -51,6 +53,16 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 2. Seguro con aviso de renovación.
 3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
 4. Android: instalar el `.apk` del PR y repasar pantallas y formularios (fecha, selector segmentado).
+## Siguientes hitos
+Orden detallado en `docs/PLATAFORMAS.md`.
+1. Android base: iconos Material en pestañas, tarjeta Material en lugar de `GlassCard`, FAB "Añadir". Probar con el `.apk`.
+2. Formularios Android con Jetpack Compose (fecha, selectores).
+3. Material You y eliminar con "Deshacer" en Android.
+4. Tablet Android: barra lateral y dos columnas.
+5. Mantenimiento (aceite, neumáticos) para los dos sistemas.
+6. Seguro con aviso de renovación.
+7. Exclusivas: widgets de iOS y Android.
+- En paralelo: instalar el `.ipa` con Sideloadly (ver `DECISIONES.md`).
 
 ## Bloqueos y dudas
 - ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).

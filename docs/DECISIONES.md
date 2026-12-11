@@ -26,7 +26,7 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 ## 2026-12-03 · Nombre: Car-Check
 - **Decisión:** la app se llama Car-Check (antes "Mi Coche", provisional).
 
-## 2026-12-03 · Primero solo iOS
+## 2026-12-03 · Primero solo iOS (sustituida el 2026-12-10)
 - **Decisión:** desarrollar y probar solo en iPhone (iOS 27). Android se adapta más adelante.
 - **Motivo:** el uso diario será en el iPhone personal.
 
@@ -115,3 +115,9 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - Cabecera: en Android no hay título grande ni cabecera transparente, así que se usa una cabecera sólida del color de fondo (`Platform.select` en `tab-stack.tsx`).
 - Botones de cabecera: `unstable_header*Items` solo existe en iOS; `headerButtons()` usa botones nativos en iOS y `headerRight` con React en Android. "Cancelar" no se muestra en Android (ya está la flecha atrás).
 - Se prefiere `Platform.select` dentro del componente a archivos `.android.tsx` mientras las diferencias sean pequeñas.
+## 2026-12-10 · iOS y Android a la vez, cada uno con su diseño
+- **Decisión:** desarrollar las dos plataformas en paralelo. Lógica y datos comunes; interfaz propia de cada sistema: Liquid Glass y SwiftUI en iOS, Material 3 Expressive y Jetpack Compose en Android (Material You, FAB, Snackbar, diseño de tablet).
+- **Motivo:** el objetivo no es solo tener la app, sino probar qué ofrece el diseño de cada sistema y cómo conviven en la misma app.
+- **Sustituye a:** "Primero solo iOS" (2026-12-03).
+- **Cómo:** variantes `*.ios.tsx` / `*.android.tsx` con la misma API; comparativa y notas de pruebas en `docs/PLATAFORMAS.md`. Las funciones nuevas se entregan para los dos sistemas.
+- **Pruebas:** iPhone con Expo Go o el `.ipa`; Android con Expo Go o el `.apk` del workflow. `@expo/ui/jetpack-compose` viene incluido en Expo Go.
