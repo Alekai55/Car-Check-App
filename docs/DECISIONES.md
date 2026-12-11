@@ -139,3 +139,7 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Decisión:** al abrir la app, el splash nativo (ahora solo el coche, centrado, sobre `#1F8A4C`) da paso a `IntroAnimation` (`src/components/intro-animation.tsx`): el coche se coloca en su sitio del logo, entra el portapapeles con muelle y cada fila se "tacha" con su tick. Después el logo crece y se desvanece mostrando la app (~2,6 s).
 - **Cómo:** capas PNG generadas desde `assets/expo.icon/Assets/car-check-symbol.png` con `scripts/make-intro-layers.py` (coche completado en espejo, portapapeles con halo verde, líneas y ticks sueltos). Animado con `react-native-reanimated` (ya instalado). Sin dependencias nuevas; alternativa descartada: Lottie o `react-native-svg` (dependencia extra para algo que se resuelve con imágenes).
 - **Compartida en iOS y Android:** es una pieza de marca, no un control del sistema. Con "Reducir movimiento" activado solo hace un fundido corto.
+
+## 2026-12-11 · Iconos rellenos en la barra de Android
+- **Decisión:** iconos de pestaña en Android como PNG de Material Symbols (contorno / relleno, sacados del repositorio oficial `google/material-design-icons`) con `src={{ default, selected }}`.
+- **Motivo:** la fuente de `expo-symbols` solo trae la versión de contorno. Alternativa descartada: `@expo/vector-icons` (dependencia extra y otro estilo de iconos).
