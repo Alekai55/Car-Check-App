@@ -15,9 +15,9 @@ import { useTheme } from '@/hooks/use-theme';
 const LOGO = 140;
 
 const UPCOMING = [
-  { icon: 'drop.halffull', title: 'Cambio de aceite', detail: 'Fecha, km y próximo cambio' },
-  { icon: 'circle.circle', title: 'Neumáticos', detail: 'Cambios, presiones y rotaciones' },
-  { icon: 'checkmark.seal', title: 'Revisiones e ITV', detail: 'Con aviso antes de que caduquen' },
+  { icon: { ios: 'drop.halffull', android: 'oil_barrel' }, title: 'Cambio de aceite', detail: 'Fecha, km y próximo cambio' },
+  { icon: { ios: 'circle.circle', android: 'tire_repair' }, title: 'Neumáticos', detail: 'Cambios, presiones y rotaciones' },
+  { icon: { ios: 'checkmark.seal', android: 'verified' }, title: 'Revisiones e ITV', detail: 'Con aviso antes de que caduquen' },
 ] as const;
 
 export default function MaintenanceScreen() {
@@ -55,7 +55,7 @@ export default function MaintenanceScreen() {
                 {item.detail}
               </ThemedText>
             </View>
-            <SymbolView name="circle" size={20} tintColor={theme.textSecondary} />
+            <SymbolView name={{ ios: 'circle', android: 'radio_button_unchecked' }} size={20} tintColor={theme.textSecondary} />
           </View>
         ))}
       </GlassCard>

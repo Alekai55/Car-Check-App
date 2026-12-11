@@ -1,5 +1,4 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { Platform } from 'react-native';
 
 import { useTheme } from '@/hooks/use-theme';
 
@@ -17,9 +16,13 @@ const md = {
     default: require('@/../assets/images/tabs/water-drop.png'),
     selected: require('@/../assets/images/tabs/water-drop-filled.png'),
   },
-  vehicle: {
-    default: require('@/../assets/images/tabs/directions-car.png'),
-    selected: require('@/../assets/images/tabs/directions-car-filled.png'),
+  maintenance: {
+    default: require('@/../assets/images/tabs/assignment.png'),
+    selected: require('@/../assets/images/tabs/assignment-filled.png'),
+  },
+  settings: {
+    default: require('@/../assets/images/tabs/settings.png'),
+    selected: require('@/../assets/images/tabs/settings-filled.png'),
   },
 };
 
@@ -38,15 +41,14 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Icon sf={{ default: 'drop', selected: 'drop.fill' }} src={md.washes} />
       </NativeTabs.Trigger>
 
-      {/* iOS only for now: trying a fourth tab. */}
-      <NativeTabs.Trigger name="maintenance" hidden={Platform.OS !== 'ios'}>
+      <NativeTabs.Trigger name="maintenance">
         <NativeTabs.Trigger.Label>Mantenimiento</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'list.clipboard', selected: 'list.clipboard.fill' }} />
+        <NativeTabs.Trigger.Icon sf={{ default: 'list.clipboard', selected: 'list.clipboard.fill' }} src={md.maintenance} />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="settings">
         <NativeTabs.Trigger.Label>Ajustes</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'gearshape', selected: 'gearshape.fill' }} src={md.vehicle} />
+        <NativeTabs.Trigger.Icon sf={{ default: 'gearshape', selected: 'gearshape.fill' }} src={md.settings} />
       </NativeTabs.Trigger>
     </NativeTabs>
   );
