@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Image, Platform, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import Animated, {
   Easing,
   runOnJS,
@@ -16,11 +16,15 @@ import { Brand } from '@/constants/theme';
 
 /**
  * Entry animation built from the logo layers (`scripts/make-intro-layers.py`).
- * Starts exactly like the native splash (centred car on brand green), then the car
- * settles into its logo spot, the clipboard pops in and each row is ticked.
+ * Starts like the native splash (centred car on brand green), then the car settles into
+ * its logo spot, the clipboard pops in and each row is ticked.
+ *
+ * - iOS: the splash car is 200 pt, same as here, so the hand-off is seamless.
+ * - Android 12+: the system splash shows a smaller car inside a circle, so the car here
+ *   starts at that size, then grows to fit the screen (tablets too).
  */
 
-const SIZE = 200; // same as the splash `imageWidth`
+const SIZE = 200; // logo box in pt; same as the iOS splash `imageWidth`
 const CROP_X = 176; // symbol px where the layers are cropped
 const CROP_SIDE = 671;
 const toPt = (px: number) => ((px - CROP_X) * SIZE) / CROP_SIDE;
@@ -49,13 +53,25 @@ const T = {
 };
 const EXIT_AT = T.rows + T.rowStep * (ROWS.length - 1) + T.checkLag + 340 + T.hold;
 
+const IS_ANDROID = Platform.OS === 'android';
+// Android splash: 288 dp icon, car drawn at 60% of it (see make-intro-layers.py).
+const CAR_WIDTH = ((795 - 178) * SIZE) / CROP_SIDE;
+const ANDROID_START_SCALE = (288 * 0.6 * ((795 - 178) / CROP_SIDE)) / CAR_WIDTH;
+
 type Props = {
-  onLayout?: () => void;
+  /** Called once the car image is loaded: hide the native splash here. */
+  onReady: () => void;
   onFinish: () => void;
 };
 
-export function IntroAnimation({ onLayout, onFinish }: Props) {
+export function IntroAnimation({ onReady, onFinish }: Props) {
   const reduceMotion = useReducedMotion();
+  const { width, height } = useWindowDimensions();
+  const [ready, setReady] = useState(false);
+
+  // Bigger logo on Android tablets; iOS keeps the splash size.
+  const finalScale = IS_ANDROID ? Math.min(1.7, Math.max(1, (Math.min(width, height) * 0.55) / SIZE)) : 1;
+  const startScale = IS_ANDROID ? ANDROID_START_SCALE : 1;
 
   const car = useSharedValue(0);
   const board = useSharedValue(0);
@@ -63,7 +79,15 @@ export function IntroAnimation({ onLayout, onFinish }: Props) {
   const checks = [useSharedValue(0), useSharedValue(0), useSharedValue(0), useSharedValue(0)];
   const exit = useSharedValue(0);
 
+  // Start once the car image is on screen; fall back in case `onLoadEnd` never fires.
   useEffect(() => {
+    const timer = setTimeout(() => setReady(true), 800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    onReady();
     const done = (finished?: boolean) => {
       'worklet';
       if (finished) runOnJS(onFinish)();
@@ -87,9 +111,9 @@ export function IntroAnimation({ onLayout, onFinish }: Props) {
       checks[i].value = withDelay(at + T.checkLag, withTiming(1, { duration: 340 }));
     });
     exit.value = withDelay(EXIT_AT, withTiming(1, { duration: 420, easing: Easing.in(Easing.quad) }, done));
-    // Shared values are stable; run once on mount.
+    // Shared values are stable; run once when ready.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [ready]);
 
   const backdropStyle = useAnimatedStyle(() => ({
     opacity: 1 - Math.max(0, exit.value * 1.4 - 0.4),
@@ -97,7 +121,9 @@ export function IntroAnimation({ onLayout, onFinish }: Props) {
 
   const logoStyle = useAnimatedStyle(() => ({
     opacity: 1 - exit.value,
-    transform: [{ scale: 1 + exit.value * 0.25 }],
+    transform: [
+      { scale: (startScale + (finalScale - startScale) * car.value) * (1 + exit.value * 0.25) },
+    ],
   }));
 
   const carStyle = useAnimatedStyle(() => ({
@@ -122,10 +148,13 @@ export function IntroAnimation({ onLayout, onFinish }: Props) {
   return (
     <Animated.View
       pointerEvents="none"
-      style={[StyleSheet.absoluteFill, styles.backdrop, backdropStyle]}
-      onLayout={onLayout}>
+      style={[StyleSheet.absoluteFill, styles.backdrop, backdropStyle]}>
       <Animated.View style={[styles.logo, logoStyle]}>
-        <Animated.Image source={require('@/../assets/images/intro/car.png')} style={[styles.layer, carStyle]} />
+        <Animated.Image
+          source={require('@/../assets/images/intro/car.png')}
+          style={[styles.layer, carStyle]}
+          onLoadEnd={() => setReady(true)}
+        />
         <Animated.View style={[styles.layer, boardStyle]}>
           <Image source={require('@/../assets/images/intro/board.png')} style={styles.layer} />
           {ROWS.map((row, i) => (

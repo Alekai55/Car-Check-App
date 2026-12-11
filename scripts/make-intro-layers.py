@@ -15,6 +15,7 @@ OUT = ROOT / 'assets/images/intro'
 CROP = (176, 177, 847, 848)  # mismo encuadre que splash-icon.png
 SIZE = 600  # 200 pt @3x
 GREEN = (31, 138, 76)
+ANDROID_CAR_RATIO = 0.6  # tamaño del coche en el splash de Android
 HALO = 13  # ancho del hueco verde entre coche y portapapeles (px del símbolo)
 
 # Huecos (líneas y ticks) dentro del papel, en coordenadas del símbolo.
@@ -114,6 +115,14 @@ def main():
     print(f'Desplazamiento del coche al centro: {dx}, {dy} px del símbolo (lado {x1 - x0})')
     Image.fromarray(car).crop((x0 - dx, y0 - dy, x1 - dx, y1 - dy)).resize((400, 400), Image.LANCZOS).save(
         ROOT / 'assets/images/splash-icon.png', optimize=True)
+
+    # Android 12+ recorta el icono del splash en un círculo (2/3 del lienzo):
+    # el coche va más pequeño para que no se corten los retrovisores.
+    centred = Image.open(ROOT / 'assets/images/splash-icon.png')
+    inner = round(400 * ANDROID_CAR_RATIO)
+    android = Image.new('RGBA', (400, 400), (0, 0, 0, 0))
+    android.alpha_composite(centred.resize((inner, inner), Image.LANCZOS), ((400 - inner) // 2,) * 2)
+    android.save(ROOT / 'assets/images/splash-icon-android.png', optimize=True)
 
 
 if __name__ == '__main__':

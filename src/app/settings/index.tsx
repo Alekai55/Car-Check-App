@@ -59,7 +59,7 @@ export default function SettingsScreen() {
   return (
     <Screen keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled">
       <GlassCard style={styles.summary}>
-        <SymbolView name={{ ios: 'car.fill', android: 'directions_car' }} size={36} tintColor={theme.tint} />
+        <SymbolView name={{ ios: 'car.fill', android: 'directions_car_filled' }} size={36} tintColor={theme.tint} />
         <View style={styles.summaryText}>
           <ThemedText type="subtitle">{saved?.model ?? 'Tu coche'}</ThemedText>
           <ThemedText themeColor="textSecondary">

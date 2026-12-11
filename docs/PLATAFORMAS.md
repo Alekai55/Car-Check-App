@@ -34,4 +34,6 @@ Car-Check es una sola app con dos caras: la misma lógica y los mismos datos, y 
 
 ## Notas de pruebas
 Anotar aquí lo que se vea al probar en cada dispositivo: qué gusta, qué falla y qué se descarta.
-- **Animación de entrada (compartida):** misma animación en los dos sistemas. En iOS el splash nativo muestra el coche a 200 pt y la animación arranca igual, sin salto. En Android 12+ el splash del sistema recorta el icono en un círculo, así que puede verse un pequeño salto al empezar: comprobar en el Nokia G21. En Expo Go se ve el splash de Expo Go, no el nuestro.
+- **Animación de entrada (compartida):** en iOS el splash muestra el coche a 200 pt y la animación arranca igual, sin salto. En Android 12+ el splash del sistema recorta el icono en un círculo: el splash de Android usa un coche más pequeño (`splash-icon-android.png`) y la animación arranca a ese tamaño y luego crece según la pantalla (más grande en tablet). En Expo Go se ve el splash de Expo Go, no el nuestro.
+- **Iconos de la barra en Android:** contorno sin seleccionar y relleno al seleccionar (pauta de Material 3). La fuente de Material Symbols de `expo-symbols` no trae variantes rellenas, así que van como PNG en `assets/images/tabs` (`src` del icono). La pestaña Ajustes usa un coche en Android.
+- **Pestaña Mantenimiento (solo iOS, de prueba):** cuarta pestaña con `list.clipboard` y un cartel "En mantenimiento". En Android está oculta (`hidden`).
