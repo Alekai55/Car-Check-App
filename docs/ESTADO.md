@@ -28,6 +28,9 @@
 - Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
 - Workflow `Auto-merge`: los PR de Claude (ramas `claude/...`) se fusionan solos en `main` cuando sus comprobaciones pasan.
 - Animación de entrada inspirada en el logo (iOS y Android): splash nativo con el coche → portapapeles y ticks animados → la app. Ver `DECISIONES.md`.
+- Animación de entrada ajustada a Android (splash con coche dentro del círculo, fundido, tamaño según pantalla) y arranque cuando la imagen está lista.
+- Android: iconos de la barra rellenos al seleccionar; Ajustes con icono de coche.
+- iOS: pestaña Mantenimiento de prueba con cartel "En mantenimiento".
 - Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
 
 ## Modelo de datos (borrador)
