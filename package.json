@@ -43,7 +43,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "publish:ios": "npx eas-cli@latest update --branch preview --platform ios --environment production"
+    "publish:ios": "npx eas-cli@latest update --branch preview --platform ios --environment production",
+    "publish:android": "npx eas-cli@latest update --branch preview --platform android --environment production"
   },
   "private": true
 }
