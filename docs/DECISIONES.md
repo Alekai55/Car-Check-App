@@ -143,3 +143,10 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 ## 2026-12-11 · Iconos rellenos en la barra de Android
 - **Decisión:** iconos de pestaña en Android como PNG de Material Symbols (contorno / relleno, sacados del repositorio oficial `google/material-design-icons`) con `src={{ default, selected }}`.
 - **Motivo:** la fuente de `expo-symbols` solo trae la versión de contorno. Alternativa descartada: `@expo/vector-icons` (dependencia extra y otro estilo de iconos).
+
+## 2026-12-11 · Publicar en Expo Go automáticamente al fusionar en main
+- **Decisión:** workflow `Publicar en Expo Go` (`.github/workflows/eas-update.yml`): en cada push a `main` que toque la app ejecuta `eas update --branch preview` (iOS y Android) y crea el canal `preview` si falta. Usa el secreto `EXPO_TOKEN`; sin él, avisa y no falla.
+- **Motivo:** usar y probar la app en el iPhone y el Nokia con el PC apagado, sin publicar a mano.
+- **Alcance:** solo llega el código JS y los recursos. Lo nativo (icono, splash, permisos, librerías nativas) pide `.apk` / `.ipa` nuevo. Las apps instaladas no reciben estas publicaciones (no tienen canal configurado): así una publicación nunca rompe una app instalada con nativo antiguo.
+- **Privacidad:** a Expo solo se sube el código; los datos siguen en el móvil.
+- **Alternativa descartada:** enviar las actualizaciones también a las apps instaladas (canal en `app.json`). Con `runtimeVersion` por versión de app, un cambio nativo sin subir la versión podría romperlas.
