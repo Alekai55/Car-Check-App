@@ -1,0 +1,79 @@
+# Fusiona solo en main los PR que abre Claude (ramas `claude/...` de este mismo
+# repositorio), sin aprobarlos a mano.
+# Si el PR lanza otras comprobaciones (por ejemplo "Android APK"), espera a que
+# terminen y solo fusiona si han ido bien. Si alguna falla, el PR se queda abierto.
+#
+# Usa `pull_request_target` y `workflow_run` para que funcione también con PR
+# abiertos antes de añadir este archivo. No descarga ni ejecuta el código del PR:
+# solo llama a la API de GitHub.
+name: Auto-merge
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_run:
+    workflows: ["Android APK", "iOS IPA (sin firmar)"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: automerge-${{ github.event.pull_request.head.ref || github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  automerge:
+    if: >-
+      (github.event_name == 'pull_request_target'
+        && github.event.pull_request.head.repo.full_name == github.repository
+        && startsWith(github.event.pull_request.head.ref, 'claude/')
+        && !github.event.pull_request.draft)
+      || (github.event_name == 'workflow_run'
+        && github.event.workflow_run.event == 'pull_request'
+        && github.event.workflow_run.head_repository.full_name == github.repository
+        && startsWith(github.event.workflow_run.head_branch, 'claude/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      HEAD_BRANCH: ${{ github.event.pull_request.head.ref || github.event.workflow_run.head_branch }}
+    steps:
+      # Margen para que GitHub cree las comprobaciones de los otros workflows.
+      - name: Esperar a que arranquen las comprobaciones
+        if: github.event_name == 'pull_request_target'
+        run: sleep 45
+
+      - name: Fusionar si todo está en verde
+        run: |
+          set -euo pipefail
+          owner="${REPO%%/*}"
+          pr=$(gh api "repos/$REPO/pulls?state=open&head=$owner:$HEAD_BRANCH" --jq '.[0] // empty')
+          if [ -z "$pr" ]; then echo "No hay PR abierto para $HEAD_BRANCH."; exit 0; fi
+
+          number=$(jq -r .number <<<"$pr")
+          sha=$(jq -r .head.sha <<<"$pr")
+          if [ "$(jq -r .draft <<<"$pr")" = true ]; then echo "PR #$number es borrador."; exit 0; fi
+
+          runs=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" \
+            --jq '[.check_runs[] | select(.name != "automerge")]')
+          pending=$(jq '[.[] | select(.status != "completed")] | length' <<<"$runs")
+          failed=$(jq '[.[] | select(.status == "completed"
+            and ((.conclusion // "") | IN("success", "skipped", "neutral") | not))] | length' <<<"$runs")
+
+          if [ "$failed" -gt 0 ]; then
+            echo "PR #$number: hay comprobaciones con error. No se fusiona."
+            jq -r '.[] | "\(.name): \(.conclusion)"' <<<"$runs"
+            exit 1
+          fi
+          if [ "$pending" -gt 0 ]; then
+            echo "PR #$number: $pending comprobaciones en marcha. Se fusionará al terminar."
+            exit 0
+          fi
+
+          gh api -X PUT "repos/$REPO/pulls/$number/merge" -f merge_method=squash -f sha="$sha"
+          echo "PR #$number fusionado en main."
+          gh api -X DELETE "repos/$REPO/git/refs/heads/$HEAD_BRANCH" || true
