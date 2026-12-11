@@ -4,7 +4,9 @@
 Las fechas y datos del coche (aceite, neumáticos, seguro, repostajes) se apuntan en notas u hojas sueltas que se pierden o se olvidan.
 
 ## Para quién
-Para mí, primero en mi iPhone (uso diario). La tablet Android, más adelante. Uso personal; no se publica.
+Para mí, en mi iPhone (uso diario) y en mi tablet Android. Uso personal; no se publica.
+
+También es un banco de pruebas: la misma app aprovechando lo mejor del diseño de cada sistema (Liquid Glass en iOS, Material 3 en Android) para comparar cómo resuelve cada uno lo mismo.
 
 Coche: Daewoo Lacetti.
 
@@ -27,7 +29,6 @@ Se construye de menos a más. Primera entrega: vehículo, repostajes y lavados.
 - Varios vehículos
 - Copia de seguridad o sincronización entre dispositivos
 - Fotos de facturas
-- Android (se adaptará después de tener la versión de iPhone)
 - Android Auto / CarPlay
 - Versión web
 
@@ -35,6 +36,7 @@ Se construye de menos a más. Primera entrega: vehículo, repostajes y lavados.
 - Simple y rápida de usar: registrar un repostaje en menos de 20 segundos.
 - Los datos viven en mi dispositivo.
 - Crecer por pasos, sin rehacer lo anterior.
+- Cada sistema con su diseño nativo; la lógica y los datos, compartidos.
 
 ## Ideas para más adelante
 - ITV y otros documentos con vencimiento

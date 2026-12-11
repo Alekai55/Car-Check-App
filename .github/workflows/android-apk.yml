@@ -1,0 +1,74 @@
+# Genera un .apk instalable directamente en Android (sin Google Play ni cuenta).
+# Va firmado con la clave de depuración que crea `expo prebuild`: vale para
+# instalarlo a mano, no para publicarlo en la tienda.
+# Se lanza a mano: Actions > "Android APK" > Run workflow.
+name: Android APK
+
+on:
+  workflow_dispatch:
+  # En cada PR que toque la app: comprueba que compila en Android y deja el .apk
+  # descargable en el resumen de la ejecución.
+  pull_request:
+    paths:
+      - .github/workflows/android-apk.yml
+      - src/**
+      - assets/**
+      - app.json
+      - package.json
+      - package-lock.json
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: npm ci
+
+      - name: Generar proyecto nativo Android
+        run: npx expo prebuild --platform android --clean --no-install
+
+      # versionCode creciente en cada ejecución: así cada APK nuevo se puede
+      # instalar encima del anterior (Android rechaza bajar de versión).
+      - name: Fijar versionCode
+        run: |
+          sed -i -E 's/versionCode [0-9]+/versionCode ${{ github.run_number }}/' android/app/build.gradle
+          grep -nE 'versionCode|signingConfig' android/app/build.gradle
+
+      # Todas las arquitecturas: vale para móviles ARM y para tablets x86.
+      - name: Compilar APK (release)
+        working-directory: android
+        run: |
+          ./gradlew assembleRelease --no-daemon \
+            -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86,x86_64
+
+      - name: Copiar .apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk car-check.apk
+
+      # Falla si el APK no está bien firmado o alineado, en vez de subir uno
+      # que Android rechace con "la aplicación no se ha instalado".
+      - name: Verificar firma y datos del APK
+        run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/zipalign" -c -P 16 -v 4 car-check.apk > /dev/null && echo "zipalign OK"
+          "$BT/apksigner" verify --verbose --print-certs car-check.apk
+          "$BT/aapt2" dump badging car-check.apk | grep -E "^(package|sdkVersion|targetSdkVersion|native-code)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: car-check-apk
+          path: car-check.apk
+          retention-days: 14

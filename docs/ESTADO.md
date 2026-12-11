@@ -1,7 +1,7 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-03
-**Fase:** en uso real vía Expo Go + EAS Update; siguiente gran paso: app instalable
+**Última actualización:** 2026-12-10
+**Fase:** en uso real en iPhone; siguiente gran paso: versión Android con diseño Material propio
 
 ## Hecho
 - Idea definida y alcance de la versión 1 (`docs/VISION.md`)
@@ -20,6 +20,12 @@
 - Copia de seguridad en Ajustes: exportar a `.json` (menú Compartir) e importar (reemplaza todo)
 - Publicada con EAS Update (rama `preview`, `npm run publish:ios`) para abrirla en Expo Go sin el PC
 - Botones de cabecera nativos (`UIBarButtonItem`) y botón "Añadir" dentro de cada lista.
+- Logo propio: icono iOS (Liquid Glass por capas), icono adaptativo Android, splash y favicon.
+- Decidido seguir con Expo para iOS + Android (no Flutter). Ver `DECISIONES.md`.
+- Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android. Se lanza a mano y también en cada PR que toque la app.
+- Primera adaptación a Android (probado en Nokia G21, Android 13): iconos Material en pestañas y pantallas, cabecera sólida sin título grande (ya no se solapa ni invade la barra de estado), botones de cabecera propios en Android (`headerButtons` en `src/components/header-items.tsx`), tarjetas con borde en vez de cristal y texto de copia de seguridad sin iCloud.
+- Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
+- Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
 
 ## Modelo de datos (borrador)
 - **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
@@ -33,6 +39,10 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 - Repostajes y Lavados: una lista y un botón "+" que abre un formulario rápido.
 - Ajustes: datos del vehículo.
 
+## Probar en el móvil
+- Expo Go en iPhone y Android a la vez con `npx expo start` (mismo QR). Guía para el usuario y versión final: `docs/PROBAR-EN-MOVIL.md`.
+- Fecha y selector segmentado ya tienen versión Android (Jetpack Compose): `date-field.android.tsx`, `segmented-field.android.tsx`. Pendiente probarlos en el Nokia G21.
+
 ## Plan de menos a más (un commit por paso)
 1. ✅ Proyecto Expo, documentos movidos y nombre cambiado
 2. ✅ Pestañas con Liquid Glass y paleta verde (pantallas vacías)
@@ -42,14 +52,24 @@ Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
 6. ✅ Consumo medio y gasto mensual (funciones en `src/lib/stats.ts`)
 
 ## Siguientes hitos (después)
-1. App instalable: web app en Vercel (PWA) o app nativa con Apple Developer. Ver `DECISIONES.md`.
+1. App instalable: app nativa con Sideloadly. Lanzar el workflow `iOS IPA (sin firmar)` e instalar el .ipa. Ver `DECISIONES.md`.
 1. Mantenimiento: aceite y neumáticos.
 2. Seguro con aviso de renovación.
 3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
-4. Adaptar a Android.
+4. Android: instalar el `.apk` del PR y repasar pantallas y formularios (fecha, selector segmentado).
+## Siguientes hitos
+Orden detallado en `docs/PLATAFORMAS.md`.
+1. Android base: iconos Material en pestañas, tarjeta Material en lugar de `GlassCard`, FAB "Añadir". Probar con el `.apk`.
+2. Formularios Android con Jetpack Compose (fecha, selectores).
+3. Material You y eliminar con "Deshacer" en Android.
+4. Tablet Android: barra lateral y dos columnas.
+5. Mantenimiento (aceite, neumáticos) para los dos sistemas.
+6. Seguro con aviso de renovación.
+7. Exclusivas: widgets de iOS y Android.
+- En paralelo: instalar el `.ipa` con Sideloadly (ver `DECISIONES.md`).
 
 ## Bloqueos y dudas
-- Decidir si se paga la cuenta de Apple Developer (99 €/año). Hace falta para instalar la app en el iPhone sin Expo Go.
+- ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).
 
 ## Al cerrar cada sesión
 Actualizar este archivo (hecho, siguiente paso) y anotar en `DECISIONES.md` lo que se haya decidido.

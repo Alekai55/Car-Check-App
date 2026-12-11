@@ -1,5 +1,6 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import { SQLiteProvider } from 'expo-sqlite';
+import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
 
 import AppTabs from '@/components/app-tabs';
@@ -18,6 +19,7 @@ export default function RootLayout() {
         colors: { ...base.colors, primary: colors.tint, background: colors.background, text: colors.text },
       }}>
       <SQLiteProvider databaseName="car-check.db" onInit={migrateDbIfNeeded}>
+        <StatusBar style="auto" />
         <AppTabs />
       </SQLiteProvider>
     </ThemeProvider>

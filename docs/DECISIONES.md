@@ -26,7 +26,7 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 ## 2026-12-03 · Nombre: Car-Check
 - **Decisión:** la app se llama Car-Check (antes "Mi Coche", provisional).
 
-## 2026-12-03 · Primero solo iOS
+## 2026-12-03 · Primero solo iOS (sustituida el 2026-12-10)
 - **Decisión:** desarrollar y probar solo en iPhone (iOS 27). Android se adapta más adelante.
 - **Motivo:** el uso diario será en el iPhone personal.
 
@@ -88,3 +88,43 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Dependencias:** `expo-sharing` (menú Compartir) y `expo-file-system` (escribir el archivo y elegirlo con `File.pickFileAsync`). Oficiales de Expo, incluidas en Expo Go, sin red.
 - **Descartado:** `expo-document-picker` (`expo-file-system` ya trae selector); copiar/pegar texto (frágil con muchos datos).
 - **Formato:** `{ app: "car-check", version: 1, exportedAt, vehicle, refuels[], washes[] }` sin ids. Validación en `src/lib/backup.ts`: si un solo registro es inválido, no se importa nada.
+
+## 2026-12-09 · App nativa en el iPhone con Sideloadly (sin cuenta de pago)
+- **Decisión:** generar un `.ipa` sin firmar con GitHub Actions (`.github/workflows/ios-ipa.yml`, runner `xcode-27`) e instalarlo con Sideloadly, que lo firma con un Apple ID gratuito.
+- **Motivo:** app nativa real sin pagar Apple Developer (99 €/año) ni tener Mac.
+- **Descartado:** EAS Build/TestFlight (exigen cuenta de pago para instalar en el dispositivo); PWA (habría que sustituir los componentes nativos).
+- **Consecuencias:** la app caduca cada 7 días y hay que refrescarla con Sideloadly (tiene refresco automático por wifi); máx. 3 apps con Apple ID gratuito. `ios.bundleIdentifier` = `com.alekai.carcheck`: no cambiarlo, o se pierden los datos al reinstalar. Los datos de Expo Go no pasan solos: exportar JSON en Expo Go e importarlo en la app instalada.
+
+## 2026-12-10 · Logo de la app
+- **Decisión:** icono verde con coche y portapapeles (`assets/images/logo-source.jpeg`, original). De él salen `icon.png` (fondo a sangre, sin esquinas: iOS y Android las recortan), el icono por capas de iOS 26+ (`assets/expo.icon`, símbolo blanco sobre degradado verde `#1F8A4C`, con efecto Liquid Glass), el icono adaptativo de Android (primer plano en zona segura, fondo verde, monocromo para iconos temáticos), splash y favicon.
+
+## 2026-12-10 · iOS + Android: seguir con Expo, no migrar a Flutter
+- **Pregunta:** usar Flutter para la lógica común y código nativo para el diseño de cada sistema.
+- **Decisión:** seguir con Expo (React Native). Ya hace eso: lógica y datos compartidos (`src/lib`, `src/db`) y componentes nativos reales en cada sistema.
+- **Motivo:** las pestañas nativas (`expo-router/native-tabs`) son `UITabBar` con Liquid Glass en iOS y barra Material 3 en Android; `@expo/ui` ofrece SwiftUI (`@expo/ui/swift-ui`) y Jetpack Compose (`@expo/ui/jetpack-compose`). Flutter dibuja sus propios widgets: Liquid Glass solo con paquetes de terceros (vistas nativas incrustadas). Migrar = reescribir todo.
+- **Cómo:** pantallas comunes; cuando el diseño difiera, archivos `*.ios.tsx` / `*.android.tsx` (Metro elige el suyo) o `Platform.OS`. `GlassCard` en Android → tarjeta Material.
+- **APK Android:** workflow de GitHub Actions (`expo prebuild` + `gradlew assembleRelease`), gratis y sin cuenta; se instala el `.apk` directamente.
+
+## 2026-12-11 · Expo Go en iPhone y Android a la vez
+- **Decisión:** seguir probando con Expo Go en los dos móviles (`npx expo start`, mismo QR). No hace falta *development build*: Expo Go incluye `expo-glass-effect`, las pestañas nativas y `@expo/ui` (SwiftUI y Jetpack Compose).
+- **Android:** `@expo/ui/swift-ui` no existe en Android, así que `DateField` y `SegmentedField` tienen variante `*.android.tsx` con la misma API: diálogo de fecha Material 3 (`DatePickerDialog`) y `SingleChoiceSegmentedButtonRow`. Sin dependencias nuevas.
+- **Detalle:** Material 3 trabaja con días UTC; la fecha se convierte a día local al entrar y salir del diálogo.
+- **Cuándo cambiar a development build:** widgets, librerías nativas que no sean de Expo o notificaciones push remotas.
+- **Guía para el usuario:** `docs/PROBAR-EN-MOVIL.md`.
+
+## 2026-12-10 · APK de Android para probar
+- **Decisión:** `.github/workflows/android-apk.yml` (runner `ubuntu-latest`, Java 17) compila un `.apk` release firmado con la clave de depuración que genera `expo prebuild`, para arm64 y armv7. Se descarga como artefacto `car-check-apk`.
+- **Motivo:** ver la app en Android gratis, sin cuenta de Google Play.
+- **Consecuencias:** `android.package` = `com.alekai.carcheck`: no cambiarlo. La clave de depuración cambia en cada compilación, así que para instalar una versión nueva hay que desinstalar la anterior (se pierden los datos: exportar JSON antes). Si se usa a diario, crear una clave propia guardada en los secretos de GitHub.
+
+## 2026-12-10 · Adaptación a Android sin dependencias nuevas
+- Iconos: SF Symbols en iOS y Material Symbols en Android con lo que ya trae `expo-symbols` (`name={{ ios, android }}`) y la prop `md` de las pestañas nativas. Alternativa descartada: `@expo/vector-icons` (dependencia extra innecesaria).
+- Cabecera: en Android no hay título grande ni cabecera transparente, así que se usa una cabecera sólida del color de fondo (`Platform.select` en `tab-stack.tsx`).
+- Botones de cabecera: `unstable_header*Items` solo existe en iOS; `headerButtons()` usa botones nativos en iOS y `headerRight` con React en Android. "Cancelar" no se muestra en Android (ya está la flecha atrás).
+- Se prefiere `Platform.select` dentro del componente a archivos `.android.tsx` mientras las diferencias sean pequeñas.
+## 2026-12-10 · iOS y Android a la vez, cada uno con su diseño
+- **Decisión:** desarrollar las dos plataformas en paralelo. Lógica y datos comunes; interfaz propia de cada sistema: Liquid Glass y SwiftUI en iOS, Material 3 Expressive y Jetpack Compose en Android (Material You, FAB, Snackbar, diseño de tablet).
+- **Motivo:** el objetivo no es solo tener la app, sino probar qué ofrece el diseño de cada sistema y cómo conviven en la misma app.
+- **Sustituye a:** "Primero solo iOS" (2026-12-03).
+- **Cómo:** variantes `*.ios.tsx` / `*.android.tsx` con la misma API; comparativa y notas de pruebas en `docs/PLATAFORMAS.md`. Las funciones nuevas se entregan para los dos sistemas.
+- **Pruebas:** iPhone con Expo Go o el `.ipa`; Android con Expo Go o el `.apk` del workflow. `@expo/ui/jetpack-compose` viene incluido en Expo Go.

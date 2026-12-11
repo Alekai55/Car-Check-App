@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert } from 'react-native';
 
 import { EmptyState } from '@/components/empty-state';
-import { iconItem } from '@/components/header-items';
+import { headerButtons } from '@/components/header-items';
 import { PrimaryButton } from '@/components/primary-button';
 import { RefuelCard } from '@/components/refuel-card';
 import { RefuelStats } from '@/components/refuel-stats';
@@ -40,7 +40,7 @@ export default function RefuelsScreen() {
     <Screen>
       <Stack.Screen
         options={{
-          unstable_headerRightItems: () => [iconItem('Añadir repostaje', 'plus', add)],
+          ...headerButtons({ right: [{ label: 'Añadir repostaje', icon: { ios: 'plus', android: 'add' }, onPress: add }] }),
         }}
       />
       {refuels === null ? (
@@ -48,7 +48,7 @@ export default function RefuelsScreen() {
       ) : refuels.length === 0 ? (
         <>
           <EmptyState
-            icon="fuelpump.fill"
+            icon={{ ios: 'fuelpump.fill', android: 'local_gas_station' }}
             title="Sin repostajes"
             message="Apunta el primero: fecha, litros, precio y kilómetros."
           />
