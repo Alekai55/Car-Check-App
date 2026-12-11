@@ -40,3 +40,8 @@ export const Spacing = {
 export const Radius = {
   card: 24,
 } as const;
+
+/** Logo green: native splash, Android icon background and entry animation. */
+export const Brand = {
+  green: '#1F8A4C',
+} as const;
