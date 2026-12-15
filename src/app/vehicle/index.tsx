@@ -2,20 +2,25 @@ import { router, Stack, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
+import { DocumentCard } from '@/components/document-card';
 import { GlassCard } from '@/components/glass-card';
 import { haptics } from '@/components/haptics';
 import { headerButtons } from '@/components/header-items';
+import { openDocument } from '@/components/open-document';
 import { PrimaryButton } from '@/components/primary-button';
+import { RecordRow } from '@/components/record-row';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { VehicleFields } from '@/components/vehicle-fields';
 import { Spacing } from '@/constants/theme';
+import { deleteDocument, listDocuments } from '@/db/documents';
 import { getVehicle, saveVehicle, type Vehicle } from '@/db/vehicle';
 import { useReminders } from '@/hooks/use-reminders';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n, type TranslationKey } from '@/i18n';
+import { documentTypeKey, type VehicleDocument } from '@/lib/documents';
 import { EMPTY_VEHICLE_FORM, validateVehicle, vehicleToForm, type VehicleForm } from '@/lib/vehicle';
 
 /** Vehicle details. The gear in the header opens the app settings (language, backup). */
@@ -26,6 +31,7 @@ export default function VehicleScreen() {
   const { sync } = useReminders();
   const [saved, setSaved] = useState<Vehicle | null>(null);
   const [form, setForm] = useState<VehicleForm>(EMPTY_VEHICLE_FORM);
+  const [documents, setDocuments] = useState<VehicleDocument[]>([]);
   const [message, setMessage] = useState<{ text: TranslationKey; error: boolean } | null>(null);
 
   const load = useCallback(() => {
@@ -33,6 +39,7 @@ export default function VehicleScreen() {
       setSaved(vehicle);
       if (vehicle) setForm(vehicleToForm(vehicle));
     });
+    listDocuments(db).then(setDocuments);
   }, [db]);
 
   // Reload on focus: a new refuel may have moved the odometer forward, or a backup was imported.
@@ -63,6 +70,25 @@ export default function VehicleScreen() {
     haptics.success();
     sync();
     setMessage({ text: 'common.saved', error: false });
+  };
+
+  const documentName = (document: VehicleDocument) => document.title ?? t(documentTypeKey(document.type));
+
+  // Deleting also removes the stored file, so it is always confirmed (no undo).
+  const confirmDelete = (document: VehicleDocument) => {
+    haptics.warning();
+    Alert.alert(t('documents.deleteTitle'), t('documents.deleteConfirm', { name: documentName(document) }), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('common.delete'),
+        style: 'destructive',
+        onPress: () =>
+          deleteDocument(db, document).then(() => {
+            sync();
+            load();
+          }),
+      },
+    ]);
   };
 
   return (
@@ -102,6 +128,29 @@ export default function VehicleScreen() {
           {t(message.text)}
         </ThemedText>
       )}
+
+      <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionTitle}>
+        {t('documents.section').toUpperCase()}
+      </ThemedText>
+      {documents.length === 0 && (
+        <ThemedText themeColor="textSecondary" style={styles.hint}>
+          {t('documents.emptyHint')}
+        </ThemedText>
+      )}
+      {documents.map((document) => (
+        <RecordRow
+          key={document.id}
+          href={{ pathname: '/vehicle/document', params: { id: document.id } }}
+          onPress={() => openDocument(document.fileName, document.mimeType, documentName(document), t('documents.openFailed'))}
+          onDelete={() => confirmDelete(document)}
+          hint={t('documents.rowHint')}>
+          <DocumentCard document={document} />
+        </RecordRow>
+      ))}
+      <PrimaryButton title={t('documents.add')} variant="secondary" onPress={() => router.push('/vehicle/document')} />
+      <ThemedText type="small" themeColor="textSecondary" style={styles.hint}>
+        {t('documents.private')}
+      </ThemedText>
     </Screen>
   );
 }
@@ -122,5 +171,8 @@ const styles = StyleSheet.create({
   },
   message: {
     textAlign: 'center',
+  },
+  hint: {
+    marginHorizontal: Spacing.three,
   },
 });

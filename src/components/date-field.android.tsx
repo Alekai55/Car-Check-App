@@ -8,13 +8,19 @@ import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { toIsoDate } from '@/lib/format';
 
-type Props = { label?: string; value: Date; onChange: (date: Date) => void };
+type Props = {
+  label?: string;
+  value: Date;
+  onChange: (date: Date) => void;
+  /** Dates after today too (expiry dates). By default only past dates. */
+  allowFuture?: boolean;
+};
 
 /**
  * Android version of the date row: tapping the date opens the Material 3 date dialog
  * (Jetpack Compose, `@expo/ui`). Same API as `date-field.tsx` (SwiftUI, iOS).
  */
-export function DateField({ label, value, onChange }: Props) {
+export function DateField({ label, value, onChange, allowFuture }: Props) {
   const theme = useTheme();
   const { t, f } = useI18n();
   const text = label ?? t('common.date');
@@ -38,7 +44,7 @@ export function DateField({ label, value, onChange }: Props) {
         <Host>
           <DatePickerDialog
             initialDate={initialDate}
-            selectableDates={{ end: new Date() }}
+            selectableDates={allowFuture ? undefined : { end: new Date() }}
             color={theme.tint}
             confirmButtonLabel={t('common.accept')}
             dismissButtonLabel={t('common.cancel')}

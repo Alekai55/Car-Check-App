@@ -95,6 +95,9 @@ export function BackupSection(props: Props = {}) {
         </ThemedText>
         <PrimaryButton title={t('backup.export')} onPress={onExport} disabled={busy} />
         <PrimaryButton title={t('backup.import')} variant="secondary" onPress={onImport} disabled={busy} />
+        <ThemedText type="small" themeColor="textSecondary">
+          {t('backup.documentsNote')}
+        </ThemedText>
       </GlassCard>
     </>
   );

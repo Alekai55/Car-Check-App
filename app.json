@@ -47,6 +47,14 @@
         {
           "color": "#1F8A4C"
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Car-Check usa la cámara para fotografiar los documentos del coche. Las fotos se guardan solo en este móvil.",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

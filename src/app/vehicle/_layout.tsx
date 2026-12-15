@@ -9,6 +9,7 @@ export default function Layout() {
   return (
     <TabStack title={t('vehicle.title')}>
       <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
+      <Stack.Screen name="document" options={{ presentation: 'modal' }} />
     </TabStack>
   );
 }

@@ -7,13 +7,13 @@ import { Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 
-type Props = { href: Href; onDelete: () => void; children: ReactNode };
+type Props = { href: Href; onDelete: () => void; onPress?: () => void; hint?: string; children: ReactNode };
 
 /**
  * Android list row: tap to edit (with the Material ripple), swipe left to delete; the
  * screen then offers "Undo" in a snackbar. Same API as `record-row.tsx` (iOS).
  */
-export function RecordRow({ href, onDelete, children }: Props) {
+export function RecordRow({ href, onDelete, onPress, hint, children }: Props) {
   const theme = useTheme();
   const { t } = useI18n();
 
@@ -21,9 +21,11 @@ export function RecordRow({ href, onDelete, children }: Props) {
     <SwipeDelete onDelete={onDelete}>
       <View style={styles.clip}>
         <Pressable
-          onPress={() => router.push(href)}
+          onPress={onPress ?? (() => router.push(href))}
+          // When a tap does something else, touch and hold edits.
+          onLongPress={onPress && (() => router.push(href))}
           accessibilityRole="button"
-          accessibilityHint={t('row.hint')}
+          accessibilityHint={hint ?? t('row.hint')}
           accessibilityActions={[{ name: 'delete', label: t('common.delete') }]}
           onAccessibilityAction={(event) => event.nativeEvent.actionName === 'delete' && onDelete()}
           android_ripple={{ color: theme.tintSoft, foreground: true }}>

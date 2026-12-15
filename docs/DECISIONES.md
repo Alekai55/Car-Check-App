@@ -190,3 +190,11 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **ITV:** regla de turismos particulares en España a partir de la fecha de matriculación (nuevo campo opcional del vehículo): la primera a los 4 años, cada 2 años hasta los 10 y después anual. El intervalo depende de la edad del coche en la última ITV.
 - **Avisos:** notificaciones locales con `expo-notifications` (oficial; en Expo Go funcionan las locales, no las push): una semana antes y el mismo día a las 10:00. Cada vez se cancelan todas y se vuelven a planificar (al abrir la app, al volver a ella, al guardar), así nunca quedan avisos viejos. Sin servidor.
 - **Copia de seguridad v2:** incluye mantenimiento, intervalos cambiados y fecha de matriculación. Las copias v1 se siguen importando.
+
+## 2026-12-15 · Documentos del vehículo
+- **Qué:** en la pestaña Vehículo, una sección "Documentación" para guardar el seguro, el permiso de circulación, la ficha técnica u otros, como PDF o foto, con fecha de caducidad opcional. Tocar un documento lo abre con el visor del sistema (Quick Look en iOS, la app elegida en Android, con `File.preview` de `expo-file-system`); si no se puede, se comparte. Mantener pulsado o el menú abre la edición.
+- **Dónde se guardan:** se copian a `documents/` dentro de la app (`Paths.document`) y en SQLite solo va el nombre del archivo (migración v6). No salen del móvil.
+- **Avisos:** un documento con fecha de caducidad avisa una semana antes y el día, igual que el mantenimiento. Así se cubre "seguro con aviso" sin una sección aparte.
+- **Copia de seguridad:** los archivos no entran en el `.json` (podrían pesar mucho); se avisa en Ajustes de que se guarden también en la nube.
+- **Dependencia nueva:** `expo-image-picker` (oficial, incluida en Expo Go) para hacer la foto con la cámara. Para elegir un archivo se usa `File.pickFileAsync` de `expo-file-system`, ya instalado. Alternativa: `expo-document-picker`, que no hace fotos. Se pide solo permiso de cámara, no de galería ni micrófono.
+- **Borrar:** pide confirmación también en Android, porque borra el archivo y no se puede deshacer.

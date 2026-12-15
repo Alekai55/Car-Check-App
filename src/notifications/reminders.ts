@@ -3,9 +3,11 @@ import { AndroidImportance } from 'expo-notifications';
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { Platform } from 'react-native';
 
+import { listDocuments } from '@/db/documents';
 import { loadMaintenanceState } from '@/db/maintenance';
 import type { TranslationKey, TranslationParams } from '@/i18n';
 import type { Formatters } from '@/lib/format';
+import { documentTypeKey } from '@/lib/documents';
 import { allDues, maintenanceTypeKey } from '@/lib/maintenance';
 import { planReminders, type Reminder } from '@/lib/reminders';
 
@@ -54,7 +56,21 @@ export async function syncReminders(db: SQLiteDatabase, { t, f }: I18nLike) {
   const state = await loadMaintenanceState(db);
   const items = allDues(state)
     .filter((due) => due.remindOn !== null)
-    .map((due) => ({ id: due.type, title: t(maintenanceTypeKey(due.type)), dueOn: due.remindOn as string }));
+    .map((due): { id: string; title: string; dueOn: string } => ({
+      id: due.type,
+      title: t(maintenanceTypeKey(due.type)),
+      dueOn: due.remindOn as string,
+    }));
+  // Documents that expire (insurance, mostly) are reminded the same way.
+  const documents = (await listDocuments(db))
+    .filter((document) => document.expiresOn !== null)
+    .map((document) => ({
+      id: `document-${document.id}`,
+      title: document.title ?? t(documentTypeKey(document.type)),
+      dueOn: document.expiresOn as string,
+    }));
+  items.push(...documents);
+  const isDocument = (id: string) => id.startsWith('document-');
 
   const reminders: Reminder[] = planReminders(items, new Date());
   await Notifications.cancelAllScheduledNotificationsAsync();
@@ -66,11 +82,15 @@ export async function syncReminders(db: SQLiteDatabase, { t, f }: I18nLike) {
   }
   for (const reminder of reminders) {
     const onTheDay = reminder.kind === 'due';
+    const document = isDocument(reminder.id);
+    const title = document
+      ? t('notify.expiresTitle', { item: reminder.title })
+      : t(onTheDay ? 'notify.todayTitle' : 'notify.dueTitle', { item: reminder.title });
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: t(onTheDay ? 'notify.todayTitle' : 'notify.dueTitle', { item: reminder.title }),
-        body: t('notify.dueBody', { date: f.date(reminder.dueOn) }),
-        data: { url: '/maintenance' },
+        title,
+        body: t(document ? 'notify.expiresBody' : 'notify.dueBody', { date: f.date(reminder.dueOn) }),
+        data: { url: document ? '/vehicle' : '/maintenance' },
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,

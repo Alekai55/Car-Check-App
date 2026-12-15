@@ -6,10 +6,10 @@ import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 
-type Props = { label: string; value: Date | null; onChange: (date: Date | null) => void };
+type Props = { label: string; value: Date | null; onChange: (date: Date | null) => void; allowFuture?: boolean };
 
 /** A date that can be left empty: "Add" until set, then the native picker and "Remove date". */
-export function OptionalDateField({ label, value, onChange }: Props) {
+export function OptionalDateField({ label, value, onChange, allowFuture }: Props) {
   const theme = useTheme();
   const { t } = useI18n();
 
@@ -34,7 +34,7 @@ export function OptionalDateField({ label, value, onChange }: Props) {
 
   return (
     <View>
-      <DateField label={label} value={value} onChange={onChange} />
+      <DateField label={label} value={value} onChange={onChange} allowFuture={allowFuture} />
       <Pressable onPress={() => onChange(null)} accessibilityRole="button" hitSlop={8} style={styles.remove}>
         <ThemedText type="small" style={{ color: theme.danger }}>
           {t('vehicle.removeDate')}

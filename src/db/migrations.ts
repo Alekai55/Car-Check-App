@@ -78,6 +78,20 @@ const MIGRATIONS: ((db: SQLiteDatabase) => Promise<void>)[] = [
       ALTER TABLE vehicle ADD COLUMN registration_date TEXT;
     `);
   },
+  // v6: vehicle documents. The files live in the app's documents folder; this keeps their names.
+  async (db) => {
+    await db.execAsync(`
+      CREATE TABLE document (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        type TEXT NOT NULL,
+        title TEXT,
+        expires_on TEXT,
+        file_name TEXT NOT NULL,
+        mime_type TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+    `);
+  },
 ];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {
