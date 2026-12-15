@@ -61,7 +61,34 @@
         {
           "locationWhenInUsePermission": "Car-Check usa tu ubicación para ordenar las gasolineras por distancia. No sale del móvil."
         }
-      ]
+      ],
+      [
+        "expo-widgets",
+        {
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "Summary",
+              "displayName": "Car-Check",
+              "description": "Próximo mantenimiento o documento que caduca, y tu consumo medio.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ]
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "minWidth": 110,
+                "minHeight": 110,
+                "resizeMode": "both"
+              }
+            }
+          ]
+        }
+      ],
+      "expo-quick-actions"
     ],
     "experiments": {
       "typedRoutes": true,

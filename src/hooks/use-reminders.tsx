@@ -4,6 +4,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, Linking } from 'react-native';
 
+import { syncWidgets } from '@/widgets';
 import { useI18n } from '@/i18n';
 import {
   getReminderPermission,
@@ -15,12 +16,14 @@ import {
 /** Reminder permission, a way to ask for it, and `sync()` to re-plan after a change. */
 export function useReminders() {
   const db = useSQLiteContext();
-  const { t, f } = useI18n();
+  const { t, tm, f } = useI18n();
   const [permission, setPermission] = useState<ReminderPermission | null>(null);
 
+  // Reminders and the home screen widget follow the same data, so they refresh together.
   const sync = useCallback(() => {
     syncReminders(db, { t, f }).catch(() => {});
-  }, [db, t, f]);
+    syncWidgets(db, { t, tm, f }).catch(() => {});
+  }, [db, t, tm, f]);
 
   useEffect(() => {
     getReminderPermission().then(setPermission);
@@ -55,7 +58,8 @@ export function RemindersSync() {
 
   useEffect(() => {
     sync();
-    const subscription = AppState.addEventListener('change', (state) => state === 'active' && sync());
+    // Also on leaving the app, so the widget shows what was just saved.
+    const subscription = AppState.addEventListener('change', (state) => state !== 'inactive' && sync());
     return () => subscription.remove();
   }, [sync]);
 

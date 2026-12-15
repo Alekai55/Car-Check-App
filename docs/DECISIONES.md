@@ -217,3 +217,15 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Decisión:** los móviles siguen en vertical; las tablets (lado corto ≥ 600 dp) pueden girar. `app.json` permite todas las orientaciones y al arrancar se bloquea en vertical si no es tablet (`use-orientation-lock.ts`).
 - **Diseño:** en pantallas anchas el contenido no pasa de 760 dp y queda centrado (`MAX_CONTENT_WIDTH`), y Mantenimiento usa 3 columnas. La vista de lista y detalle en dos columnas queda para más adelante.
 - **Dependencia nueva:** `expo-screen-orientation` (oficial, incluida en Expo Go). Alternativa: dejar `portrait` fijo, y en la tablet no se podría girar.
+
+## 2026-12-15 · Widget "Car-Check" en la pantalla de inicio
+- **Qué:** un widget (pequeño y mediano en iOS, 2×2 redimensionable en Android) con el coche, lo próximo que toca (mantenimiento o documento que caduca, con su color de estado) y el consumo medio y el último €/L.
+- **Cómo:** `expo-widgets` (oficial, SDK 58). Diseño con SwiftUI (`summary.ios.tsx`) y Jetpack Compose (`summary.android.tsx`) desde Expo UI; la función con `'widget'` se ejecuta fuera de la app, así que la app le manda los textos ya traducidos (`src/widgets/index.ts`, `updateSnapshot`). Se actualiza a la vez que los avisos: al abrir la app, al volver a ella, al salir y al guardar.
+- **Expo Go:** no incluye `expo-widgets`. La app comprueba si el módulo existe (`requireOptionalNativeModule`) y, si no, no hace nada. Solo se ve en el APK y el IPA.
+- **Sin `initialLayout`:** el script que genera el diseño inicial falla al evaluarse (`__d is not defined`) en esta versión; sin él, el widget aparece en cuanto se abre la app una vez.
+- **iOS con Sideloadly:** el widget necesita un App Group (`group.com.alekai.carcheck`). Con un Apple ID gratuito puede que Sideloadly no lo firme; probarlo al instalar el IPA.
+
+## 2026-12-15 · Accesos directos del icono
+- **Qué:** al mantener pulsado el icono: "Añadir repostaje", "Añadir lavado" y "Gasolineras cerca". Abren la pantalla con Expo Router (`params.href`). Los títulos siguen el idioma de la app.
+- **Dependencia nueva:** `expo-quick-actions` 6.0.2, de Evan Bacon (Expo), no oficial del SDK pero la usada en proyectos Expo. Versión fijada (sin `^`). Alternativa: un plugin propio con `shortcuts.xml` en Android y código nativo en iOS para recibir el acceso directo.
+- **Expo Go:** sin el módulo nativo no hace nada. Iconos: SF Symbols en iOS; en Android, sin icono propio por ahora.

@@ -217,6 +217,9 @@ export const gl: Translations = {
   'appearance.dynamic': 'Cores do fondo de pantalla',
   'appearance.dynamicHint': 'Usa as cores do teu fondo de pantalla (Material You) en vez do verde de Car-Check.',
   'appearance.unavailable': 'Dispoñible en Android 12 ou posterior.',
+  'widget.next': 'Próximo aviso',
+  'widget.allGood': 'Todo ao día',
+  'widget.nothingSoon': 'Sen avisos pendentes',
   'language.section': 'Idioma',
   'language.system': 'Igual que o sistema',
 

@@ -217,6 +217,9 @@ export const eu: Translations = {
   'appearance.dynamic': 'Pantaila-atzealdearen koloreak',
   'appearance.dynamicHint': 'Erabili zure pantaila-atzealdearen koloreak (Material You) Car-Check-en berdearen ordez.',
   'appearance.unavailable': 'Android 12 edo berriagoetan erabilgarri.',
+  'widget.next': 'Hurrengo abisua',
+  'widget.allGood': 'Dena egunean',
+  'widget.nothingSoon': 'Ez dago abisurik',
   'language.section': 'Hizkuntza',
   'language.system': 'Sistemaren berdina',
 

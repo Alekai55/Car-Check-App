@@ -217,6 +217,9 @@ export const en: Translations = {
   'appearance.dynamic': 'Wallpaper colours',
   'appearance.dynamicHint': 'Use your wallpaper colours (Material You) instead of Car-Check green.',
   'appearance.unavailable': 'Available on Android 12 or later.',
+  'widget.next': 'Coming up',
+  'widget.allGood': 'All up to date',
+  'widget.nothingSoon': 'Nothing due',
   'language.section': 'Language',
   'language.system': 'Same as system',
 

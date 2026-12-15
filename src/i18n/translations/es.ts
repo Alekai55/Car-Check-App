@@ -229,6 +229,9 @@ export const es = {
   'appearance.dynamic': 'Colores del fondo de pantalla',
   'appearance.dynamicHint': 'Usa los colores de tu fondo de pantalla (Material You) en lugar del verde de Car-Check.',
   'appearance.unavailable': 'Disponible en Android 12 o posterior.',
+  'widget.next': 'Próximo aviso',
+  'widget.allGood': 'Todo al día',
+  'widget.nothingSoon': 'Sin avisos pendientes',
   'language.section': 'Idioma',
   'language.system': 'Igual que el sistema',
 

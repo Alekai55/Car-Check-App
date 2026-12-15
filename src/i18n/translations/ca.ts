@@ -217,6 +217,9 @@ export const ca: Translations = {
   'appearance.dynamic': 'Colors del fons de pantalla',
   'appearance.dynamicHint': 'Fa servir els colors del teu fons de pantalla (Material You) en lloc del verd de Car-Check.',
   'appearance.unavailable': 'Disponible a Android 12 o posterior.',
+  'widget.next': 'Proper avís',
+  'widget.allGood': 'Tot al dia',
+  'widget.nothingSoon': 'Cap avís pendent',
   'language.section': 'Idioma',
   'language.system': 'Igual que el sistema',
 
