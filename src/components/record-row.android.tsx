@@ -7,13 +7,21 @@ import { Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 
-type Props = { href: Href; onDelete: () => void; onPress?: () => void; hint?: string; children: ReactNode };
+type Props = {
+  href: Href;
+  onDelete: () => void;
+  onPress?: () => void;
+  hint?: string;
+  /** On Android, "Duplicate" is a screen-reader action (no context menus in Material lists). */
+  duplicateHref?: Href;
+  children: ReactNode;
+};
 
 /**
  * Android list row: tap to edit (with the Material ripple), swipe left to delete; the
  * screen then offers "Undo" in a snackbar. Same API as `record-row.tsx` (iOS).
  */
-export function RecordRow({ href, onDelete, onPress, hint, children }: Props) {
+export function RecordRow({ href, onDelete, onPress, hint, duplicateHref, children }: Props) {
   const theme = useTheme();
   const { t } = useI18n();
 
@@ -26,8 +34,14 @@ export function RecordRow({ href, onDelete, onPress, hint, children }: Props) {
           onLongPress={onPress && (() => router.push(href))}
           accessibilityRole="button"
           accessibilityHint={hint ?? t('row.hint')}
-          accessibilityActions={[{ name: 'delete', label: t('common.delete') }]}
-          onAccessibilityAction={(event) => event.nativeEvent.actionName === 'delete' && onDelete()}
+          accessibilityActions={[
+            { name: 'delete', label: t('common.delete') },
+            ...(duplicateHref ? [{ name: 'duplicate', label: t('common.duplicate') }] : []),
+          ]}
+          onAccessibilityAction={(event) => {
+            if (event.nativeEvent.actionName === 'delete') onDelete();
+            else if (event.nativeEvent.actionName === 'duplicate' && duplicateHref) router.push(duplicateHref);
+          }}
           android_ripple={{ color: theme.tintSoft, foreground: true }}>
           {children}
         </Pressable>

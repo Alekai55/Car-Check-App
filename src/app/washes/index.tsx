@@ -91,7 +91,10 @@ export default function WashesScreen() {
               </GlassCard>
             }
             renderItem={(wash) => (
-              <RecordRow href={{ pathname: '/washes/form', params: { id: wash.id } }} onDelete={() => remove(wash)}>
+              <RecordRow
+                href={{ pathname: '/washes/form', params: { id: wash.id } }}
+                duplicateHref={{ pathname: '/washes/form', params: { copy: wash.id } }}
+                onDelete={() => remove(wash)}>
                 <WashCard wash={wash} />
               </RecordRow>
             )}

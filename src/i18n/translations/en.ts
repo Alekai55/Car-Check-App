@@ -3,6 +3,7 @@ import type { Translations } from './es';
 export const en: Translations = {
   'common.save': 'Save',
   'common.cancel': 'Cancel',
+  'common.duplicate': 'Duplicate',
   'common.delete': 'Delete',
   'common.accept': 'OK',
   'common.saved': 'Saved',

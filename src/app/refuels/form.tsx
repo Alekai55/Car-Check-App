@@ -21,6 +21,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { useI18n, type TranslationKey } from '@/i18n';
 import { decimalToInput, toIsoDate } from '@/lib/format';
 import {
+  duplicateRefuelForm,
   EMPTY_REFUEL_FORM,
   odometerConflict,
   refuelPreview,
@@ -36,10 +37,12 @@ export default function RefuelFormScreen() {
   const db = useSQLiteContext();
   const theme = useTheme();
   const { t, f } = useI18n();
-  const params = useLocalSearchParams<{ id?: string }>();
+  // `copy`: a new refuel filled in from another one (iOS context menu "Duplicate").
+  const params = useLocalSearchParams<{ id?: string; copy?: string }>();
   const id = params.id ? Number(params.id) : null;
+  const copyId = id === null && params.copy ? Number(params.copy) : null;
 
-  const [form, setForm] = useState<RefuelForm | null>(id === null ? EMPTY_REFUEL_FORM() : null);
+  const [form, setForm] = useState<RefuelForm | null>(id === null && copyId === null ? EMPTY_REFUEL_FORM() : null);
   const [error, setError] = useState<TranslationKey | null>(null);
   const [saving, setSaving] = useState(false);
   // Other refuels (to check the km) and hints taken from the last one.
@@ -54,6 +57,8 @@ export default function RefuelFormScreen() {
         if (refuel) setForm(refuelToForm(refuel));
         else router.back();
       });
+    } else if (copyId !== null) {
+      getRefuel(db, copyId).then((refuel) => setForm(refuel ? duplicateRefuelForm(refuel) : EMPTY_REFUEL_FORM()));
     }
     Promise.all([listRefuels(db), getVehicle(db)]).then(([refuels, vehicle]) => {
       setHistory(refuels);
@@ -63,7 +68,7 @@ export default function RefuelFormScreen() {
         km: vehicle?.currentKm ? String(vehicle.currentKm) : undefined,
       });
     });
-  }, [db, id]);
+  }, [db, id, copyId]);
 
   if (form === null) return <ActivityIndicator style={styles.loading} />;
 

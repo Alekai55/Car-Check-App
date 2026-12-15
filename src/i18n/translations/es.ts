@@ -7,6 +7,7 @@ export const es = {
   // Common
   'common.save': 'Guardar',
   'common.cancel': 'Cancelar',
+  'common.duplicate': 'Duplicar',
   'common.delete': 'Eliminar',
   'common.accept': 'Aceptar',
   'common.saved': 'Guardado',

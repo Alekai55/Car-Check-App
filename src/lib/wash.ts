@@ -36,6 +36,11 @@ export function washToForm(wash: Wash): WashForm {
   };
 }
 
+/** A new wash like this one ("Duplicate"): same type, place and price, today, no notes. */
+export function duplicateWashForm(wash: Wash, today: Date = new Date()): WashForm {
+  return { ...washToForm(wash), date: today, notes: '' };
+}
+
 export type WashValidation = { ok: true; wash: NewWash } | { ok: false; error: TranslationKey };
 
 export function validateWash(form: WashForm, today: Date = new Date()): WashValidation {

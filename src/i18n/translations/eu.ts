@@ -3,6 +3,7 @@ import type { Translations } from './es';
 export const eu: Translations = {
   'common.save': 'Gorde',
   'common.cancel': 'Utzi',
+  'common.duplicate': 'Bikoiztu',
   'common.delete': 'Ezabatu',
   'common.accept': 'Ados',
   'common.saved': 'Gordeta',

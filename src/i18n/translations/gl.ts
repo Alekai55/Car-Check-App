@@ -3,6 +3,7 @@ import type { Translations } from './es';
 export const gl: Translations = {
   'common.save': 'Gardar',
   'common.cancel': 'Cancelar',
+  'common.duplicate': 'Duplicar',
   'common.delete': 'Eliminar',
   'common.accept': 'Aceptar',
   'common.saved': 'Gardado',

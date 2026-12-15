@@ -87,6 +87,7 @@ export default function RefuelsScreen() {
             renderItem={(refuel) => (
               <RecordRow
                 href={{ pathname: '/refuels/form', params: { id: refuel.id } }}
+                duplicateHref={{ pathname: '/refuels/form', params: { copy: refuel.id } }}
                 onDelete={() => remove(refuel)}>
                 <RefuelCard refuel={refuel} />
               </RecordRow>

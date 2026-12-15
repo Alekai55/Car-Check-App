@@ -1,6 +1,6 @@
 import { describe, it, expect } from '@jest/globals';
 
-import { EMPTY_REFUEL_FORM, odometerConflict, refuelPreview, refuelTotal, validateRefuel, type RefuelForm } from '@/lib/refuel';
+import { duplicateRefuelForm, EMPTY_REFUEL_FORM, odometerConflict, refuelPreview, refuelTotal, validateRefuel, type RefuelForm } from '@/lib/refuel';
 
 const form = (values: Partial<RefuelForm>): RefuelForm => ({ ...EMPTY_REFUEL_FORM(), date: new Date(2026, 11, 10), ...values });
 const today = new Date(2026, 11, 15);
@@ -72,5 +72,15 @@ describe('odometerConflict', () => {
 
   it('is fine when km go up', () => {
     expect(odometerConflict(refuels, { ...next, odometerKm: 1700 }, null)).toBeNull();
+  });
+});
+
+describe('duplicateRefuelForm', () => {
+  it('copies litres, price and tank for today, with the km to type', () => {
+    const copy = duplicateRefuelForm(
+      { id: 1, date: '2026-11-01', liters: 35.5, pricePerLiter: 1.459, odometerKm: 1000, isFullTank: false },
+      today,
+    );
+    expect(copy).toEqual({ date: today, liters: '35,5', pricePerLiter: '1,459', odometerKm: '', isFullTank: false, total: '' });
   });
 });
