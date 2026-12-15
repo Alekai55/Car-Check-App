@@ -13,6 +13,7 @@ import { ThemedText } from '@/components/themed-text';
 import { VehicleFields } from '@/components/vehicle-fields';
 import { Spacing } from '@/constants/theme';
 import { getVehicle, saveVehicle, type Vehicle } from '@/db/vehicle';
+import { useReminders } from '@/hooks/use-reminders';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n, type TranslationKey } from '@/i18n';
 import { EMPTY_VEHICLE_FORM, validateVehicle, vehicleToForm, type VehicleForm } from '@/lib/vehicle';
@@ -22,6 +23,7 @@ export default function VehicleScreen() {
   const db = useSQLiteContext();
   const theme = useTheme();
   const { t, f } = useI18n();
+  const { sync } = useReminders();
   const [saved, setSaved] = useState<Vehicle | null>(null);
   const [form, setForm] = useState<VehicleForm>(EMPTY_VEHICLE_FORM);
   const [message, setMessage] = useState<{ text: TranslationKey; error: boolean } | null>(null);
@@ -43,8 +45,8 @@ export default function VehicleScreen() {
     return () => clearTimeout(timer);
   }, [message]);
 
-  const update = (field: keyof VehicleForm, text: string) => {
-    setForm((current) => ({ ...current, [field]: text }));
+  const update = <K extends keyof VehicleForm>(field: K, value: VehicleForm[K]) => {
+    setForm((current) => ({ ...current, [field]: value }));
     setMessage(null);
   };
 
@@ -59,6 +61,7 @@ export default function VehicleScreen() {
     setSaved(result.vehicle);
     setForm(vehicleToForm(result.vehicle));
     haptics.success();
+    sync();
     setMessage({ text: 'common.saved', error: false });
   };
 

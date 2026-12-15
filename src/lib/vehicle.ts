@@ -1,13 +1,19 @@
 import type { Vehicle } from '@/db/vehicle';
 import type { TranslationKey } from '@/i18n';
+import { fromIsoDate, toIsoDate } from '@/lib/format';
 
-export type VehicleForm = { plate: string; model: string; currentKm: string };
+export type VehicleForm = { plate: string; model: string; currentKm: string; registrationDate: Date | null };
 
-export const EMPTY_VEHICLE_FORM: VehicleForm = { plate: '', model: '', currentKm: '' };
+export const EMPTY_VEHICLE_FORM: VehicleForm = { plate: '', model: '', currentKm: '', registrationDate: null };
 
 /** Stored vehicle -> editable form values. */
 export function vehicleToForm(vehicle: Vehicle): VehicleForm {
-  return { plate: vehicle.plate, model: vehicle.model, currentKm: vehicle.currentKm?.toString() ?? '' };
+  return {
+    plate: vehicle.plate,
+    model: vehicle.model,
+    currentKm: vehicle.currentKm?.toString() ?? '',
+    registrationDate: vehicle.registrationDate ? fromIsoDate(vehicle.registrationDate) : null,
+  };
 }
 
 export type VehicleValidation = { ok: true; vehicle: Vehicle } | { ok: false; error: TranslationKey };
@@ -25,7 +31,7 @@ export function parseKm(text: string): number | null | undefined {
   return Number(digits);
 }
 
-export function validateVehicle(form: VehicleForm): VehicleValidation {
+export function validateVehicle(form: VehicleForm, today: Date = new Date()): VehicleValidation {
   const plate = normalizePlate(form.plate);
   const model = form.model.trim();
   const currentKm = parseKm(form.currentKm);
@@ -33,6 +39,7 @@ export function validateVehicle(form: VehicleForm): VehicleValidation {
   if (!model) return { ok: false, error: 'error.vehicleModel' };
   if (!plate) return { ok: false, error: 'error.vehiclePlate' };
   if (currentKm === undefined) return { ok: false, error: 'error.vehicleKm' };
-
-  return { ok: true, vehicle: { plate, model, currentKm } };
+  const registrationDate = form.registrationDate ? toIsoDate(form.registrationDate) : null;
+  if (registrationDate && registrationDate > toIsoDate(today)) return { ok: false, error: 'error.dateFuture' };
+  return { ok: true, vehicle: { plate, model, currentKm, registrationDate } };
 }

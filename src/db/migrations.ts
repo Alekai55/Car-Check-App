@@ -56,6 +56,28 @@ const MIGRATIONS: ((db: SQLiteDatabase) => Promise<void>)[] = [
         AND NOT EXISTS (SELECT 1 FROM refuel) AND NOT EXISTS (SELECT 1 FROM wash);
     `);
   },
+  // v5: maintenance records, their intervals (only those changed by the user; the rest
+  // use DEFAULT_INTERVALS) and the registration date, which the ITV is worked out from.
+  async (db) => {
+    await db.execAsync(`
+      CREATE TABLE maintenance (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        date TEXT NOT NULL,
+        type TEXT NOT NULL,
+        odometer_km INTEGER,
+        cost REAL,
+        notes TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+      CREATE INDEX maintenance_type_date ON maintenance (type, date DESC);
+      CREATE TABLE maintenance_interval (
+        type TEXT PRIMARY KEY NOT NULL,
+        months INTEGER,
+        km INTEGER
+      );
+      ALTER TABLE vehicle ADD COLUMN registration_date TEXT;
+    `);
+  },
 ];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {

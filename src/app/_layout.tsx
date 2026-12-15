@@ -12,6 +12,7 @@ import { IntroAnimation } from '@/components/intro-animation';
 import { WelcomeGate } from '@/components/welcome';
 import { Colors } from '@/constants/theme';
 import { migrateDbIfNeeded } from '@/db/migrations';
+import { RemindersSync } from '@/hooks/use-reminders';
 import { I18nProvider } from '@/i18n';
 
 // The entry animation (first launch) or the app itself takes over from the native splash.
@@ -49,6 +50,7 @@ export default function RootLayout() {
           <GestureHandlerRootView style={[styles.root, { backgroundColor: colors.background }]}>
             <WelcomeGate>
               <AppTabs />
+              <RemindersSync />
             </WelcomeGate>
             {showIntro && <IntroAnimation onReady={() => SplashScreen.hideAsync()} onFinish={finishIntro} />}
           </GestureHandlerRootView>

@@ -182,3 +182,11 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Repostaje:** se puede escribir el total pagado en lugar de los litros (litros = total ÷ precio, en `refuelPreview`). Aviso si los km son menores que los de un repostaje anterior (`odometerConflict`), con "Guardar igualmente". El precio del último repostaje y los km del coche salen como sugerencia.
 - **Dependencia nueva:** `expo-haptics` (oficial, incluida en Expo Go) para la vibración. Alternativa: `Vibration` de React Native, sin patrones suaves como los del sistema.
 - **Pendiente:** Material You (colores del fondo de pantalla) se deja para después: varios controles de Compose piden colores en texto y los colores dinámicos de Android llegan como `PlatformColor`.
+
+## 2026-12-15 · Mantenimiento con avisos
+- **Qué se apunta:** cambio de aceite, revisión de neumáticos, presión de las ruedas, revisión del anticongelante, líquido de frenos e ITV. Cada registro: fecha, km, coste y notas (opcionales).
+- **Cuándo toca:** cada elemento tiene un intervalo en meses y/o km, "lo que llegue antes" (`DEFAULT_INTERVALS` en `src/lib/maintenance.ts`: aceite 12 meses o 15.000 km, neumáticos 6 meses o 10.000 km, presión 1 mes, anticongelante 12 meses, líquido de frenos 24 meses). Se puede cambiar en la pantalla de cada elemento; solo se guardan los cambiados (`maintenance_interval`).
+- **Km a fecha:** con el ritmo real (km/día del último año, de repostajes y mantenimientos) se estima cuándo se llegará a los km y se avisa por la fecha que llegue antes.
+- **ITV:** regla de turismos particulares en España a partir de la fecha de matriculación (nuevo campo opcional del vehículo): la primera a los 4 años, cada 2 años hasta los 10 y después anual. El intervalo depende de la edad del coche en la última ITV.
+- **Avisos:** notificaciones locales con `expo-notifications` (oficial; en Expo Go funcionan las locales, no las push): una semana antes y el mismo día a las 10:00. Cada vez se cancelan todas y se vuelven a planificar (al abrir la app, al volver a ella, al guardar), así nunca quedan avisos viejos. Sin servidor.
+- **Copia de seguridad v2:** incluye mantenimiento, intervalos cambiados y fecha de matriculación. Las copias v1 se siguen importando.

@@ -24,6 +24,7 @@ export function useBackupActions({ onImported }: Props = {}) {
     t('backup.summary', {
       refuels: t('refuels.count', { count: data.refuels.length }),
       washes: t('washes.count', { count: data.washes.length }),
+      maintenance: t('maintenance.count', { count: data.maintenance.length }),
     });
   const [busy, setBusy] = useState(false);
 

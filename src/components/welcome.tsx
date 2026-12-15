@@ -68,8 +68,8 @@ function Welcome({ onDone }: { onDone: () => void }) {
 
       <VehicleFields
         form={form}
-        onChange={(field, text) => {
-          setForm((current) => ({ ...current, [field]: text }));
+        onChange={(field, value) => {
+          setForm((current) => ({ ...current, [field]: value }));
           setError(null);
         }}
         onSubmit={onStart}

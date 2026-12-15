@@ -19,7 +19,7 @@ import { addWash, deleteWash, listWashes, type Wash } from '@/db/washes';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { groupByMonth } from '@/lib/group';
-import { daysSince, timeAgo } from '@/lib/wash';
+import { daysSince, timeAgo } from '@/lib/time';
 
 export default function WashesScreen() {
   const db = useSQLiteContext();

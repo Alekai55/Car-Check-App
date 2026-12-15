@@ -2,13 +2,14 @@ import { StyleSheet } from 'react-native';
 
 import { FormField } from '@/components/form-field';
 import { GlassCard } from '@/components/glass-card';
+import { OptionalDateField } from '@/components/optional-date-field';
 import { Spacing } from '@/constants/theme';
 import { useI18n } from '@/i18n';
 import type { VehicleForm } from '@/lib/vehicle';
 
 type Props = {
   form: VehicleForm;
-  onChange: (field: keyof VehicleForm, text: string) => void;
+  onChange: <K extends keyof VehicleForm>(field: K, value: VehicleForm[K]) => void;
   /** Called from the keyboard's last "done" key. */
   onSubmit?: () => void;
 };
@@ -44,7 +45,11 @@ export function VehicleFields({ form, onChange, onSubmit }: Props) {
         keyboardType="number-pad"
         returnKeyType="done"
         onSubmitEditing={onSubmit}
-        last
+      />
+      <OptionalDateField
+        label={t('vehicle.registrationDate')}
+        value={form.registrationDate}
+        onChange={(date) => onChange('registrationDate', date)}
       />
     </GlassCard>
   );
