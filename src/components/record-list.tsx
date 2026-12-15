@@ -3,7 +3,7 @@ import { SectionList, StyleSheet, View } from 'react-native';
 
 import { ADD_ACTION_SPACE } from '@/components/add-action';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { MAX_CONTENT_WIDTH, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import type { MonthSection } from '@/lib/group';
@@ -60,6 +60,10 @@ function Separator() {
 const styles = StyleSheet.create({
   content: {
     padding: Spacing.three,
+    // On a tablet the cards keep a readable width, centred.
+    width: '100%',
+    maxWidth: MAX_CONTENT_WIDTH,
+    alignSelf: 'center',
   },
   header: {
     gap: Spacing.three,

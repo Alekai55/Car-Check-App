@@ -212,3 +212,8 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Decisión:** en Ajustes (solo Android) hay un interruptor "Colores del fondo de pantalla". Apagado por defecto: la app sigue con su verde. Encendido (Android 12+), los colores salen del fondo de pantalla.
 - **Cómo:** `useMaterialColors`/`getMaterialColors` de `@expo/ui/jetpack-compose` devuelven la paleta Material 3 como texto `#RRGGBBAA`, así que vale para todos los componentes (también los de Compose, que piden colores en texto). `use-theme.android.ts` traduce los roles de Material 3 a los nombres de color de la app. Sin dependencias nuevas.
 - **Motivo:** mantener el diseño verde que identifica la app y dar la opción a quien prefiera Material You.
+
+## 2026-12-15 · Tablet: girar la pantalla y ancho de lectura
+- **Decisión:** los móviles siguen en vertical; las tablets (lado corto ≥ 600 dp) pueden girar. `app.json` permite todas las orientaciones y al arrancar se bloquea en vertical si no es tablet (`use-orientation-lock.ts`).
+- **Diseño:** en pantallas anchas el contenido no pasa de 760 dp y queda centrado (`MAX_CONTENT_WIDTH`), y Mantenimiento usa 3 columnas. La vista de lista y detalle en dos columnas queda para más adelante.
+- **Dependencia nueva:** `expo-screen-orientation` (oficial, incluida en Expo Go). Alternativa: dejar `portrait` fijo, y en la tablet no se podría girar.

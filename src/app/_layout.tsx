@@ -11,6 +11,7 @@ import AppTabs from '@/components/app-tabs';
 import { IntroAnimation } from '@/components/intro-animation';
 import { WelcomeGate } from '@/components/welcome';
 import { migrateDbIfNeeded } from '@/db/migrations';
+import { useOrientationLock } from '@/hooks/use-orientation-lock';
 import { RemindersSync } from '@/hooks/use-reminders';
 import { useTheme } from '@/hooks/use-theme';
 import { I18nProvider } from '@/i18n';
@@ -27,6 +28,7 @@ export default function RootLayout() {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const colors = useTheme();
+  useOrientationLock();
 
   // Without the intro, the native splash simply fades into the app.
   useEffect(() => {

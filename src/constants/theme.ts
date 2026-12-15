@@ -39,6 +39,9 @@ export const Spacing = {
   six: 64,
 } as const;
 
+/** Widest a screen's content gets (tablets, landscape). */
+export const MAX_CONTENT_WIDTH = 760;
+
 export const Radius = {
   card: 24,
 } as const;
