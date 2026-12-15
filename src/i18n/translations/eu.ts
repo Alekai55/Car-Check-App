@@ -93,6 +93,11 @@ export const eu: Translations = {
   'vehicle.currentKm': 'Uneko kilometroak',
   'vehicle.kmPlaceholder': 'Adib. 185000',
 
+  'welcome.title': 'Ongi etorri Car-Check-era',
+  'welcome.lead': 'Hasi zure autoaren datuekin. Nahi duzunean alda ditzakezu Ibilgailua fitxan.',
+  'welcome.start': 'Hasi',
+  'welcome.import': 'Babeskopia bat daukat',
+
   'language.section': 'Hizkuntza',
   'language.system': 'Sistemaren berdina',
 

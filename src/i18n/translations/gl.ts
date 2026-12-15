@@ -93,6 +93,11 @@ export const gl: Translations = {
   'vehicle.currentKm': 'Quilómetros actuais',
   'vehicle.kmPlaceholder': 'P. ex. 185000',
 
+  'welcome.title': 'Dámosche a benvida a Car-Check',
+  'welcome.lead': 'Comeza cos datos do teu coche. Poderás cambialos cando queiras na lapela Vehículo.',
+  'welcome.start': 'Comezar',
+  'welcome.import': 'Teño unha copia de seguridade',
+
   'language.section': 'Idioma',
   'language.system': 'Igual que o sistema',
 

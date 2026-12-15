@@ -17,7 +17,7 @@ type Props = { onImported?: () => void };
 const CLOUD_EXAMPLE = Platform.OS === 'ios' ? 'iCloud Drive' : 'Google Drive';
 
 /** Export all data to a .json file (system share sheet) and import it back. */
-export function BackupSection({ onImported }: Props = {}) {
+export function useBackupActions({ onImported }: Props = {}) {
   const db = useSQLiteContext();
   const { t, tm } = useI18n();
   const summary = (data: BackupData) =>
@@ -75,6 +75,13 @@ export function BackupSection({ onImported }: Props = {}) {
       Alert.alert(t('backup.importFailed'), e instanceof Error ? e.message : String(e));
     }
   };
+
+  return { onExport, onImport, busy };
+}
+
+export function BackupSection(props: Props = {}) {
+  const { t } = useI18n();
+  const { onExport, onImport, busy } = useBackupActions(props);
 
   return (
     <>

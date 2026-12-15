@@ -93,6 +93,11 @@ export const en: Translations = {
   'vehicle.currentKm': 'Current mileage (km)',
   'vehicle.kmPlaceholder': 'e.g. 185000',
 
+  'welcome.title': 'Welcome to Car-Check',
+  'welcome.lead': 'Start with your car details. You can change them any time in the Vehicle tab.',
+  'welcome.start': 'Get started',
+  'welcome.import': 'I have a backup',
+
   'language.section': 'Language',
   'language.system': 'Same as system',
 

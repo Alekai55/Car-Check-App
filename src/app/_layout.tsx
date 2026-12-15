@@ -1,25 +1,40 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { SQLiteProvider } from 'expo-sqlite';
+import Storage from 'expo-sqlite/kv-store';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, useColorScheme, View } from 'react-native';
 
 import AppTabs from '@/components/app-tabs';
 import { IntroAnimation } from '@/components/intro-animation';
+import { WelcomeGate } from '@/components/welcome';
 import { Colors } from '@/constants/theme';
 import { migrateDbIfNeeded } from '@/db/migrations';
 import { I18nProvider } from '@/i18n';
 
-// The entry animation takes over from the native splash once it is on screen.
+// The entry animation (first launch) or the app itself takes over from the native splash.
 SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({ duration: 250, fade: true });
 
+/** The logo animation plays once, the first time the app is opened, like a real app's intro. */
+const INTRO_SEEN_KEY = 'introSeen';
+
 export default function RootLayout() {
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => Storage.getItemSync(INTRO_SEEN_KEY) === null);
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const colors = Colors[scheme];
+
+  // Without the intro, the native splash simply fades into the app.
+  useEffect(() => {
+    if (!showIntro) SplashScreen.hideAsync();
+  }, [showIntro]);
+
+  const finishIntro = () => {
+    Storage.setItemSync(INTRO_SEEN_KEY, '1');
+    setShowIntro(false);
+  };
 
   return (
     <ThemeProvider
@@ -30,11 +45,11 @@ export default function RootLayout() {
       <I18nProvider>
         <SQLiteProvider databaseName="car-check.db" onInit={migrateDbIfNeeded}>
           <StatusBar style={showIntro ? 'light' : 'auto'} />
-          <View style={styles.root}>
-            <AppTabs />
-            {showIntro && (
-              <IntroAnimation onReady={() => SplashScreen.hideAsync()} onFinish={() => setShowIntro(false)} />
-            )}
+          <View style={[styles.root, { backgroundColor: colors.background }]}>
+            <WelcomeGate>
+              <AppTabs />
+            </WelcomeGate>
+            {showIntro && <IntroAnimation onReady={() => SplashScreen.hideAsync()} onFinish={finishIntro} />}
           </View>
         </SQLiteProvider>
       </I18nProvider>

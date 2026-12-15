@@ -47,6 +47,15 @@ const MIGRATIONS: ((db: SQLiteDatabase) => Promise<void>)[] = [
       CREATE INDEX wash_date ON wash (date DESC);
     `);
   },
+  // v4: new installs start without a vehicle so the welcome screen asks for it. v1 used to
+  // create the author's car; drop it only if it is untouched (no km, no records).
+  async (db) => {
+    await db.execAsync(`
+      DELETE FROM vehicle
+      WHERE id = 1 AND plate = '8008CSK' AND model = 'Daewoo Lacetti' AND current_km IS NULL
+        AND NOT EXISTS (SELECT 1 FROM refuel) AND NOT EXISTS (SELECT 1 FROM wash);
+    `);
+  },
 ];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {

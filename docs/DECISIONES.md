@@ -167,3 +167,11 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Decisión:** la cuarta pestaña pasa de "Ajustes" a "Vehículo" (coche en el icono: `car` en iOS, `directions_car` de Material Symbols en Android, contorno y relleno). Tiene los datos del coche; el engranaje de la cabecera abre "Ajustes" (idioma y copia de seguridad) como pantalla de la misma pila.
 - **Motivo:** la pestaña habla del coche, que es lo que se consulta; los ajustes de la app se usan poco y no necesitan pestaña propia. Ahí irán también los documentos del vehículo.
 - **Detalle:** los campos del vehículo están en `VehicleFields`, para reutilizarlos en la bienvenida. "Guardado" desaparece a los 2 s.
+
+## 2026-12-15 · Bienvenida: cada persona elige su vehículo
+- **Decisión:** una instalación nueva empieza sin vehículo y muestra la bienvenida (`src/components/welcome.tsx`) con modelo, matrícula y km, o "Tengo una copia de seguridad" para importar un `.json`. Hasta entonces no se ven las pestañas.
+- **Cómo:** la migración v1 ya publicada seguía creando el Daewoo Lacetti 8008CSK; la v4 lo borra solo si está intacto (sin km, sin repostajes ni lavados). Quien ya usa la app conserva sus datos.
+
+## 2026-12-15 · Animación de entrada solo la primera vez
+- **Decisión:** la animación del logo se ve la primera vez que se abre la app. Después, la pantalla de carga nativa se funde directamente con la app, como en las apps habituales. Volver desde segundo plano nunca la repetía.
+- **Cómo:** marca `introSeen` en `expo-sqlite/kv-store` (lectura síncrona al arrancar, sin dependencias nuevas).

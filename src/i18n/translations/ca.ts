@@ -93,6 +93,11 @@ export const ca: Translations = {
   'vehicle.currentKm': 'Quilòmetres actuals',
   'vehicle.kmPlaceholder': 'P. ex. 185000',
 
+  'welcome.title': 'Et donem la benvinguda a Car-Check',
+  'welcome.lead': 'Comença amb les dades del teu cotxe. Les podràs canviar quan vulguis a la pestanya Vehicle.',
+  'welcome.start': 'Comença',
+  'welcome.import': 'Tinc una còpia de seguretat',
+
   'language.section': 'Idioma',
   'language.system': 'Igual que el sistema',
 

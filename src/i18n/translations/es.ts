@@ -105,6 +105,11 @@ export const es = {
   'vehicle.kmPlaceholder': 'Ej. 185000',
 
   // Language
+  'welcome.title': 'Te damos la bienvenida a Car-Check',
+  'welcome.lead': 'Empieza con los datos de tu coche. Podrás cambiarlos cuando quieras en la pestaña Vehículo.',
+  'welcome.start': 'Empezar',
+  'welcome.import': 'Tengo una copia de seguridad',
+
   'language.section': 'Idioma',
   'language.system': 'Igual que el sistema',
 
