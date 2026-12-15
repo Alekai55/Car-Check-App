@@ -11,6 +11,7 @@ import { RecordRow } from '@/components/record-row';
 import { RefuelCard } from '@/components/refuel-card';
 import { RefuelStats } from '@/components/refuel-stats';
 import { Screen } from '@/components/screen';
+import { StationsLink } from '@/components/stations-link';
 import { useDeleteRecord } from '@/components/use-delete-record';
 import { addRefuel, deleteRefuel, listRefuels, type Refuel } from '@/db/refuels';
 import { useI18n } from '@/i18n';
@@ -67,13 +68,19 @@ export default function RefuelsScreen() {
             message={t('refuels.emptyMessage')}
           />
           <PrimaryButton title={t('refuels.add')} onPress={add} />
+          <StationsLink />
         </Screen>
       ) : (
         <>
           <RecordList
             sections={sections}
             keyOf={(refuel) => String(refuel.id)}
-            header={<RefuelStats refuels={refuels} />}
+            header={
+              <>
+                <StationsLink />
+                <RefuelStats refuels={refuels} />
+              </>
+            }
             renderItem={(refuel) => (
               <RecordRow
                 href={{ pathname: '/refuels/form', params: { id: refuel.id } }}

@@ -198,3 +198,12 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Copia de seguridad:** los archivos no entran en el `.json` (podrían pesar mucho); se avisa en Ajustes de que se guarden también en la nube.
 - **Dependencia nueva:** `expo-image-picker` (oficial, incluida en Expo Go) para hacer la foto con la cámara. Para elegir un archivo se usa `File.pickFileAsync` de `expo-file-system`, ya instalado. Alternativa: `expo-document-picker`, que no hace fotos. Se pide solo permiso de cámara, no de galería ni micrófono.
 - **Borrar:** pide confirmación también en Android, porque borra el archivo y no se puede deshacer.
+
+## 2026-12-15 · Precios de gasolineras cercanas (primer servicio externo)
+- **Qué:** en Repostajes, "Precios de gasolineras cerca" abre la lista de gasolineras con el precio del combustible elegido (95, 98, diésel o GLP), ordenadas por precio o por distancia. Tocar una abre la ruta en Apple Maps (iOS) o en la app de mapas (Android, enlace `geo:`).
+- **De dónde:** datos abiertos del Ministerio para la Transición Ecológica (Geoportal de Gasolineras), servicio REST público y gratuito, sin clave: `EstacionesTerrestres/FiltroProvincia/{código}`. El usuario lo aprobó al pedir esta función.
+- **Privacidad:** la ubicación no sale del móvil. Con ella se elige la provincia en el propio móvil (capital más cercana, y también la segunda si está casi igual de cerca, por si se está en el límite) y se miden las distancias. Al servidor solo va el código de provincia. Sin ubicación se puede elegir la provincia a mano.
+- **Caché:** cada provincia se guarda 30 minutos en `expo-sqlite/kv-store`; si no hay conexión se usa la última copia. Deslizar hacia abajo recarga.
+- **Dependencia nueva:** `expo-location` (oficial, incluida en Expo Go), solo permiso "mientras se usa". Alternativa: elegir siempre la provincia a mano, sin distancias.
+- **Cálculos:** lectura del JSON, distancias (haversine), filtro de 10 km y orden en funciones puras de `src/lib/stations.ts`.
+- **Sin probar desde aquí:** el servidor del Ministerio no es accesible desde el entorno de desarrollo; el formato se ha tomado de clientes públicos que usan este mismo servicio. Hay que comprobarlo en el móvil.

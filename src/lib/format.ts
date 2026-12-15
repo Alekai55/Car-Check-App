@@ -70,6 +70,17 @@ export function formatKm(km: number | null, locale: string = DEFAULT_LOCALE): st
   return km === null ? '—' : `${km.toLocaleString(locale)} km`;
 }
 
+/** 0.42 -> '420 m'; 3.27 -> '3,3 km' */
+export function formatDistance(km: number, locale: string = DEFAULT_LOCALE): string {
+  if (km < 1) return `${(Math.round(km * 20) * 50).toLocaleString(locale)} m`;
+  return `${km.toLocaleString(locale, { maximumFractionDigits: km < 10 ? 1 : 0 })} km`;
+}
+
+/** An ISO timestamp -> '15 dic, 9:25' */
+export function formatDateTime(iso: string, locale: string = DEFAULT_LOCALE): string {
+  return new Date(iso).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
 /** The formatters above, bound to one locale. */
 export function makeFormatters(locale: string) {
   return {
@@ -81,6 +92,8 @@ export function makeFormatters(locale: string) {
     liters: (liters: number) => formatLiters(liters, locale),
     consumption: (value: number) => formatConsumption(value, locale),
     km: (km: number | null) => formatKm(km, locale),
+    distance: (km: number) => formatDistance(km, locale),
+    dateTime: (iso: string) => formatDateTime(iso, locale),
   };
 }
 

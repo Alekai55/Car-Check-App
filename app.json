@@ -55,6 +55,12 @@
           "photosPermission": false,
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Car-Check usa tu ubicación para ordenar las gasolineras por distancia. No sale del móvil."
+        }
       ]
     ],
     "experiments": {

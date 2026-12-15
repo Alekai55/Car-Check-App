@@ -21,6 +21,8 @@ Car-Check es una sola app con dos caras: la misma lógica y los mismos datos, y 
 | Eliminar | Menú contextual nativo (`Link.Menu`: Editar, Eliminar) y deslizar a la izquierda; alerta de confirmación | Deslizar a la izquierda y `Snackbar` con "Deshacer" 5 s, sin preguntar | iOS ✅ · Android ✅ |
 | Colores | Paleta verde fija de `theme.ts` (claro/oscuro) | Material You: colores del fondo de pantalla, con el verde como alternativa | iOS ✅ · Android ○ |
 | Pantalla grande | No aplica (iPhone) | Tablet: lista y detalle en dos columnas | Android ○ |
+| Abrir documento | Quick Look (`File.preview`) | La app que el usuario tenga para PDF o imágenes (`File.preview`) | iOS ✅ · Android ✅ |
+| Gasolinera en el mapa | Apple Maps con la ruta (`maps.apple.com`) | Enlace `geo:` a la app de mapas que se tenga (Google Maps u otra) | iOS ✅ · Android ✅ |
 | Exclusivas (más adelante) | Widget y Live Activity, Siri/Atajos | Widget de pantalla de inicio, accesos directos del icono | ○ |
 
 ## Orden de trabajo
