@@ -27,7 +27,7 @@ Se construye de menos a más. Primera entrega: vehículo, repostajes y lavados.
 
 ## Fuera de la versión 1
 - Varios vehículos
-- Copia de seguridad o sincronización entre dispositivos
+- Sincronización entre dispositivos
 - Fotos de facturas
 - Android Auto / CarPlay
 - Versión web
@@ -39,11 +39,19 @@ Se construye de menos a más. Primera entrega: vehículo, repostajes y lavados.
 - Cada sistema con su diseño nativo; la lógica y los datos, compartidos.
 
 ## Ideas para más adelante
-- ITV y otros documentos con vencimiento
-- Recordatorios por kilómetros (por ejemplo, aceite cada 15.000 km)
-- Exportar a CSV
-- Varios vehículos
-- Copia de seguridad
+Hecho en diciembre de 2026: ITV y documentos con vencimiento, avisos por fecha y por kilómetros, copia de seguridad, idiomas, gasolineras cercanas.
+
+Apuntadas para después de la gran mejora de diciembre de 2026 (se dejan fuera para no recargar la app ni perder el diseño):
+- **Datos de ejemplo** para enseñar la app a otras personas sin meter datos reales.
+- **Impuesto de circulación con aviso** (el seguro ya avisa desde Documentos).
+- **Coste por km** del coche, sumando combustible, lavados y mantenimiento.
+- **Gráficos** de consumo y gasto por meses.
+- **Widgets** de iOS y Android (próximo repostaje, ITV, última gasolinera barata). Necesitan la app instalada (IPA/APK), no funcionan en Expo Go.
+- **Material You** en Android (colores del fondo de pantalla).
+- **Tablet Android**: girar la pantalla, barra lateral y dos columnas.
+- **Accesos directos** del icono en Android y Atajos/Siri en iOS.
+- Exportar a CSV.
+- Varios vehículos.
 
 ## Preguntas abiertas
 - ¿Qué más datos quiero guardar? (neumáticos por eje, averías, peajes, parking)

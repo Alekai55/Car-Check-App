@@ -1,112 +1,72 @@
-import { SymbolView } from 'expo-symbols';
-import { Image, StyleSheet, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 
 import { GlassCard } from '@/components/glass-card';
+import { MaintenanceCard } from '@/components/maintenance-card';
+import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Brand, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
+import { useMaintenance } from '@/hooks/use-maintenance';
+import { useReminders } from '@/hooks/use-reminders';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 
-/**
- * Placeholder until maintenance records exist. The logo's clipboard with a single tick
- * says "work in progress"; the list below mirrors it with what this tab will hold.
- */
-
-const LOGO = 140;
-
-const UPCOMING = [
-  { icon: { ios: 'drop.halffull', android: 'oil_barrel' }, title: 'maintenance.oil', detail: 'maintenance.oilDetail' },
-  { icon: { ios: 'circle.circle', android: 'tire_repair' }, title: 'maintenance.tires', detail: 'maintenance.tiresDetail' },
-  { icon: { ios: 'checkmark.seal', android: 'verified' }, title: 'maintenance.itv', detail: 'maintenance.itvDetail' },
-] as const;
-
+/** Each maintenance item with its last and next date; tap one for its history. */
 export default function MaintenanceScreen() {
   const theme = useTheme();
   const { t } = useI18n();
+  const { state, dues } = useMaintenance();
+  const reminders = useReminders();
+  // Km and records may have changed elsewhere (a refuel moves the pace): re-plan.
+  useFocusEffect(reminders.sync);
+
+  if (!state || !dues) {
+    return (
+      <Screen>
+        <ActivityIndicator />
+      </Screen>
+    );
+  }
 
   return (
-    <Screen contentContainerStyle={styles.content}>
-      <View style={styles.hero}>
-        <View style={styles.tile} accessibilityRole="image" accessibilityLabel={t('maintenance.logoLabel')}>
-          <Image source={require('@/../assets/images/intro/car.png')} style={styles.layer} />
-          <Image source={require('@/../assets/images/intro/board.png')} style={styles.layer} />
-          <Image source={require('@/../assets/images/intro/line-0.png')} style={styles.layer} />
-          <Image source={require('@/../assets/images/intro/check-0.png')} style={styles.layer} />
-          <Image source={require('@/../assets/images/intro/line-1.png')} style={styles.layer} />
-          <Image source={require('@/../assets/images/intro/line-2.png')} style={styles.layer} />
-          <Image source={require('@/../assets/images/intro/line-3.png')} style={styles.layer} />
-        </View>
-        <ThemedText type="title" style={styles.center}>
-          {t('maintenance.placeholderTitle')}
-        </ThemedText>
-        <ThemedText themeColor="textSecondary" style={[styles.center, styles.lead]}>
-          {t('maintenance.placeholderLead')}
-        </ThemedText>
-      </View>
+    <Screen>
+      {reminders.permission !== null && reminders.permission !== 'granted' && (
+        <GlassCard style={styles.reminders}>
+          <ThemedText themeColor="textSecondary">
+            {t(reminders.permission === 'denied' ? 'maintenance.remindersDenied' : 'maintenance.remindersOff')}
+          </ThemedText>
+          <PrimaryButton
+            title={t(reminders.permission === 'denied' ? 'maintenance.openSettings' : 'maintenance.enableReminders')}
+            variant="secondary"
+            onPress={reminders.enable}
+          />
+        </GlassCard>
+      )}
 
-      <GlassCard style={styles.list}>
-        {UPCOMING.map((item, i) => (
-          <View
-            key={item.title}
-            style={[styles.row, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderColor: theme.textSecondary }]}>
-            <SymbolView name={item.icon} size={24} tintColor={theme.tint} />
-            <View style={styles.rowText}>
-              <ThemedText type="smallBold">{t(item.title)}</ThemedText>
-              <ThemedText type="small" themeColor="textSecondary">
-                {t(item.detail)}
-              </ThemedText>
-            </View>
-            <SymbolView name={{ ios: 'circle', android: 'radio_button_unchecked' }} size={20} tintColor={theme.textSecondary} />
-          </View>
-        ))}
-      </GlassCard>
+      {dues.map((due) => (
+        <Pressable
+          key={due.type}
+          onPress={() => router.push({ pathname: '/maintenance/[type]', params: { type: due.type } })}
+          accessibilityRole="button"
+          android_ripple={{ color: theme.tintSoft, foreground: true }}
+          style={({ pressed }) => [styles.item, pressed && styles.pressed]}>
+          <MaintenanceCard due={due} hasRegistrationDate={state.registrationDate !== null} />
+        </Pressable>
+      ))}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    gap: Spacing.five,
-    paddingTop: Spacing.four,
-  },
-  hero: {
-    alignItems: 'center',
+  reminders: {
     gap: Spacing.three,
   },
-  tile: {
-    width: LOGO,
-    height: LOGO,
-    borderRadius: LOGO * 0.225,
-    borderCurve: 'continuous',
-    backgroundColor: Brand.green,
+  item: {
+    borderRadius: 24,
     overflow: 'hidden',
-    marginBottom: Spacing.two,
   },
-  layer: {
-    position: 'absolute',
-    top: LOGO * 0.1,
-    left: LOGO * 0.1,
-    width: LOGO * 0.8,
-    height: LOGO * 0.8,
-  },
-  center: {
-    textAlign: 'center',
-  },
-  lead: {
-    maxWidth: 300,
-  },
-  list: {
-    paddingVertical: 0,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingVertical: Spacing.three,
-  },
-  rowText: {
-    flex: 1,
-    gap: Spacing.half,
+  pressed: {
+    opacity: 0.85,
   },
 });

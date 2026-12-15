@@ -13,14 +13,16 @@ Car-Check es una sola app con dos caras: la misma lógica y los mismos datos, y 
 |---|---|---|---|
 | Pestañas | `NativeTabs`: `UITabBar` de cristal que se minimiza al hacer scroll, iconos SF Symbols | `NativeTabs`: barra de navegación Material, iconos Material Symbols. En tablet: barra lateral (navigation rail) | iOS ✅ · Android ○ |
 | Cabecera | Título grande que se encoge, cabecera transparente de cristal | Top app bar (mediana o grande) con color al hacer scroll | iOS ✅ · Android ○ |
-| Acción "Añadir" | Botón `+` nativo (`UIBarButtonItem`) en la cabecera | Botón flotante (FAB) extendido abajo a la derecha | iOS ✅ · Android ○ |
-| Tarjetas | `GlassView` (cristal teñido de verde) | `Card` de Compose con elevación tonal | iOS ✅ · Android ○ |
+| Acción "Añadir" | Botón `+` nativo (`UIBarButtonItem`) en la cabecera; botón grande solo con la lista vacía | FAB extendido abajo a la derecha (`add-action.android.tsx`) | iOS ✅ · Android ✅ |
+| Tarjetas | `GlassView` (cristal teñido de verde) | Tarjeta "filled" de Material 3: superficie tonal sin borde | iOS ✅ · Android ✅ |
 | Formulario | Hoja modal con Cancelar/Guardar arriba | Pantalla completa o `ModalBottomSheet`, botón Guardar | iOS ✅ · Android ○ |
 | Fecha | `DatePicker` compacto de SwiftUI | `DateTimePicker` de Compose (diálogo de calendario Material) | iOS ✅ · Android ○ |
 | Opciones (tipo, lugar) | `Picker` segmentado de SwiftUI | `SegmentedButton` o `Chip` de Compose | iOS ✅ · Android ○ |
-| Eliminar | Alerta de confirmación; pulsación larga con menú contextual | Eliminar al momento y `Snackbar` con "Deshacer" | iOS ✅ (alerta) · Android ○ |
+| Eliminar | Menú contextual nativo (`Link.Menu`: Editar, Eliminar) y deslizar a la izquierda; alerta de confirmación | Deslizar a la izquierda y `Snackbar` con "Deshacer" 5 s, sin preguntar | iOS ✅ · Android ✅ |
 | Colores | Paleta verde fija de `theme.ts` (claro/oscuro) | Material You: colores del fondo de pantalla, con el verde como alternativa | iOS ✅ · Android ○ |
 | Pantalla grande | No aplica (iPhone) | Tablet: lista y detalle en dos columnas | Android ○ |
+| Abrir documento | Quick Look (`File.preview`) | La app que el usuario tenga para PDF o imágenes (`File.preview`) | iOS ✅ · Android ✅ |
+| Gasolinera en el mapa | Apple Maps con la ruta (`maps.apple.com`) | Enlace `geo:` a la app de mapas que se tenga (Google Maps u otra) | iOS ✅ · Android ✅ |
 | Exclusivas (más adelante) | Widget y Live Activity, Siri/Atajos | Widget de pantalla de inicio, accesos directos del icono | ○ |
 
 ## Orden de trabajo
@@ -36,4 +38,11 @@ Car-Check es una sola app con dos caras: la misma lógica y los mismos datos, y 
 Anotar aquí lo que se vea al probar en cada dispositivo: qué gusta, qué falla y qué se descarta.
 - **Animación de entrada (compartida):** en iOS el splash muestra el coche a 200 pt y la animación arranca igual, sin salto. En Android 12+ el splash del sistema recorta el icono en un círculo: el splash de Android usa un coche más pequeño (`splash-icon-android.png`) y la animación arranca a ese tamaño y luego crece según la pantalla (más grande en tablet). En Expo Go se ve el splash de Expo Go, no el nuestro.
 - **Iconos de la barra en Android:** contorno sin seleccionar y relleno al seleccionar (pauta de Material 3). La fuente de Material Symbols de `expo-symbols` no trae variantes rellenas, así que van como PNG en `assets/images/tabs` (`src` del icono).
+- **Pestaña Vehículo (2026-12-15):** sustituye a Ajustes. Iconos PNG de `directions_car` (contorno/relleno) generados desde los SVG oficiales de Material Symbols. El engranaje va en la cabecera: botón nativo `UIBarButtonItem` en iOS e icono con onda en Android.
 - **Pestaña Mantenimiento:** cuarta pestaña en los dos sistemas (`list.clipboard` en iOS, `assignment` en Android) con un cartel "En mantenimiento".
+- **Listas (2026-12-15, compartido):** `SectionList` agrupada por meses con el gasto del mes en la cabecera; virtualizada para historiales largos.
+- **Formularios (2026-12-15):** el error sale arriba en un aviso y se guarda el teclado. En iOS, barra "Siguiente / OK" sobre el teclado numérico (`InputAccessoryView`, que no existe en Android); en Android, la tecla "Siguiente" del propio teclado (`returnKeyType`). Vibración al guardar, avisar y borrar (`expo-haptics`).
+- **Botones en Android:** texto sin mayúsculas (Material 3) y onda al pulsar; en iOS se atenúan.
+
+### Web en la compilación nativa (2026-12-15)
+Al compilar el APK, Expo Router también genera una vez el manifiesto del servidor web (`web.output: "server"`) y carga los layouts para la web. Los controles de `@expo/ui` (SwiftUI y Compose) fallan al cargarse en la web, así que todo componente con versión `.ios`/`.android` que acabe dentro de un `_layout` necesita un `.web.tsx` sencillo (`date-field.web.tsx`, `segmented-field.web.tsx`). Comprobar antes de subir: `npx expo export:embed --platform android --dev false --entry-file node_modules/expo-router/entry.js --bundle-output /tmp/b.js --assets-dest /tmp/a`.

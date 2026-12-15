@@ -12,18 +12,19 @@ import { readAllData, replaceAllData } from '@/db/backup';
 import { useI18n } from '@/i18n';
 import { backupFileName, buildBackup, parseBackup, type BackupData } from '@/lib/backup';
 
-type Props = { onImported: () => void };
+type Props = { onImported?: () => void };
 
 const CLOUD_EXAMPLE = Platform.OS === 'ios' ? 'iCloud Drive' : 'Google Drive';
 
 /** Export all data to a .json file (system share sheet) and import it back. */
-export function BackupSection({ onImported }: Props) {
+export function useBackupActions({ onImported }: Props = {}) {
   const db = useSQLiteContext();
   const { t, tm } = useI18n();
   const summary = (data: BackupData) =>
     t('backup.summary', {
       refuels: t('refuels.count', { count: data.refuels.length }),
       washes: t('washes.count', { count: data.washes.length }),
+      maintenance: t('maintenance.count', { count: data.maintenance.length }),
     });
   const [busy, setBusy] = useState(false);
 
@@ -65,7 +66,7 @@ export function BackupSection({ onImported }: Props) {
             style: 'destructive',
             onPress: async () => {
               await replaceAllData(db, result.data);
-              onImported();
+              onImported?.();
               Alert.alert(t('backup.importedTitle'), t('backup.imported', { summary: summary(result.data) }));
             },
           },
@@ -75,6 +76,13 @@ export function BackupSection({ onImported }: Props) {
       Alert.alert(t('backup.importFailed'), e instanceof Error ? e.message : String(e));
     }
   };
+
+  return { onExport, onImport, busy };
+}
+
+export function BackupSection(props: Props = {}) {
+  const { t } = useI18n();
+  const { onExport, onImport, busy } = useBackupActions(props);
 
   return (
     <>
@@ -87,6 +95,9 @@ export function BackupSection({ onImported }: Props) {
         </ThemedText>
         <PrimaryButton title={t('backup.export')} onPress={onExport} disabled={busy} />
         <PrimaryButton title={t('backup.import')} variant="secondary" onPress={onImport} disabled={busy} />
+        <ThemedText type="small" themeColor="textSecondary">
+          {t('backup.documentsNote')}
+        </ThemedText>
       </GlassCard>
     </>
   );

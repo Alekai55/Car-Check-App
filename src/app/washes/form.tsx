@@ -1,19 +1,21 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, StyleSheet } from 'react-native';
+import { ActivityIndicator, Alert, Keyboard, StyleSheet } from 'react-native';
 
 import { DateField } from '@/components/date-field';
+import { FormError } from '@/components/form-error';
 import { FormField } from '@/components/form-field';
 import { GlassCard } from '@/components/glass-card';
+import { haptics } from '@/components/haptics';
 import { headerButtons } from '@/components/header-items';
+import { KeyboardToolbar } from '@/components/keyboard-toolbar';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
 import { SegmentedField } from '@/components/segmented-field';
-import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { addWash, deleteWash, getWash, updateWash } from '@/db/washes';
-import { useTheme } from '@/hooks/use-theme';
+import { useFieldChain } from '@/hooks/use-field-chain';
 import { useI18n, type TranslationKey } from '@/i18n';
 import { toIsoDate } from '@/lib/format';
 import {
@@ -27,10 +29,11 @@ import {
   type WashForm,
 } from '@/lib/wash';
 
+const TOOLBAR_ID = 'wash-form';
+
 /** Add a wash, or edit one when opened with `?id=`. */
 export default function WashFormScreen() {
   const db = useSQLiteContext();
-  const theme = useTheme();
   const { t, f } = useI18n();
   const params = useLocalSearchParams<{ id?: string }>();
   const id = params.id ? Number(params.id) : null;
@@ -38,6 +41,7 @@ export default function WashFormScreen() {
   const [form, setForm] = useState<WashForm | null>(id === null ? EMPTY_WASH_FORM() : null);
   const [error, setError] = useState<TranslationKey | null>(null);
   const [saving, setSaving] = useState(false);
+  const chain = useFieldChain(2);
 
   useEffect(() => {
     if (id === null) return;
@@ -57,17 +61,21 @@ export default function WashFormScreen() {
   const onSave = async () => {
     const result = validateWash(form);
     if (!result.ok) {
+      Keyboard.dismiss();
+      haptics.warning();
       setError(result.error);
       return;
     }
     setSaving(true);
     if (id === null) await addWash(db, result.wash);
     else await updateWash(db, id, result.wash);
+    haptics.success();
     router.back();
   };
 
   const onDelete = () => {
     if (id === null) return;
+    haptics.warning();
     Alert.alert(t('washes.deleteTitle'), t('washes.deleteConfirm', { date: f.date(toIsoDate(form.date)) }), [
       { text: t('common.cancel'), style: 'cancel' },
       { text: t('common.delete'), style: 'destructive', onPress: () => deleteWash(db, id).then(() => router.back()) },
@@ -85,6 +93,8 @@ export default function WashFormScreen() {
           }),
         }}
       />
+
+      {error && <FormError message={t(error)} />}
 
       <GlassCard style={styles.form}>
         <DateField value={form.date} onChange={(date) => set('date', date)} />
@@ -106,6 +116,8 @@ export default function WashFormScreen() {
           onChangeText={(text) => set('price', text)}
           placeholder="6,50"
           keyboardType="decimal-pad"
+          inputAccessoryViewID={TOOLBAR_ID}
+          {...chain.field(0)}
         />
         <FormField
           label={t('common.optional', { label: t('washes.notes') })}
@@ -113,12 +125,14 @@ export default function WashFormScreen() {
           onChangeText={(text) => set('notes', text)}
           placeholder={t('washes.notesPlaceholder')}
           multiline
+          inputAccessoryViewID={TOOLBAR_ID}
+          {...chain.field(1)}
           last
         />
       </GlassCard>
 
-      {error && <ThemedText style={[styles.error, { color: theme.danger }]}>{t(error)}</ThemedText>}
       {id !== null && <PrimaryButton title={t('washes.deleteButton')} variant="danger" onPress={onDelete} />}
+      <KeyboardToolbar nativeID={TOOLBAR_ID} onNext={chain.hasNext ? chain.next : undefined} onDone={Keyboard.dismiss} />
     </Screen>
   );
 }
@@ -135,8 +149,5 @@ const styles = StyleSheet.create({
   form: {
     gap: 0,
     paddingVertical: Spacing.two,
-  },
-  error: {
-    textAlign: 'center',
   },
 });

@@ -41,7 +41,27 @@
       ],
       "expo-sqlite",
       "expo-sharing",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-notifications",
+        {
+          "color": "#1F8A4C"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Car-Check usa la cámara para fotografiar los documentos del coche. Las fotos se guardan solo en este móvil.",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Car-Check usa tu ubicación para ordenar las gasolineras por distancia. No sale del móvil."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

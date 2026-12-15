@@ -162,3 +162,48 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Dependencia nueva:** `expo-localization` (oficial, incluida en Expo Go) para leer los idiomas del móvil y enterarse si cambian. Alternativa descartada: `i18next` / `i18n-js` (más peso para una app pequeña; con un diccionario tipado basta).
 - **Lógica sin textos:** las validaciones de `src/lib` devuelven claves (`'error.refuelLiters'`), no frases, y las pantallas las traducen.
 - **Revisión:** catalán, gallego y euskera están traducidos por Claude; conviene que los revise alguien nativo.
+
+## 2026-12-15 · Pestaña Vehículo con engranaje de Ajustes
+- **Decisión:** la cuarta pestaña pasa de "Ajustes" a "Vehículo" (coche en el icono: `car` en iOS, `directions_car` de Material Symbols en Android, contorno y relleno). Tiene los datos del coche; el engranaje de la cabecera abre "Ajustes" (idioma y copia de seguridad) como pantalla de la misma pila.
+- **Motivo:** la pestaña habla del coche, que es lo que se consulta; los ajustes de la app se usan poco y no necesitan pestaña propia. Ahí irán también los documentos del vehículo.
+- **Detalle:** los campos del vehículo están en `VehicleFields`, para reutilizarlos en la bienvenida. "Guardado" desaparece a los 2 s.
+
+## 2026-12-15 · Bienvenida: cada persona elige su vehículo
+- **Decisión:** una instalación nueva empieza sin vehículo y muestra la bienvenida (`src/components/welcome.tsx`) con modelo, matrícula y km, o "Tengo una copia de seguridad" para importar un `.json`. Hasta entonces no se ven las pestañas.
+- **Cómo:** la migración v1 ya publicada seguía creando el Daewoo Lacetti 8008CSK; la v4 lo borra solo si está intacto (sin km, sin repostajes ni lavados). Quien ya usa la app conserva sus datos.
+
+## 2026-12-15 · Animación de entrada solo la primera vez
+- **Decisión:** la animación del logo se ve la primera vez que se abre la app. Después, la pantalla de carga nativa se funde directamente con la app, como en las apps habituales. Volver desde segundo plano nunca la repetía.
+- **Cómo:** marca `introSeen` en `expo-sqlite/kv-store` (lectura síncrona al arrancar, sin dependencias nuevas).
+
+## 2026-12-15 · Errores de experiencia y gestos propios de cada sistema
+- **Borrar:** en iOS, menú contextual nativo al mantener pulsado (`Link.Menu` de Expo Router) y deslizar; pide confirmación. En Android, deslizar borra al momento y un snackbar ofrece "Deshacer" durante 5 s (vuelve a insertar el registro). Deslizar usa `ReanimatedSwipeable` de `react-native-gesture-handler`, ya instalado.
+- **Añadir:** `+` nativo en la cabecera en iOS y FAB extendido en Android; el botón grande queda solo para la lista vacía.
+- **Repostaje:** se puede escribir el total pagado en lugar de los litros (litros = total ÷ precio, en `refuelPreview`). Aviso si los km son menores que los de un repostaje anterior (`odometerConflict`), con "Guardar igualmente". El precio del último repostaje y los km del coche salen como sugerencia.
+- **Dependencia nueva:** `expo-haptics` (oficial, incluida en Expo Go) para la vibración. Alternativa: `Vibration` de React Native, sin patrones suaves como los del sistema.
+- **Pendiente:** Material You (colores del fondo de pantalla) se deja para después: varios controles de Compose piden colores en texto y los colores dinámicos de Android llegan como `PlatformColor`.
+
+## 2026-12-15 · Mantenimiento con avisos
+- **Qué se apunta:** cambio de aceite, revisión de neumáticos, presión de las ruedas, revisión del anticongelante, líquido de frenos e ITV. Cada registro: fecha, km, coste y notas (opcionales).
+- **Cuándo toca:** cada elemento tiene un intervalo en meses y/o km, "lo que llegue antes" (`DEFAULT_INTERVALS` en `src/lib/maintenance.ts`: aceite 12 meses o 15.000 km, neumáticos 6 meses o 10.000 km, presión 1 mes, anticongelante 12 meses, líquido de frenos 24 meses). Se puede cambiar en la pantalla de cada elemento; solo se guardan los cambiados (`maintenance_interval`).
+- **Km a fecha:** con el ritmo real (km/día del último año, de repostajes y mantenimientos) se estima cuándo se llegará a los km y se avisa por la fecha que llegue antes.
+- **ITV:** regla de turismos particulares en España a partir de la fecha de matriculación (nuevo campo opcional del vehículo): la primera a los 4 años, cada 2 años hasta los 10 y después anual. El intervalo depende de la edad del coche en la última ITV.
+- **Avisos:** notificaciones locales con `expo-notifications` (oficial; en Expo Go funcionan las locales, no las push): una semana antes y el mismo día a las 10:00. Cada vez se cancelan todas y se vuelven a planificar (al abrir la app, al volver a ella, al guardar), así nunca quedan avisos viejos. Sin servidor.
+- **Copia de seguridad v2:** incluye mantenimiento, intervalos cambiados y fecha de matriculación. Las copias v1 se siguen importando.
+
+## 2026-12-15 · Documentos del vehículo
+- **Qué:** en la pestaña Vehículo, una sección "Documentación" para guardar el seguro, el permiso de circulación, la ficha técnica u otros, como PDF o foto, con fecha de caducidad opcional. Tocar un documento lo abre con el visor del sistema (Quick Look en iOS, la app elegida en Android, con `File.preview` de `expo-file-system`); si no se puede, se comparte. Mantener pulsado o el menú abre la edición.
+- **Dónde se guardan:** se copian a `documents/` dentro de la app (`Paths.document`) y en SQLite solo va el nombre del archivo (migración v6). No salen del móvil.
+- **Avisos:** un documento con fecha de caducidad avisa una semana antes y el día, igual que el mantenimiento. Así se cubre "seguro con aviso" sin una sección aparte.
+- **Copia de seguridad:** los archivos no entran en el `.json` (podrían pesar mucho); se avisa en Ajustes de que se guarden también en la nube.
+- **Dependencia nueva:** `expo-image-picker` (oficial, incluida en Expo Go) para hacer la foto con la cámara. Para elegir un archivo se usa `File.pickFileAsync` de `expo-file-system`, ya instalado. Alternativa: `expo-document-picker`, que no hace fotos. Se pide solo permiso de cámara, no de galería ni micrófono.
+- **Borrar:** pide confirmación también en Android, porque borra el archivo y no se puede deshacer.
+
+## 2026-12-15 · Precios de gasolineras cercanas (primer servicio externo)
+- **Qué:** en Repostajes, "Precios de gasolineras cerca" abre la lista de gasolineras con el precio del combustible elegido (95, 98, diésel o GLP), ordenadas por precio o por distancia. Tocar una abre la ruta en Apple Maps (iOS) o en la app de mapas (Android, enlace `geo:`).
+- **De dónde:** datos abiertos del Ministerio para la Transición Ecológica (Geoportal de Gasolineras), servicio REST público y gratuito, sin clave: `EstacionesTerrestres/FiltroProvincia/{código}`. El usuario lo aprobó al pedir esta función.
+- **Privacidad:** la ubicación no sale del móvil. Con ella se elige la provincia en el propio móvil (capital más cercana, y también la segunda si está casi igual de cerca, por si se está en el límite) y se miden las distancias. Al servidor solo va el código de provincia. Sin ubicación se puede elegir la provincia a mano.
+- **Caché:** cada provincia se guarda 30 minutos en `expo-sqlite/kv-store`; si no hay conexión se usa la última copia. Deslizar hacia abajo recarga.
+- **Dependencia nueva:** `expo-location` (oficial, incluida en Expo Go), solo permiso "mientras se usa". Alternativa: elegir siempre la provincia a mano, sin distancias.
+- **Cálculos:** lectura del JSON, distancias (haversine), filtro de 10 km y orden en funciones puras de `src/lib/stations.ts`.
+- **Sin probar desde aquí:** el servidor del Ministerio no es accesible desde el entorno de desarrollo; el formato se ha tomado de clientes públicos que usan este mismo servicio. Hay que comprobarlo en el móvil.

@@ -1,83 +1,36 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-11
-**Fase:** en uso real en iPhone; siguiente gran paso: versión Android con diseño Material propio
+**Última actualización:** 2026-12-15
+**Fase:** gran mejora de diciembre en iOS y Android. Siguiente: probarla en los dos móviles (Expo Go) y generar el `.ipa` y el `.apk` para enseñarla.
 
-## Hecho
-- Idea definida y alcance de la versión 1 (`docs/VISION.md`)
-- Stack decidido (`docs/DECISIONES.md`)
-- Nombre definitivo: **Car-Check** (repositorio `Alekai55/Car-Check-App`)
-- Proyecto Expo creado con `create-expo-app` (SDK 58, rutas en `src/app/`)
-- `CLAUDE.md` y `docs/` dentro del repositorio
-- Pestañas nativas Repostajes · Lavados · Ajustes con iconos SF Symbols, títulos grandes y tarjetas `GlassCard` (`src/components/glass-card.tsx`)
-- Quitados los ejemplos y archivos web de la plantilla; añadido ESLint (`npx expo lint`)
-- Base de datos `car-check.db` con migraciones por `user_version` (`src/db/migrations.ts`); vehículo inicial Daewoo Lacetti 8008CSK
-- Ajustes: editar modelo, matrícula y km (validación en `src/lib/vehicle.ts`)
-- Repostajes: lista con tarjetas de cristal, hoja modal "Nuevo repostaje" (fecha nativa, litros, €/L, km, depósito lleno, total en vivo), eliminar con pulsación larga. Si los km del repostaje superan los del coche, se actualizan.
-- Lavados: resumen "Último lavado hace N días", lista, hoja "Nuevo lavado" (fecha, tipo y lugar con selector segmentado nativo, precio y notas opcionales), eliminar con pulsación larga.
-- Estadísticas en Repostajes: consumo medio y del último tramo (L/100 km), precio medio del litro (ponderado por litros), gasto de este mes y media mensual desde el primer repostaje.
-- Editar repostajes y lavados: tocar una tarjeta abre el mismo formulario (`form.tsx`, con `?id=`) con los datos cargados y botón "Eliminar". Pulsación larga en la lista sigue eliminando.
-- Copia de seguridad en Ajustes: exportar a `.json` (menú Compartir) e importar (reemplaza todo)
-- Publicada con EAS Update (rama `preview`, `npm run publish:ios`) para abrirla en Expo Go sin el PC
-- Botones de cabecera nativos (`UIBarButtonItem`) y botón "Añadir" dentro de cada lista.
-- Repostajes y Lavados: quitado el botón "+" de la cabecera (iOS y Android); se añade solo con el botón "Añadir" de cada lista.
-- Logo propio: icono iOS (Liquid Glass por capas), icono adaptativo Android, splash y favicon.
-- Decidido seguir con Expo para iOS + Android (no Flutter). Ver `DECISIONES.md`.
-- Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android. Se lanza a mano y también en cada PR que toque la app.
-- Primera adaptación a Android (probado en Nokia G21, Android 13): iconos Material en pestañas y pantallas, cabecera sólida sin título grande (ya no se solapa ni invade la barra de estado), botones de cabecera propios en Android (`headerButtons` en `src/components/header-items.tsx`), tarjetas con borde en vez de cristal y texto de copia de seguridad sin iCloud.
-- Workflow `Android APK` (`.github/workflows/android-apk.yml`) para probar la app en Android, sin adaptar pantallas todavía.
-- Workflow `Publicar en Expo Go` (`.github/workflows/eas-update.yml`): publica en EAS Update (rama `preview`) cada cambio en `main`. `EXPO_TOKEN` guardado; primera publicación OK el 2026-12-11 (iOS y Android). Guía: `docs/PROBAR-EN-MOVIL.md`, punto 5.
-- Workflow `Auto-merge`: los PR de Claude (ramas `claude/...`) se fusionan solos en `main` cuando sus comprobaciones pasan, también los de solo documentación (arreglado el "startup failure": ahora usa `pull_request`). Tras fusionar un PR que toca la app, lanza `Publicar en Expo Go`.
-- Animación de entrada inspirada en el logo (iOS y Android): splash nativo con el coche → portapapeles y ticks animados → la app. Ver `DECISIONES.md`.
-- Animación de entrada ajustada a Android (splash con coche dentro del círculo, fundido, tamaño según pantalla) y arranque cuando la imagen está lista.
-- Android: iconos de la barra rellenos al seleccionar.
-- Pestaña Mantenimiento (iOS y Android) con cartel "En mantenimiento".
-- Guía `docs/COMO-FUNCIONA.md`: cambios nativos vs. de código, código en iOS y Android, GitHub y workflows, cuándo generar APK/IPA.
-- Nuevo rumbo: iOS y Android a la vez, cada uno con su diseño nativo. Plan y comparativa en `docs/PLATAFORMAS.md`.
+## Qué tiene la app
+- **Cuatro pestañas nativas:** Repostajes · Lavados · Mantenimiento · Vehículo. iOS con Liquid Glass, Android con Material 3 (FAB, snackbar, ripple).
+- **Bienvenida:** una instalación nueva pide modelo, matrícula y km (o importar una copia). La animación del logo solo sale la primera vez.
+- **Idiomas:** español, catalán, gallego, euskera e inglés; sigue al sistema o se elige en Ajustes (`src/i18n/`).
+- **Repostajes:** lista por meses con total, estadísticas (consumo, €/L medio, gasto), total pagado en vez de litros, aviso de km incoherentes. Entrada a **gasolineras cercanas** (datos del Ministerio, ubicación solo en el móvil).
+- **Lavados:** lista por meses, último lavado.
+- **Mantenimiento:** aceite, neumáticos, presión, anticongelante, líquido de frenos e ITV (regla española por antigüedad). Intervalos por meses y km editables y avisos locales una semana antes y el día.
+- **Vehículo:** datos del coche, fecha de matriculación y **documentos** (seguro, permiso, ficha técnica u otros, en PDF o foto) con aviso de caducidad. El engranaje abre Ajustes (idioma y copia de seguridad).
+- **Gestos:** iOS con menú contextual y deslizar para borrar (con confirmación); Android deslizar y "Deshacer". Vibración suave al guardar y en errores, barra Siguiente/Hecho sobre el teclado en iOS.
+- **Copia de seguridad v2** (`.json`): repostajes, lavados, mantenimiento e intervalos. Los archivos de los documentos no van dentro.
 
-## Modelo de datos (borrador)
-- **vehicle:** id, plate, model, current_km. Primer registro: Daewoo Lacetti, 8008CSK
-- **refuel:** id, date, liters, price_per_liter, odometer_km, is_full_tank
-- **wash:** id, date, type (exterior, interior, full), place (tunnel, self_service, hand), price (opcional), notes (opcional)
-- **maintenance:** id, date, type, odometer_km, notes, cost
-- **document:** id, type (insurance, itv...), expires_on, notes
+## Base de datos (migraciones en `src/db/migrations.ts`)
+v1 vehículo, repostajes, lavados · v2–v3 ajustes previos · v4 borra el Daewoo de ejemplo si está intacto · v5 mantenimiento, intervalos y fecha de matriculación · v6 documentos.
 
-## Pantallas (primera entrega)
-Pestañas nativas con Liquid Glass: **Repostajes · Lavados · Ajustes**.
-- Repostajes y Lavados: una lista y un botón "+" que abre un formulario rápido.
-- Ajustes: datos del vehículo.
+## Cómo se publica
+- Cada cambio va en un PR desde `claude/...`; `Auto-merge` lo fusiona cuando compila el APK y lanza `Publicar en Expo Go` (rama `preview`).
+- `Android APK` deja el `.apk` en cada PR y a mano. `iOS IPA (sin firmar)` se lanza a mano y se firma con Sideloadly.
 
-## Probar en el móvil
-- Expo Go en iPhone y Android a la vez con `npx expo start` (mismo QR). Guía para el usuario y versión final: `docs/PROBAR-EN-MOVIL.md`.
-- Fecha y selector segmentado ya tienen versión Android (Jetpack Compose): `date-field.android.tsx`, `segmented-field.android.tsx`. Pendiente probarlos en el Nokia G21.
+## Siguiente paso
+1. Probar en iPhone y Android con Expo Go: bienvenida, avisos (permiso de notificaciones), documentos (cámara y archivos), gasolineras (permiso de ubicación y descarga del Ministerio, que no se ha podido probar desde el entorno de desarrollo).
+2. Lanzar `iOS IPA (sin firmar)` y `Android APK` desde Actions e instalarlos.
+3. Después: widgets y el resto de ideas apuntadas en `docs/VISION.md`.
 
-## Plan de menos a más (un commit por paso)
-1. ✅ Proyecto Expo, documentos movidos y nombre cambiado
-2. ✅ Pestañas con Liquid Glass y paleta verde (pantallas vacías)
-3. ✅ Vehículo en SQLite y pantalla de Ajustes
-4. ✅ Repostajes: tabla, formulario y lista que se conserva al cerrar la app
-5. ✅ Lavados: tabla, formulario y lista
-6. ✅ Consumo medio y gasto mensual (funciones en `src/lib/stats.ts`)
-
-## Siguientes hitos (después)
-1. App instalable: app nativa con Sideloadly. Lanzar el workflow `iOS IPA (sin firmar)` e instalar el .ipa. Ver `DECISIONES.md`.
-1. Mantenimiento: aceite y neumáticos.
-2. Seguro con aviso de renovación.
-3. Instalar en el iPhone fuera de Expo Go (EAS Build / TestFlight).
-4. Android: instalar el `.apk` del PR y repasar pantallas y formularios (fecha, selector segmentado).
-## Siguientes hitos
-Orden detallado en `docs/PLATAFORMAS.md`.
-1. Android base: iconos Material en pestañas, tarjeta Material en lugar de `GlassCard`, FAB "Añadir". Probar con el `.apk`.
-2. Formularios Android con Jetpack Compose (fecha, selectores).
-3. Material You y eliminar con "Deshacer" en Android.
-4. Tablet Android: barra lateral y dos columnas.
-5. Mantenimiento (aceite, neumáticos) para los dos sistemas.
-6. Seguro con aviso de renovación.
-7. Exclusivas: widgets de iOS y Android.
-- En paralelo: instalar el `.ipa` con Sideloadly (ver `DECISIONES.md`).
+## Pendiente de revisar
+- Traducciones al catalán, gallego y euskera hechas por Claude: conviene que las revise alguien nativo.
 
 ## Bloqueos y dudas
-- ~~Cuenta de Apple Developer~~: no hace falta; se instala con Sideloadly (ver `DECISIONES.md`, 2026-12-09).
+- Widgets de iOS con Sideloadly: necesitan App Group; con un Apple ID gratuito puede que no funcione. Probar cuando se hagan.
 
 ## Al cerrar cada sesión
 Actualizar este archivo (hecho, siguiente paso) y anotar en `DECISIONES.md` lo que se haya decidido.

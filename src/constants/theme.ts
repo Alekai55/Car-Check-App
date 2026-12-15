@@ -12,6 +12,7 @@ export const Colors = {
     tint: '#1F8A4C',
     tintSoft: 'rgba(31, 138, 76, 0.14)',
     danger: '#C62828',
+    warning: '#9A5B00',
   },
   dark: {
     text: '#E9F7EE',
@@ -22,6 +23,7 @@ export const Colors = {
     tint: '#4ADE80',
     tintSoft: 'rgba(74, 222, 128, 0.16)',
     danger: '#FF6B6B',
+    warning: '#FFB74D',
   },
 } as const;
 

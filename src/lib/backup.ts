@@ -2,15 +2,20 @@ import type { NewRefuel } from '@/db/refuels';
 import type { Vehicle } from '@/db/vehicle';
 import type { NewWash, WashPlace, WashType } from '@/db/washes';
 import type { Message } from '@/i18n';
+import { isMaintenanceType, type MaintenanceType, type NewMaintenanceRecord } from '@/lib/maintenance';
 import { WASH_PLACES, WASH_TYPES } from '@/lib/wash';
 
 export const BACKUP_APP = 'car-check';
-export const BACKUP_VERSION = 1;
+/** v2 (2026-12-15) adds maintenance, its intervals and the registration date; v1 still imports. */
+export const BACKUP_VERSION = 2;
 
 export type BackupData = {
   vehicle: Vehicle;
   refuels: NewRefuel[];
   washes: NewWash[];
+  maintenance: NewMaintenanceRecord[];
+  /** Only intervals changed by the user. */
+  intervals: { type: MaintenanceType; months: number | null; km: number | null }[];
 };
 
 export type Backup = BackupData & {
@@ -41,7 +46,9 @@ const isNonNegative = (v: unknown): v is number => typeof v === 'number' && Numb
 function parseVehicle(v: unknown): Vehicle | null {
   if (!isObject(v) || typeof v.plate !== 'string' || typeof v.model !== 'string') return null;
   if (v.currentKm !== null && !isNonNegative(v.currentKm)) return null;
-  return { plate: v.plate, model: v.model, currentKm: v.currentKm as number | null };
+  const registrationDate = v.registrationDate ?? null;
+  if (registrationDate !== null && !isIsoDate(registrationDate)) return null;
+  return { plate: v.plate, model: v.model, currentKm: v.currentKm as number | null, registrationDate };
 }
 
 function parseRefuel(r: unknown): NewRefuel | null {
@@ -71,6 +78,20 @@ function parseWash(w: unknown): NewWash | null {
   };
 }
 
+function parseMaintenance(m: unknown): NewMaintenanceRecord | null {
+  if (!isObject(m) || !isIsoDate(m.date) || !isMaintenanceType(m.type)) return null;
+  if (m.odometerKm !== null && !isNonNegative(m.odometerKm)) return null;
+  if (m.cost !== null && !isNonNegative(m.cost)) return null;
+  if (m.notes !== null && typeof m.notes !== 'string') return null;
+  return {
+    date: m.date,
+    type: m.type,
+    odometerKm: m.odometerKm === null ? null : Math.round(m.odometerKm as number),
+    cost: m.cost as number | null,
+    notes: m.notes as string | null,
+  };
+}
+
 /** Validates a backup file's text. Rejects the whole file if any record is invalid. */
 export function parseBackup(text: string): BackupParse {
   let json: unknown;
@@ -81,7 +102,7 @@ export function parseBackup(text: string): BackupParse {
   }
 
   if (!isObject(json) || json.app !== BACKUP_APP) return { ok: false, error: { key: 'error.backupApp' } };
-  if (json.version !== BACKUP_VERSION) return { ok: false, error: { key: 'error.backupVersion', params: { version: String(json.version) } } };
+  if (json.version !== 1 && json.version !== BACKUP_VERSION) return { ok: false, error: { key: 'error.backupVersion', params: { version: String(json.version) } } };
 
   const vehicle = parseVehicle(json.vehicle);
   if (!vehicle) return { ok: false, error: { key: 'error.backupVehicle' } };
@@ -101,5 +122,22 @@ export function parseBackup(text: string): BackupParse {
     washes.push(wash);
   }
 
-  return { ok: true, data: { vehicle, refuels, washes } };
+  // v1 copies have no maintenance.
+  const rawMaintenance = json.maintenance ?? [];
+  const rawIntervals = json.intervals ?? [];
+  if (!Array.isArray(rawMaintenance) || !Array.isArray(rawIntervals)) return { ok: false, error: { key: 'error.backupLists' } };
+  const maintenance: NewMaintenanceRecord[] = [];
+  for (const [i, raw] of rawMaintenance.entries()) {
+    const record = parseMaintenance(raw);
+    if (!record) return { ok: false, error: { key: 'error.backupMaintenance', params: { n: i + 1 } } };
+    maintenance.push(record);
+  }
+  const intervals: BackupData['intervals'] = [];
+  for (const raw of rawIntervals) {
+    if (!isObject(raw) || !isMaintenanceType(raw.type)) continue;
+    const months = raw.months === null || isPositive(raw.months) ? (raw.months as number | null) : null;
+    const km = raw.km === null || isPositive(raw.km) ? (raw.km as number | null) : null;
+    intervals.push({ type: raw.type, months, km });
+  }
+  return { ok: true, data: { vehicle, refuels, washes, maintenance, intervals } };
 }

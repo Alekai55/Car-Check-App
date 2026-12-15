@@ -21,9 +21,9 @@ const md = {
     default: require('@/../assets/images/tabs/assignment.png'),
     selected: require('@/../assets/images/tabs/assignment-filled.png'),
   },
-  settings: {
-    default: require('@/../assets/images/tabs/settings.png'),
-    selected: require('@/../assets/images/tabs/settings-filled.png'),
+  vehicle: {
+    default: require('@/../assets/images/tabs/directions-car.png'),
+    selected: require('@/../assets/images/tabs/directions-car-filled.png'),
   },
 };
 
@@ -48,9 +48,9 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Icon sf={{ default: 'list.clipboard', selected: 'list.clipboard.fill' }} src={md.maintenance} />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Label>{t('tabs.settings')}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'gearshape', selected: 'gearshape.fill' }} src={md.settings} />
+      <NativeTabs.Trigger name="vehicle">
+        <NativeTabs.Trigger.Label>{t('tabs.vehicle')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'car', selected: 'car.fill' }} src={md.vehicle} />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

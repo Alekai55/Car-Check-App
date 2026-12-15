@@ -71,7 +71,7 @@ function HeaderButtonRow({ buttons }: { buttons: HeaderButton[] }) {
             <SymbolView name={{ ios: icon.ios, android: icon.android }} size={26} tintColor={theme.tint} />
           ) : (
             <ThemedText type="smallBold" style={[styles.label, { color: theme.tint }, prominent && styles.prominent]}>
-              {label.toUpperCase()}
+              {label}
             </ThemedText>
           )}
         </Pressable>
@@ -91,9 +91,9 @@ const styles = StyleSheet.create({
   disabled: {
     opacity: 0.4,
   },
+  // Material 3 buttons use sentence case, not the capitals of Material 2.
   label: {
     fontSize: 15,
-    letterSpacing: 0.5,
   },
   prominent: {
     fontWeight: '700',

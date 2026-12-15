@@ -47,6 +47,51 @@ const MIGRATIONS: ((db: SQLiteDatabase) => Promise<void>)[] = [
       CREATE INDEX wash_date ON wash (date DESC);
     `);
   },
+  // v4: new installs start without a vehicle so the welcome screen asks for it. v1 used to
+  // create the author's car; drop it only if it is untouched (no km, no records).
+  async (db) => {
+    await db.execAsync(`
+      DELETE FROM vehicle
+      WHERE id = 1 AND plate = '8008CSK' AND model = 'Daewoo Lacetti' AND current_km IS NULL
+        AND NOT EXISTS (SELECT 1 FROM refuel) AND NOT EXISTS (SELECT 1 FROM wash);
+    `);
+  },
+  // v5: maintenance records, their intervals (only those changed by the user; the rest
+  // use DEFAULT_INTERVALS) and the registration date, which the ITV is worked out from.
+  async (db) => {
+    await db.execAsync(`
+      CREATE TABLE maintenance (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        date TEXT NOT NULL,
+        type TEXT NOT NULL,
+        odometer_km INTEGER,
+        cost REAL,
+        notes TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+      CREATE INDEX maintenance_type_date ON maintenance (type, date DESC);
+      CREATE TABLE maintenance_interval (
+        type TEXT PRIMARY KEY NOT NULL,
+        months INTEGER,
+        km INTEGER
+      );
+      ALTER TABLE vehicle ADD COLUMN registration_date TEXT;
+    `);
+  },
+  // v6: vehicle documents. The files live in the app's documents folder; this keeps their names.
+  async (db) => {
+    await db.execAsync(`
+      CREATE TABLE document (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        type TEXT NOT NULL,
+        title TEXT,
+        expires_on TEXT,
+        file_name TEXT NOT NULL,
+        mime_type TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+    `);
+  },
 ];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {

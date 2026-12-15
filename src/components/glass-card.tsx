@@ -6,8 +6,8 @@ import { useTheme } from '@/hooks/use-theme';
 
 /**
  * Card with the iOS Liquid Glass effect, tinted green.
- * Where Liquid Glass is unavailable (Android, older iOS) it falls back to a solid
- * card with a soft green border, closer to a Material "outlined card".
+ * Where Liquid Glass is unavailable (Android, older iOS) it falls back to a Material 3
+ * "filled card": a tonal surface, no border.
  */
 export function GlassCard({ style, children, ...rest }: ViewProps) {
   const theme = useTheme();
@@ -22,12 +22,7 @@ export function GlassCard({ style, children, ...rest }: ViewProps) {
 
   return (
     <View
-      style={[
-        styles.card,
-        styles.fallback,
-        { backgroundColor: theme.backgroundElement, borderColor: theme.backgroundSelected },
-        style,
-      ]}
+      style={[styles.card, { backgroundColor: theme.backgroundElement }, style]}
       {...rest}>
       {children}
     </View>
@@ -40,8 +35,5 @@ const styles = StyleSheet.create({
     padding: Spacing.three,
     gap: Spacing.two,
     overflow: 'hidden',
-  },
-  fallback: {
-    borderWidth: 1,
   },
 });
