@@ -150,6 +150,7 @@ export const gl: Translations = {
   'vehicle.registrationDate': 'Data de matriculación',
   'vehicle.addDate': 'Engadir',
   'vehicle.removeDate': 'Quitar data',
+  'vehicle.autosave': 'Os cambios gárdanse sós.',
   'documents.section': 'Documentación',
   'documents.add': 'Engadir documento',
   'documents.emptyHint': 'Garda aquí o seguro, o permiso de circulación ou a ficha técnica para telos sempre a man.',

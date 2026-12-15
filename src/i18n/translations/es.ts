@@ -162,6 +162,7 @@ export const es = {
   'vehicle.registrationDate': 'Fecha de matriculación',
   'vehicle.addDate': 'Añadir',
   'vehicle.removeDate': 'Quitar fecha',
+  'vehicle.autosave': 'Los cambios se guardan solos.',
   'documents.section': 'Documentación',
   'documents.add': 'Añadir documento',
   'documents.emptyHint': 'Guarda aquí el seguro, el permiso de circulación o la ficha técnica para tenerlos siempre a mano.',

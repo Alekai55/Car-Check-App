@@ -150,6 +150,7 @@ export const ca: Translations = {
   'vehicle.registrationDate': 'Data de matriculació',
   'vehicle.addDate': 'Afegeix',
   'vehicle.removeDate': 'Treu la data',
+  'vehicle.autosave': 'Els canvis es desen sols.',
   'documents.section': 'Documentació',
   'documents.add': 'Afegeix un document',
   'documents.emptyHint': 'Desa aquí l\'assegurança, el permís de circulació o la fitxa tècnica per tenir-los sempre a mà.',

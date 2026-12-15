@@ -1,7 +1,7 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { SymbolView } from 'expo-symbols';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
 import { DocumentCard } from '@/components/document-card';
@@ -24,6 +24,9 @@ import { useI18n, type TranslationKey } from '@/i18n';
 import { documentTypeKey, type VehicleDocument } from '@/lib/documents';
 import { EMPTY_VEHICLE_FORM, validateVehicle, vehicleToForm, type VehicleForm } from '@/lib/vehicle';
 
+/** Pause after typing before the vehicle is saved on its own. */
+const AUTOSAVE_DELAY_MS = 800;
+
 /** Vehicle details. The gear in the header opens the app settings (language, backup). */
 export default function VehicleScreen() {
   const db = useSQLiteContext();
@@ -35,16 +38,53 @@ export default function VehicleScreen() {
   const [documents, setDocuments] = useState<VehicleDocument[]>([]);
   const [message, setMessage] = useState<{ text: TranslationKey; error: boolean } | null>(null);
 
+  // Edits waiting to be saved (autosave a moment after typing stops, or on leaving).
+  const pending = useRef<VehicleForm | null>(null);
+
   const load = useCallback(() => {
     getVehicle(db).then((vehicle) => {
       setSaved(vehicle);
-      if (vehicle) setForm(vehicleToForm(vehicle));
+      if (vehicle && !pending.current) setForm(vehicleToForm(vehicle));
     });
     listDocuments(db).then(setDocuments);
   }, [db]);
 
-  // Reload on focus: a new refuel may have moved the odometer forward, or a backup was imported.
-  useFocusEffect(load);
+  /** Saves the vehicle if the form is valid and changed; shows an error otherwise. */
+  const save = useCallback(
+    async (values: VehicleForm) => {
+      pending.current = null;
+      const result = validateVehicle(values);
+      if (!result.ok) {
+        setMessage({ text: result.error, error: true });
+        return;
+      }
+      const current = await getVehicle(db);
+      if (current && JSON.stringify(current) === JSON.stringify(result.vehicle)) return;
+      await saveVehicle(db, result.vehicle);
+      setSaved(result.vehicle);
+      sync();
+      setMessage({ text: 'common.saved', error: false });
+    },
+    [db, sync],
+  );
+
+  // Reload on focus: a new refuel may have moved the odometer forward, or a backup was
+  // imported. On leaving, whatever is still pending is saved.
+  useFocusEffect(
+    useCallback(() => {
+      load();
+      return () => {
+        if (pending.current) save(pending.current);
+      };
+    }, [load, save]),
+  );
+
+  // Autosave: a moment after the last change.
+  useEffect(() => {
+    if (!pending.current) return;
+    const timer = setTimeout(() => pending.current && save(pending.current), AUTOSAVE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [form, save]);
 
   // "Saved" fades out on its own; errors stay until the next edit.
   useEffect(() => {
@@ -54,23 +94,22 @@ export default function VehicleScreen() {
   }, [message]);
 
   const update = <K extends keyof VehicleForm>(field: K, value: VehicleForm[K]) => {
-    setForm((current) => ({ ...current, [field]: value }));
+    const next = { ...form, [field]: value };
+    pending.current = next;
+    setForm(next);
     setMessage(null);
   };
 
-  const onSave = async () => {
+  /** Keyboard "done": save now, with the plate tidied up. */
+  const onSubmit = async () => {
+    await save(form);
     const result = validateVehicle(form);
-    if (!result.ok) {
+    if (result.ok) {
+      haptics.success();
+      setForm(vehicleToForm(result.vehicle));
+    } else {
       haptics.warning();
-      setMessage({ text: result.error, error: true });
-      return;
     }
-    await saveVehicle(db, result.vehicle);
-    setSaved(result.vehicle);
-    setForm(vehicleToForm(result.vehicle));
-    haptics.success();
-    sync();
-    setMessage({ text: 'common.saved', error: false });
   };
 
   const documentName = (document: VehicleDocument) => document.title ?? t(documentTypeKey(document.type));
@@ -122,9 +161,10 @@ export default function VehicleScreen() {
             <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionTitle}>
               {t('vehicle.section').toUpperCase()}
             </ThemedText>
-            <VehicleFields form={form} onChange={update} onSubmit={onSave} />
-
-            <PrimaryButton title={t('common.save')} onPress={onSave} />
+            <VehicleFields form={form} onChange={update} onSubmit={onSubmit} />
+            <ThemedText type="small" themeColor="textSecondary" style={styles.hint}>
+              {t('vehicle.autosave')}
+            </ThemedText>
             {message && (
               <ThemedText
                 accessibilityLiveRegion="polite"

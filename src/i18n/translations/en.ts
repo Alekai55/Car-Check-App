@@ -150,6 +150,7 @@ export const en: Translations = {
   'vehicle.registrationDate': 'Registration date',
   'vehicle.addDate': 'Add',
   'vehicle.removeDate': 'Remove date',
+  'vehicle.autosave': 'Changes are saved automatically.',
   'documents.section': 'Documents',
   'documents.add': 'Add document',
   'documents.emptyHint': 'Keep your insurance, registration and technical sheet here, always at hand.',
