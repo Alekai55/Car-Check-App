@@ -4,7 +4,8 @@ import { SQLiteProvider } from 'expo-sqlite';
 import Storage from 'expo-sqlite/kv-store';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { StyleSheet, useColorScheme, View } from 'react-native';
+import { StyleSheet, useColorScheme } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import AppTabs from '@/components/app-tabs';
 import { IntroAnimation } from '@/components/intro-animation';
@@ -45,12 +46,12 @@ export default function RootLayout() {
       <I18nProvider>
         <SQLiteProvider databaseName="car-check.db" onInit={migrateDbIfNeeded}>
           <StatusBar style={showIntro ? 'light' : 'auto'} />
-          <View style={[styles.root, { backgroundColor: colors.background }]}>
+          <GestureHandlerRootView style={[styles.root, { backgroundColor: colors.background }]}>
             <WelcomeGate>
               <AppTabs />
             </WelcomeGate>
             {showIntro && <IntroAnimation onReady={() => SplashScreen.hideAsync()} onFinish={finishIntro} />}
-          </View>
+          </GestureHandlerRootView>
         </SQLiteProvider>
       </I18nProvider>
     </ThemeProvider>

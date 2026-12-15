@@ -1,13 +1,14 @@
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { StyleSheet, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
+import type { Ref } from 'react';
 
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-type Props = TextInputProps & { label: string; last?: boolean };
+type Props = TextInputProps & { label: string; last?: boolean; ref?: Ref<TextInputInstance> };
 
 /** Label + input row, meant to be stacked inside a GlassCard. */
-export function FormField({ label, last, style, ...rest }: Props) {
+export function FormField({ label, last, style, ref, ...rest }: Props) {
   const theme = useTheme();
 
   return (
@@ -16,6 +17,8 @@ export function FormField({ label, last, style, ...rest }: Props) {
         {label}
       </ThemedText>
       <TextInput
+        ref={ref}
+        accessibilityLabel={label}
         placeholderTextColor={theme.textSecondary}
         selectionColor={theme.tint}
         style={[styles.input, { color: theme.text }, style]}
@@ -33,5 +36,6 @@ const styles = StyleSheet.create({
   input: {
     fontSize: 17,
     paddingVertical: Spacing.one,
+    minHeight: 32,
   },
 });

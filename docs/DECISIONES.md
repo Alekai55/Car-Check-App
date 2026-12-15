@@ -175,3 +175,10 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 ## 2026-12-15 · Animación de entrada solo la primera vez
 - **Decisión:** la animación del logo se ve la primera vez que se abre la app. Después, la pantalla de carga nativa se funde directamente con la app, como en las apps habituales. Volver desde segundo plano nunca la repetía.
 - **Cómo:** marca `introSeen` en `expo-sqlite/kv-store` (lectura síncrona al arrancar, sin dependencias nuevas).
+
+## 2026-12-15 · Errores de experiencia y gestos propios de cada sistema
+- **Borrar:** en iOS, menú contextual nativo al mantener pulsado (`Link.Menu` de Expo Router) y deslizar; pide confirmación. En Android, deslizar borra al momento y un snackbar ofrece "Deshacer" durante 5 s (vuelve a insertar el registro). Deslizar usa `ReanimatedSwipeable` de `react-native-gesture-handler`, ya instalado.
+- **Añadir:** `+` nativo en la cabecera en iOS y FAB extendido en Android; el botón grande queda solo para la lista vacía.
+- **Repostaje:** se puede escribir el total pagado en lugar de los litros (litros = total ÷ precio, en `refuelPreview`). Aviso si los km son menores que los de un repostaje anterior (`odometerConflict`), con "Guardar igualmente". El precio del último repostaje y los km del coche salen como sugerencia.
+- **Dependencia nueva:** `expo-haptics` (oficial, incluida en Expo Go) para la vibración. Alternativa: `Vibration` de React Native, sin patrones suaves como los del sistema.
+- **Pendiente:** Material You (colores del fondo de pantalla) se deja para después: varios controles de Compose piden colores en texto y los colores dinámicos de Android llegan como `PlatformColor`.

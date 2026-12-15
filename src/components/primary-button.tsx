@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
@@ -16,23 +16,36 @@ export function PrimaryButton({ title, onPress, disabled, variant = 'primary' }:
   };
   const { background, text } = colors[variant];
 
+  // iOS dims on press; Android shows the Material ripple (clipped to the pill by the wrapper).
   return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      accessibilityRole="button"
-      style={({ pressed }) => [
-        styles.button,
-        { backgroundColor: background, opacity: disabled ? 0.5 : pressed ? 0.8 : 1 },
-      ]}>
-      <ThemedText type="smallBold" style={[styles.label, { color: text }]}>
-        {title}
-      </ThemedText>
-    </Pressable>
+    <View style={[styles.clip, { opacity: disabled ? 0.5 : 1 }]}>
+      <Pressable
+        onPress={onPress}
+        disabled={disabled}
+        accessibilityRole="button"
+        accessibilityState={{ disabled }}
+        android_ripple={{ color: variant === 'primary' ? 'rgba(255,255,255,0.3)' : theme.tintSoft }}
+        style={({ pressed }) => [
+          styles.button,
+          { backgroundColor: background },
+          Platform.OS === 'ios' && pressed && styles.pressed,
+        ]}>
+        <ThemedText type="smallBold" style={[styles.label, { color: text }]}>
+          {title}
+        </ThemedText>
+      </Pressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  clip: {
+    borderRadius: 999,
+    overflow: 'hidden',
+  },
+  pressed: {
+    opacity: 0.8,
+  },
   button: {
     borderRadius: 999,
     paddingVertical: Spacing.three,

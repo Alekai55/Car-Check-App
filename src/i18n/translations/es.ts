@@ -13,7 +13,12 @@ export const es = {
   'common.loading': 'Cargando…',
   'common.date': 'Fecha',
   'common.optional': '{label} (opcional)',
-  'common.cardHint': 'Toca para editar; mantén pulsado para eliminar',
+  'common.edit': 'Editar',
+  'common.next': 'Siguiente',
+  'common.done': 'OK',
+  'common.undo': 'Deshacer',
+  'common.review': 'Revisar',
+  'row.hint': 'Toca para editar. Desliza a la izquierda para eliminar.',
 
   // Tabs
   'tabs.refuels': 'Repostajes',
@@ -36,6 +41,11 @@ export const es = {
   'refuels.fullTank': 'Depósito lleno',
   'refuels.fullBadge': 'Lleno',
   'refuels.total': 'Total',
+  'refuels.totalPaid': 'Total pagado (€)',
+  'refuels.kmConflictTitle': 'Revisa los kilómetros',
+  'refuels.kmConflict': 'El repostaje del {date} ya tenía más kilómetros ({km}). ¿Guardar igualmente?',
+  'refuels.saveAnyway': 'Guardar igualmente',
+  'refuels.deleted': 'Repostaje eliminado',
   'refuels.deleteTitle': 'Eliminar repostaje',
   'refuels.deleteConfirm': '¿Eliminar el repostaje del {date}?',
   'refuels.deleteButton': 'Eliminar repostaje',
@@ -63,6 +73,7 @@ export const es = {
   'washes.price': 'Precio (€)',
   'washes.notes': 'Notas',
   'washes.notesPlaceholder': 'Cera, aspirado, llantas…',
+  'washes.deleted': 'Lavado eliminado',
   'washes.deleteTitle': 'Eliminar lavado',
   'washes.deleteConfirm': '¿Eliminar el lavado del {date}?',
   'washes.deleteButton': 'Eliminar lavado',
@@ -131,7 +142,7 @@ export const es = {
 
   // Validation errors
   'error.dateFuture': 'La fecha no puede ser futura.',
-  'error.refuelLiters': 'Escribe los litros (por ejemplo 35,5).',
+  'error.refuelLiters': 'Escribe los litros, o el precio y el total pagado.',
   'error.refuelLitersHigh': 'Revisa los litros: parecen demasiados.',
   'error.refuelPrice': 'Escribe el precio por litro (por ejemplo 1,459).',
   'error.refuelPriceHigh': 'Revisa el precio: es por litro, no el total.',

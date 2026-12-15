@@ -11,7 +11,7 @@ import { averageConsumption, averagePricePerLiter, consumptionSegments, fuelSpen
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <View style={styles.stat}>
+    <View style={styles.stat} accessible accessibilityLabel={[label, value, hint].filter(Boolean).join(', ')}>
       <ThemedText type="small" themeColor="textSecondary">
         {label}
       </ThemedText>
@@ -66,12 +66,15 @@ const styles = StyleSheet.create({
   card: {
     gap: Spacing.three,
   },
+  // Wraps to one stat per line with large text sizes.
   row: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Spacing.three,
   },
   stat: {
     flex: 1,
+    minWidth: 140,
     gap: Spacing.half,
   },
   divider: {

@@ -32,6 +32,13 @@ export function formatDate(iso: string, locale: string = DEFAULT_LOCALE): string
   return fromIsoDate(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+/** '2026-12' -> 'Diciembre de 2026' (es) / 'December 2026' (en) */
+export function formatMonth(month: string, locale: string = DEFAULT_LOCALE): string {
+  const [y, m] = month.split('-').map(Number);
+  const text = new Date(y, m - 1, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+  return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
+}
+
 /** 52.3 -> '52,30 €' (es) / '€52.30' (en) */
 export function formatEuro(amount: number, locale: string = DEFAULT_LOCALE): string {
   return amount.toLocaleString(locale, { style: 'currency', currency: 'EUR' });
@@ -68,6 +75,7 @@ export function makeFormatters(locale: string) {
   return {
     locale,
     date: (iso: string) => formatDate(iso, locale),
+    month: (month: string) => formatMonth(month, locale),
     euro: (amount: number) => formatEuro(amount, locale),
     pricePerLiter: (price: number) => formatPricePerLiter(price, locale),
     liters: (liters: number) => formatLiters(liters, locale),

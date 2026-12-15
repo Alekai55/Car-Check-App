@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { GlassCard } from '@/components/glass-card';
+import { haptics } from '@/components/haptics';
 import { headerButtons } from '@/components/header-items';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
@@ -50,12 +51,14 @@ export default function VehicleScreen() {
   const onSave = async () => {
     const result = validateVehicle(form);
     if (!result.ok) {
+      haptics.warning();
       setMessage({ text: result.error, error: true });
       return;
     }
     await saveVehicle(db, result.vehicle);
     setSaved(result.vehicle);
     setForm(vehicleToForm(result.vehicle));
+    haptics.success();
     setMessage({ text: 'common.saved', error: false });
   };
 

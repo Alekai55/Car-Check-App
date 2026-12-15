@@ -1,15 +1,21 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { AddAction } from '@/components/add-action';
 import { EmptyState } from '@/components/empty-state';
 import { PrimaryButton } from '@/components/primary-button';
+import { RecordList } from '@/components/record-list';
+import { RecordRow } from '@/components/record-row';
 import { RefuelCard } from '@/components/refuel-card';
 import { RefuelStats } from '@/components/refuel-stats';
 import { Screen } from '@/components/screen';
-import { deleteRefuel, listRefuels, type Refuel } from '@/db/refuels';
+import { useDeleteRecord } from '@/components/use-delete-record';
+import { addRefuel, deleteRefuel, listRefuels, type Refuel } from '@/db/refuels';
 import { useI18n } from '@/i18n';
+import { groupByMonth } from '@/lib/group';
+import { refuelTotal } from '@/lib/refuel';
 
 export default function RefuelsScreen() {
   const db = useSQLiteContext();
@@ -20,49 +26,72 @@ export default function RefuelsScreen() {
     listRefuels(db).then(setRefuels);
   }, [db]);
 
-  // Reload whenever the tab gains focus (e.g. after closing the "new" sheet).
+  // Reload whenever the tab gains focus (e.g. after closing the form sheet).
   useFocusEffect(load);
 
-  const confirmDelete = (refuel: Refuel) => {
-    Alert.alert(t('refuels.deleteTitle'), t('refuels.deleteConfirm', { date: f.date(refuel.date) }), [
-      { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('common.delete'),
-        style: 'destructive',
-        onPress: () => deleteRefuel(db, refuel.id).then(load),
-      },
-    ]);
-  };
+  const { request: remove, snackbar } = useDeleteRecord<Refuel>({
+    remove: (refuel) => deleteRefuel(db, refuel.id),
+    restore: ({ id: _id, ...refuel }) => addRefuel(db, refuel),
+    reload: load,
+    confirm: (refuel) => ({
+      title: t('refuels.deleteTitle'),
+      message: t('refuels.deleteConfirm', { date: f.date(refuel.date) }),
+      action: t('common.delete'),
+      cancel: t('common.cancel'),
+    }),
+    deleted: { message: t('refuels.deleted'), undo: t('common.undo') },
+  });
+
+  const sections = useMemo(
+    () => groupByMonth(refuels ?? [], (r) => r.date, (r) => refuelTotal(r.liters, r.pricePerLiter)),
+    [refuels],
+  );
 
   const add = () => router.push('/refuels/form');
 
-  return (
-    <Screen>
-      {refuels === null ? (
+  if (refuels === null) {
+    return (
+      <Screen>
         <ActivityIndicator />
-      ) : refuels.length === 0 ? (
-        <>
+      </Screen>
+    );
+  }
+
+  return (
+    <View style={styles.root}>
+      {refuels.length === 0 ? (
+        <Screen>
           <EmptyState
             icon={{ ios: 'fuelpump.fill', android: 'local_gas_station' }}
             title={t('refuels.emptyTitle')}
             message={t('refuels.emptyMessage')}
           />
           <PrimaryButton title={t('refuels.add')} onPress={add} />
-        </>
+        </Screen>
       ) : (
         <>
-          <PrimaryButton title={t('refuels.add')} onPress={add} />
-          <RefuelStats refuels={refuels} />
-          {refuels.map((refuel) => (
-            <RefuelCard
-              key={refuel.id}
-              refuel={refuel}
-              onPress={() => router.push({ pathname: '/refuels/form', params: { id: refuel.id } })}
-              onLongPress={() => confirmDelete(refuel)}
-            />
-          ))}
+          <RecordList
+            sections={sections}
+            keyOf={(refuel) => String(refuel.id)}
+            header={<RefuelStats refuels={refuels} />}
+            renderItem={(refuel) => (
+              <RecordRow
+                href={{ pathname: '/refuels/form', params: { id: refuel.id } }}
+                onDelete={() => remove(refuel)}>
+                <RefuelCard refuel={refuel} />
+              </RecordRow>
+            )}
+          />
+          <AddAction label={t('refuels.add')} onPress={add} />
         </>
       )}
-    </Screen>
+      {snackbar}
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+});
