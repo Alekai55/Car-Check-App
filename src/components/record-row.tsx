@@ -20,7 +20,7 @@ type Props = {
 
 /**
  * iOS list row: tap to edit, swipe left to delete, touch and hold for the native context
- * menu (Edit, Duplicate, Delete) with a preview of the record above it.
+ * menu (Edit, Duplicate, Delete) over the lifted card.
  * Android: `record-row.android.tsx`.
  */
 export function RecordRow({ href, onDelete, onPress, hint, duplicateHref, children }: Props) {
@@ -46,8 +46,6 @@ export function RecordRow({ href, onDelete, onPress, hint, duplicateHref, childr
             {children}
           </Pressable>
         </Link.Trigger>
-        {/* Preview of the record's screen; not when a tap opens something else (a document). */}
-        {!onPress && <Link.Preview />}
         <Link.Menu>
           <Link.MenuAction icon="pencil" onPress={() => router.push(href)}>
             {t('common.edit')}
