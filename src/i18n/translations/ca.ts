@@ -213,6 +213,10 @@ export const ca: Translations = {
   'stations.cheapestBadge': 'La més barata',
   'stations.source': 'Preus del Ministeri per a la Transició Ecològica, actualitzats el {date}.',
   'stations.openHint': 'Obre la ruta a Mapes.',
+  'appearance.section': 'Aparença',
+  'appearance.dynamic': 'Colors del fons de pantalla',
+  'appearance.dynamicHint': 'Fa servir els colors del teu fons de pantalla (Material You) en lloc del verd de Car-Check.',
+  'appearance.unavailable': 'Disponible a Android 12 o posterior.',
   'language.section': 'Idioma',
   'language.system': 'Igual que el sistema',
 

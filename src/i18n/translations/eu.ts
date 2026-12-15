@@ -213,6 +213,10 @@ export const eu: Translations = {
   'stations.cheapestBadge': 'Merkeena',
   'stations.source': 'Trantsizio Ekologikorako Ministerioaren prezioak, {date}(e)an eguneratuak.',
   'stations.openHint': 'Ibilbidea Mapetan irekitzen du.',
+  'appearance.section': 'Itxura',
+  'appearance.dynamic': 'Pantaila-atzealdearen koloreak',
+  'appearance.dynamicHint': 'Erabili zure pantaila-atzealdearen koloreak (Material You) Car-Check-en berdearen ordez.',
+  'appearance.unavailable': 'Android 12 edo berriagoetan erabilgarri.',
   'language.section': 'Hizkuntza',
   'language.system': 'Sistemaren berdina',
 

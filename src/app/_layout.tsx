@@ -10,9 +10,10 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppTabs from '@/components/app-tabs';
 import { IntroAnimation } from '@/components/intro-animation';
 import { WelcomeGate } from '@/components/welcome';
-import { Colors } from '@/constants/theme';
 import { migrateDbIfNeeded } from '@/db/migrations';
+import { useOrientationLock } from '@/hooks/use-orientation-lock';
 import { RemindersSync } from '@/hooks/use-reminders';
+import { useTheme } from '@/hooks/use-theme';
 import { I18nProvider } from '@/i18n';
 
 // The entry animation (first launch) or the app itself takes over from the native splash.
@@ -26,7 +27,8 @@ export default function RootLayout() {
   const [showIntro, setShowIntro] = useState(() => Storage.getItemSync(INTRO_SEEN_KEY) === null);
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
-  const colors = Colors[scheme];
+  const colors = useTheme();
+  useOrientationLock();
 
   // Without the intro, the native splash simply fades into the app.
   useEffect(() => {

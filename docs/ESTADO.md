@@ -12,6 +12,8 @@
 - **Mantenimiento:** aceite, neumáticos, presión, anticongelante, líquido de frenos e ITV (regla española por antigüedad). Intervalos por meses y km editables y avisos locales una semana antes y el día.
 - **Vehículo:** datos del coche, fecha de matriculación y **documentos** (seguro, permiso, ficha técnica u otros, en PDF o foto) con aviso de caducidad. El engranaje abre Ajustes (idioma y copia de seguridad).
 - **Gestos:** iOS con menú contextual y deslizar para borrar (con confirmación); Android deslizar y "Deshacer". Vibración suave al guardar y en errores, barra Siguiente/Hecho sobre el teclado en iOS.
+- **Android:** Material You opcional en Ajustes (apagado: verde de la app). **Tablet:** gira la pantalla y el contenido queda centrado; los móviles siempre en vertical.
+- **Mantenimiento** en cuadrícula (icono, nombre y estado); deslizar para borrar ya no deja ver el botón rojo detrás.
 - **Copia de seguridad v2** (`.json`): repostajes, lavados, mantenimiento e intervalos. Los archivos de los documentos no van dentro.
 
 ## Base de datos (migraciones en `src/db/migrations.ts`)
@@ -23,7 +25,7 @@ v1 vehículo, repostajes, lavados · v2–v3 ajustes previos · v4 borra el Daew
 
 ## Siguiente paso
 1. Probar en iPhone y Android con Expo Go: bienvenida, avisos (permiso de notificaciones), documentos (cámara y archivos), gasolineras (permiso de ubicación y descarga del Ministerio, que no se ha podido probar desde el entorno de desarrollo).
-2. Lanzar `iOS IPA (sin firmar)` y `Android APK` desde Actions e instalarlos.
+2. Cuando la app esté lista en los dos sistemas (decisión del usuario, 2026-12-15): lanzar `iOS IPA (sin firmar)` y `Android APK` e instalarlos. Ahí también los widgets, que no funcionan en Expo Go.
 3. Después: widgets y el resto de ideas apuntadas en `docs/VISION.md`.
 
 ## Pendiente de revisar
