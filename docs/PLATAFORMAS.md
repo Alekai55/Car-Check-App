@@ -23,7 +23,9 @@ Car-Check es una sola app con dos caras: la misma lógica y los mismos datos, y 
 | Pantalla grande | No aplica (iPhone, siempre en vertical) | Tablet: gira, contenido centrado a 760 dp, Mantenimiento en 3 columnas. Lista y detalle en dos columnas: más adelante | Android ✅ (parcial) |
 | Abrir documento | Quick Look (`File.preview`) | La app que el usuario tenga para PDF o imágenes (`File.preview`) | iOS ✅ · Android ✅ |
 | Gasolinera en el mapa | Apple Maps con la ruta (`maps.apple.com`) | Enlace `geo:` a la app de mapas que se tenga (Google Maps u otra) | iOS ✅ · Android ✅ |
-| Exclusivas (más adelante) | Widget y Live Activity, Siri/Atajos | Widget de pantalla de inicio, accesos directos del icono | ○ |
+| Widget | Widget pequeño y mediano con SwiftUI (`summary.ios.tsx`), fondo verde fijo | Widget 2×2 redimensionable con Compose (`summary.android.tsx`) | iOS y Android: hecho, se prueba con IPA/APK |
+| Accesos directos del icono | Quick Actions con SF Symbols | App shortcuts (sin icono propio todavía) | Hecho, se prueba con IPA/APK |
+| Exclusivas (más adelante) | Live Activity, Siri/Atajos | — | ○ |
 
 ## Orden de trabajo
 1. ✅ Rumbo decidido y documentado.

@@ -12,6 +12,7 @@ import { IntroAnimation } from '@/components/intro-animation';
 import { WelcomeGate } from '@/components/welcome';
 import { migrateDbIfNeeded } from '@/db/migrations';
 import { useOrientationLock } from '@/hooks/use-orientation-lock';
+import { QuickActionsSync } from '@/hooks/use-quick-actions';
 import { RemindersSync } from '@/hooks/use-reminders';
 import { useTheme } from '@/hooks/use-theme';
 import { I18nProvider } from '@/i18n';
@@ -53,6 +54,7 @@ export default function RootLayout() {
             <WelcomeGate>
               <AppTabs />
               <RemindersSync />
+              <QuickActionsSync />
             </WelcomeGate>
             {showIntro && <IntroAnimation onReady={() => SplashScreen.hideAsync()} onFinish={finishIntro} />}
           </GestureHandlerRootView>
