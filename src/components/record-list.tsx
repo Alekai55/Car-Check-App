@@ -1,5 +1,13 @@
 import type { ReactElement } from 'react';
-import { ScrollView, SectionList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  ScrollView,
+  SectionList,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
 
 import { ADD_ACTION_SPACE } from '@/components/add-action';
 import { ThemedText } from '@/components/themed-text';
@@ -22,13 +30,15 @@ type Props<T> = {
   header?: ReactElement;
   /** Whether the month header shows the money spent. */
   showTotals?: boolean;
+  /** Scroll position changes (to shrink the Android FAB, see `useCollapseOnScroll`). */
+  onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
 };
 
 /**
  * Records grouped by month ("December 2026 · 120,50 €"). A virtualised list, so long
  * histories stay smooth; insets work with the large title and the tab bar like `Screen`.
  */
-export function RecordList<T>({ sections, renderItem, keyOf, header, showTotals = true }: Props<T>) {
+export function RecordList<T>({ sections, renderItem, keyOf, header, showTotals = true, onScroll }: Props<T>) {
   const theme = useTheme();
   const { f } = useI18n();
   // Tablet in landscape: the summary stays in a side column and only the list scrolls.
@@ -54,6 +64,8 @@ export function RecordList<T>({ sections, renderItem, keyOf, header, showTotals 
       ListHeaderComponent={header && !wide ? <View style={styles.header}>{header}</View> : undefined}
       ItemSeparatorComponent={Separator}
       stickySectionHeadersEnabled={false}
+      onScroll={onScroll}
+      scrollEventThrottle={onScroll ? 16 : undefined}
       contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: theme.background }}
       contentContainerStyle={[styles.content, { paddingBottom: Spacing.three + ADD_ACTION_SPACE }]}
