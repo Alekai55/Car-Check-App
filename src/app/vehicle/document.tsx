@@ -132,7 +132,7 @@ export default function DocumentFormScreen() {
     ]);
   };
 
-  const typeOptions = Object.fromEntries(DOCUMENT_TYPES.map((type) => [type, t(documentTypeKey(type))])) as Record<
+  const typeOptions = Object.fromEntries(DOCUMENT_TYPES.map((type) => [type, t(`documents.typeShort.${type}`)])) as Record<
     DocumentType,
     string
   >;

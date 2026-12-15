@@ -34,7 +34,9 @@ export function SegmentedField<T extends string>({ label, value, options, onChan
               onClick={() => onChange(key)}
               colors={{ activeContainerColor: theme.tintSoft, activeContentColor: theme.tint, activeBorderColor: theme.tint }}>
               <SegmentedButton.Label>
-                <Text>{options[key]}</Text>
+                <Text maxLines={1} softWrap={false} overflow="ellipsis">
+                  {options[key]}
+                </Text>
               </SegmentedButton.Label>
             </SegmentedButton>
           ))}
