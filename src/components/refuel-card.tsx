@@ -5,40 +5,41 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import type { Refuel } from '@/db/refuels';
 import { useTheme } from '@/hooks/use-theme';
-import { formatDate, formatEuro, formatKm, formatLiters, formatPricePerLiter } from '@/lib/format';
+import { useI18n } from '@/i18n';
 import { refuelTotal } from '@/lib/refuel';
 
 type Props = { refuel: Refuel; onPress: () => void; onLongPress: () => void };
 
 export function RefuelCard({ refuel, onPress, onLongPress }: Props) {
   const theme = useTheme();
+  const { t, f } = useI18n();
 
   return (
     <Pressable
       onPress={onPress}
       onLongPress={onLongPress}
       accessibilityRole="button"
-      accessibilityHint="Toca para editar; mantén pulsado para eliminar">
+      accessibilityHint={t('common.cardHint')}>
       {({ pressed }) => (
         <GlassCard style={pressed && styles.pressed}>
           <View style={styles.row}>
             <ThemedText type="smallBold" themeColor="textSecondary">
-              {formatDate(refuel.date)}
+              {f.date(refuel.date)}
             </ThemedText>
             {refuel.isFullTank && (
               <View style={[styles.badge, { backgroundColor: theme.tintSoft }]}>
                 <ThemedText type="small" style={{ color: theme.tint }}>
-                  Lleno
+                  {t('refuels.fullBadge')}
                 </ThemedText>
               </View>
             )}
           </View>
           <View style={styles.row}>
-            <ThemedText type="subtitle">{formatEuro(refuelTotal(refuel.liters, refuel.pricePerLiter))}</ThemedText>
-            <ThemedText themeColor="textSecondary">{formatKm(refuel.odometerKm)}</ThemedText>
+            <ThemedText type="subtitle">{f.euro(refuelTotal(refuel.liters, refuel.pricePerLiter))}</ThemedText>
+            <ThemedText themeColor="textSecondary">{f.km(refuel.odometerKm)}</ThemedText>
           </View>
           <ThemedText type="small" themeColor="textSecondary">
-            {formatLiters(refuel.liters)} · {formatPricePerLiter(refuel.pricePerLiter)}
+            {f.liters(refuel.liters)} · {f.pricePerLiter(refuel.pricePerLiter)}
           </ThemedText>
         </GlassCard>
       )}

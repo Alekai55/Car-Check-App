@@ -14,12 +14,16 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { addWash, deleteWash, getWash, updateWash } from '@/db/washes';
 import { useTheme } from '@/hooks/use-theme';
+import { useI18n, type TranslationKey } from '@/i18n';
+import { toIsoDate } from '@/lib/format';
 import {
   EMPTY_WASH_FORM,
   validateWash,
-  WASH_PLACE_LABELS,
-  WASH_TYPE_LABELS,
+  WASH_PLACES,
+  WASH_TYPES,
+  washPlaceKey,
   washToForm,
+  washTypeKey,
   type WashForm,
 } from '@/lib/wash';
 
@@ -27,11 +31,12 @@ import {
 export default function WashFormScreen() {
   const db = useSQLiteContext();
   const theme = useTheme();
+  const { t, f } = useI18n();
   const params = useLocalSearchParams<{ id?: string }>();
   const id = params.id ? Number(params.id) : null;
 
   const [form, setForm] = useState<WashForm | null>(id === null ? EMPTY_WASH_FORM() : null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<TranslationKey | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -63,9 +68,9 @@ export default function WashFormScreen() {
 
   const onDelete = () => {
     if (id === null) return;
-    Alert.alert('Eliminar lavado', '¿Seguro que quieres eliminarlo?', [
-      { text: 'Cancelar', style: 'cancel' },
-      { text: 'Eliminar', style: 'destructive', onPress: () => deleteWash(db, id).then(() => router.back()) },
+    Alert.alert(t('washes.deleteTitle'), t('washes.deleteConfirm', { date: f.date(toIsoDate(form.date)) }), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.delete'), style: 'destructive', onPress: () => deleteWash(db, id).then(() => router.back()) },
     ]);
   };
 
@@ -73,39 +78,54 @@ export default function WashFormScreen() {
     <Screen keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled">
       <Stack.Screen
         options={{
-          title: id === null ? 'Nuevo lavado' : 'Editar lavado',
+          title: id === null ? t('washes.new') : t('washes.edit'),
           ...headerButtons({
-            left: [{ label: 'Cancelar', onPress: () => router.back(), iosOnly: true }],
-            right: [{ label: 'Guardar', onPress: onSave, prominent: true, disabled: saving }],
+            left: [{ label: t('common.cancel'), onPress: () => router.back(), iosOnly: true }],
+            right: [{ label: t('common.save'), onPress: onSave, prominent: true, disabled: saving }],
           }),
         }}
       />
 
       <GlassCard style={styles.form}>
         <DateField value={form.date} onChange={(date) => set('date', date)} />
-        <SegmentedField label="Tipo" value={form.type} options={WASH_TYPE_LABELS} onChange={(type) => set('type', type)} />
-        <SegmentedField label="Lugar" value={form.place} options={WASH_PLACE_LABELS} onChange={(place) => set('place', place)} />
+        <SegmentedField
+          label={t('washes.type')}
+          value={form.type}
+          options={labels(WASH_TYPES, (type) => t(washTypeKey(type)))}
+          onChange={(type) => set('type', type)}
+        />
+        <SegmentedField
+          label={t('washes.place')}
+          value={form.place}
+          options={labels(WASH_PLACES, (place) => t(washPlaceKey(place)))}
+          onChange={(place) => set('place', place)}
+        />
         <FormField
-          label="Precio (€, opcional)"
+          label={t('common.optional', { label: t('washes.price') })}
           value={form.price}
           onChangeText={(text) => set('price', text)}
           placeholder="6,50"
           keyboardType="decimal-pad"
         />
         <FormField
-          label="Notas (opcional)"
+          label={t('common.optional', { label: t('washes.notes') })}
           value={form.notes}
           onChangeText={(text) => set('notes', text)}
-          placeholder="Cera, aspirado, llantas…"
+          placeholder={t('washes.notesPlaceholder')}
           multiline
           last
         />
       </GlassCard>
 
-      {error && <ThemedText style={[styles.error, { color: theme.danger }]}>{error}</ThemedText>}
-      {id !== null && <PrimaryButton title="Eliminar lavado" variant="danger" onPress={onDelete} />}
+      {error && <ThemedText style={[styles.error, { color: theme.danger }]}>{t(error)}</ThemedText>}
+      {id !== null && <PrimaryButton title={t('washes.deleteButton')} variant="danger" onPress={onDelete} />}
     </Screen>
   );
+}
+
+/** `['a', 'b']` -> `{ a: label(a), b: label(b) }`, in order, for `SegmentedField`. */
+function labels<T extends string>(keys: readonly T[], label: (key: T) => string): Record<T, string> {
+  return Object.fromEntries(keys.map((key) => [key, label(key)])) as Record<T, string>;
 }
 
 const styles = StyleSheet.create({

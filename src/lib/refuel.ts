@@ -1,5 +1,6 @@
 import type { NewRefuel, Refuel } from '@/db/refuels';
 import { decimalToInput, fromIsoDate, parseDecimal, toIsoDate } from '@/lib/format';
+import type { TranslationKey } from '@/i18n';
 import { parseKm } from '@/lib/vehicle';
 
 export type RefuelForm = {
@@ -29,7 +30,7 @@ export function refuelToForm(refuel: Refuel): RefuelForm {
   };
 }
 
-export type RefuelValidation = { ok: true; refuel: NewRefuel } | { ok: false; error: string };
+export type RefuelValidation = { ok: true; refuel: NewRefuel } | { ok: false; error: TranslationKey };
 
 /** Amount paid, rounded to cents. */
 export function refuelTotal(liters: number, pricePerLiter: number): number {
@@ -41,16 +42,16 @@ export function validateRefuel(form: RefuelForm, today: Date = new Date()): Refu
   const pricePerLiter = parseDecimal(form.pricePerLiter);
   const odometerKm = parseKm(form.odometerKm);
 
-  if (liters === undefined || liters <= 0) return { ok: false, error: 'Escribe los litros (por ejemplo 35,5).' };
-  if (liters > 200) return { ok: false, error: 'Revisa los litros: parecen demasiados.' };
+  if (liters === undefined || liters <= 0) return { ok: false, error: 'error.refuelLiters' };
+  if (liters > 200) return { ok: false, error: 'error.refuelLitersHigh' };
   if (pricePerLiter === undefined || pricePerLiter <= 0)
-    return { ok: false, error: 'Escribe el precio por litro (por ejemplo 1,459).' };
-  if (pricePerLiter > 10) return { ok: false, error: 'Revisa el precio: es por litro, no el total.' };
+    return { ok: false, error: 'error.refuelPrice' };
+  if (pricePerLiter > 10) return { ok: false, error: 'error.refuelPriceHigh' };
   if (odometerKm === undefined || odometerKm === null || odometerKm <= 0)
-    return { ok: false, error: 'Escribe los km del cuentakilómetros.' };
+    return { ok: false, error: 'error.refuelKm' };
 
   const date = toIsoDate(form.date);
-  if (date > toIsoDate(today)) return { ok: false, error: 'La fecha no puede ser futura.' };
+  if (date > toIsoDate(today)) return { ok: false, error: 'error.dateFuture' };
 
   return { ok: true, refuel: { date, liters, pricePerLiter, odometerKm, isFullTank: form.isFullTank } };
 }

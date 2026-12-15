@@ -1,8 +1,9 @@
 import type { Vehicle } from '@/db/vehicle';
+import type { TranslationKey } from '@/i18n';
 
 export type VehicleForm = { plate: string; model: string; currentKm: string };
 
-export type VehicleValidation = { ok: true; vehicle: Vehicle } | { ok: false; error: string };
+export type VehicleValidation = { ok: true; vehicle: Vehicle } | { ok: false; error: TranslationKey };
 
 /** Normalizes a Spanish plate: uppercase, no spaces or dashes ("8008 csk" -> "8008CSK"). */
 export function normalizePlate(plate: string): string {
@@ -22,9 +23,9 @@ export function validateVehicle(form: VehicleForm): VehicleValidation {
   const model = form.model.trim();
   const currentKm = parseKm(form.currentKm);
 
-  if (!model) return { ok: false, error: 'Escribe el modelo del coche.' };
-  if (!plate) return { ok: false, error: 'Escribe la matrícula.' };
-  if (currentKm === undefined) return { ok: false, error: 'Los kilómetros deben ser un número entero.' };
+  if (!model) return { ok: false, error: 'error.vehicleModel' };
+  if (!plate) return { ok: false, error: 'error.vehiclePlate' };
+  if (currentKm === undefined) return { ok: false, error: 'error.vehicleKm' };
 
   return { ok: true, vehicle: { plate, model, currentKm } };
 }

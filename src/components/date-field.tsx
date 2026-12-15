@@ -5,16 +5,18 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { useI18n } from '@/i18n';
 
 type Props = { label?: string; value: Date; onChange: (date: Date) => void };
 
 /** Native iOS compact date picker row (no future dates), for use inside a GlassCard. */
-export function DateField({ label = 'Fecha', value, onChange }: Props) {
+export function DateField({ label, value, onChange }: Props) {
   const theme = useTheme();
+  const { t } = useI18n();
 
   return (
     <View style={[styles.row, { borderBottomColor: theme.backgroundSelected }]}>
-      <ThemedText>{label}</ThemedText>
+      <ThemedText>{label ?? t('common.date')}</ThemedText>
       <Host matchContents>
         <DatePicker
           selection={value}

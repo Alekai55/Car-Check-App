@@ -9,10 +9,11 @@ import { RefuelCard } from '@/components/refuel-card';
 import { RefuelStats } from '@/components/refuel-stats';
 import { Screen } from '@/components/screen';
 import { deleteRefuel, listRefuels, type Refuel } from '@/db/refuels';
-import { formatDate } from '@/lib/format';
+import { useI18n } from '@/i18n';
 
 export default function RefuelsScreen() {
   const db = useSQLiteContext();
+  const { t, f } = useI18n();
   const [refuels, setRefuels] = useState<Refuel[] | null>(null);
 
   const load = useCallback(() => {
@@ -23,10 +24,10 @@ export default function RefuelsScreen() {
   useFocusEffect(load);
 
   const confirmDelete = (refuel: Refuel) => {
-    Alert.alert('Eliminar repostaje', `¿Eliminar el repostaje del ${formatDate(refuel.date)}?`, [
-      { text: 'Cancelar', style: 'cancel' },
+    Alert.alert(t('refuels.deleteTitle'), t('refuels.deleteConfirm', { date: f.date(refuel.date) }), [
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: 'Eliminar',
+        text: t('common.delete'),
         style: 'destructive',
         onPress: () => deleteRefuel(db, refuel.id).then(load),
       },
@@ -43,14 +44,14 @@ export default function RefuelsScreen() {
         <>
           <EmptyState
             icon={{ ios: 'fuelpump.fill', android: 'local_gas_station' }}
-            title="Sin repostajes"
-            message="Apunta el primero: fecha, litros, precio y kilómetros."
+            title={t('refuels.emptyTitle')}
+            message={t('refuels.emptyMessage')}
           />
-          <PrimaryButton title="Añadir repostaje" onPress={add} />
+          <PrimaryButton title={t('refuels.add')} onPress={add} />
         </>
       ) : (
         <>
-          <PrimaryButton title="Añadir repostaje" onPress={add} />
+          <PrimaryButton title={t('refuels.add')} onPress={add} />
           <RefuelStats refuels={refuels} />
           {refuels.map((refuel) => (
             <RefuelCard

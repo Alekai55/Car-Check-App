@@ -1,17 +1,13 @@
 import type { NewWash, Wash, WashPlace, WashType } from '@/db/washes';
+import type { Message, TranslationKey } from '@/i18n';
 import { decimalToInput, fromIsoDate, parseDecimal, toIsoDate } from '@/lib/format';
 
-export const WASH_TYPE_LABELS: Record<WashType, string> = {
-  exterior: 'Exterior',
-  interior: 'Interior',
-  full: 'Completo',
-};
+/** Stored keys, in the order shown. Labels: `washes.type.<key>` / `washes.place.<key>`. */
+export const WASH_TYPES: readonly WashType[] = ['exterior', 'interior', 'full'];
+export const WASH_PLACES: readonly WashPlace[] = ['tunnel', 'self_service', 'hand'];
 
-export const WASH_PLACE_LABELS: Record<WashPlace, string> = {
-  tunnel: 'Túnel',
-  self_service: 'Boxes',
-  hand: 'A mano',
-};
+export const washTypeKey = (type: WashType): TranslationKey => `washes.type.${type}`;
+export const washPlaceKey = (place: WashPlace): TranslationKey => `washes.place.${place}`;
 
 export type WashForm = {
   date: Date;
@@ -40,18 +36,18 @@ export function washToForm(wash: Wash): WashForm {
   };
 }
 
-export type WashValidation = { ok: true; wash: NewWash } | { ok: false; error: string };
+export type WashValidation = { ok: true; wash: NewWash } | { ok: false; error: TranslationKey };
 
 export function validateWash(form: WashForm, today: Date = new Date()): WashValidation {
   let price: number | null = null;
   if (form.price.trim() !== '') {
     const parsed = parseDecimal(form.price);
-    if (parsed === undefined) return { ok: false, error: 'El precio debe ser un número (por ejemplo 6,50).' };
+    if (parsed === undefined) return { ok: false, error: 'error.washPrice' };
     price = parsed;
   }
 
   const date = toIsoDate(form.date);
-  if (date > toIsoDate(today)) return { ok: false, error: 'La fecha no puede ser futura.' };
+  if (date > toIsoDate(today)) return { ok: false, error: 'error.dateFuture' };
 
   const notes = form.notes.trim() || null;
   return { ok: true, wash: { date, type: form.type, place: form.place, price, notes } };
@@ -64,9 +60,15 @@ export function daysSince(iso: string, today: Date = new Date()): number {
   return Math.round((end.getTime() - start.getTime()) / 86_400_000);
 }
 
-/** 0 -> 'hoy', 1 -> 'ayer', n -> 'hace n días' */
-export function formatDaysAgo(days: number): string {
-  if (days <= 0) return 'hoy';
-  if (days === 1) return 'ayer';
-  return `hace ${days} días`;
+/**
+ * How long ago, rounded the way people say it: today, yesterday, 5 days,
+ * 3 weeks (from 14 days), 2 months (from 60 days), 1 year (from 365 days).
+ */
+export function timeAgo(days: number): Message {
+  if (days <= 0) return { key: 'ago.today' };
+  if (days === 1) return { key: 'ago.yesterday' };
+  if (days < 14) return { key: 'ago.days', params: { count: days } };
+  if (days < 60) return { key: 'ago.weeks', params: { count: Math.floor(days / 7) } };
+  if (days < 365) return { key: 'ago.months', params: { count: Math.floor(days / 30.44) } };
+  return { key: 'ago.years', params: { count: Math.floor(days / 365.25) } };
 }
