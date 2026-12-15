@@ -13,18 +13,20 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { addRefuel, deleteRefuel, getRefuel, updateRefuel } from '@/db/refuels';
 import { useTheme } from '@/hooks/use-theme';
-import { formatEuro, parseDecimal } from '@/lib/format';
+import { useI18n, type TranslationKey } from '@/i18n';
+import { parseDecimal, toIsoDate } from '@/lib/format';
 import { EMPTY_REFUEL_FORM, refuelTotal, refuelToForm, validateRefuel, type RefuelForm } from '@/lib/refuel';
 
 /** Add a refuel, or edit one when opened with `?id=`. */
 export default function RefuelFormScreen() {
   const db = useSQLiteContext();
   const theme = useTheme();
+  const { t, f } = useI18n();
   const params = useLocalSearchParams<{ id?: string }>();
   const id = params.id ? Number(params.id) : null;
 
   const [form, setForm] = useState<RefuelForm | null>(id === null ? EMPTY_REFUEL_FORM() : null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<TranslationKey | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -60,9 +62,9 @@ export default function RefuelFormScreen() {
 
   const onDelete = () => {
     if (id === null) return;
-    Alert.alert('Eliminar repostaje', '¿Seguro que quieres eliminarlo?', [
-      { text: 'Cancelar', style: 'cancel' },
-      { text: 'Eliminar', style: 'destructive', onPress: () => deleteRefuel(db, id).then(() => router.back()) },
+    Alert.alert(t('refuels.deleteTitle'), t('refuels.deleteConfirm', { date: f.date(toIsoDate(form.date)) }), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.delete'), style: 'destructive', onPress: () => deleteRefuel(db, id).then(() => router.back()) },
     ]);
   };
 
@@ -70,10 +72,10 @@ export default function RefuelFormScreen() {
     <Screen keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled">
       <Stack.Screen
         options={{
-          title: id === null ? 'Nuevo repostaje' : 'Editar repostaje',
+          title: id === null ? t('refuels.new') : t('refuels.edit'),
           ...headerButtons({
-            left: [{ label: 'Cancelar', onPress: () => router.back(), iosOnly: true }],
-            right: [{ label: 'Guardar', onPress: onSave, prominent: true, disabled: saving }],
+            left: [{ label: t('common.cancel'), onPress: () => router.back(), iosOnly: true }],
+            right: [{ label: t('common.save'), onPress: onSave, prominent: true, disabled: saving }],
           }),
         }}
       />
@@ -81,7 +83,7 @@ export default function RefuelFormScreen() {
       <GlassCard style={styles.form}>
         <DateField value={form.date} onChange={(date) => set('date', date)} />
         <FormField
-          label="Litros"
+          label={t('refuels.liters')}
           value={form.liters}
           onChangeText={(text) => set('liters', text)}
           placeholder="35,50"
@@ -89,32 +91,32 @@ export default function RefuelFormScreen() {
           autoFocus={id === null}
         />
         <FormField
-          label="Precio por litro (€)"
+          label={t('refuels.pricePerLiter')}
           value={form.pricePerLiter}
           onChangeText={(text) => set('pricePerLiter', text)}
           placeholder="1,459"
           keyboardType="decimal-pad"
         />
         <FormField
-          label="Kilómetros del cuentakilómetros"
+          label={t('refuels.odometer')}
           value={form.odometerKm}
           onChangeText={(text) => set('odometerKm', text)}
           placeholder="185000"
           keyboardType="number-pad"
         />
         <View style={styles.row}>
-          <ThemedText>Depósito lleno</ThemedText>
+          <ThemedText>{t('refuels.fullTank')}</ThemedText>
           <Switch value={form.isFullTank} onValueChange={(value) => set('isFullTank', value)} trackColor={{ true: theme.tint }} />
         </View>
       </GlassCard>
 
       <GlassCard style={styles.totalCard}>
-        <ThemedText themeColor="textSecondary">Total</ThemedText>
-        <ThemedText type="subtitle">{total === null ? '—' : formatEuro(total)}</ThemedText>
+        <ThemedText themeColor="textSecondary">{t('refuels.total')}</ThemedText>
+        <ThemedText type="subtitle">{total === null ? '—' : f.euro(total)}</ThemedText>
       </GlassCard>
 
-      {error && <ThemedText style={[styles.error, { color: theme.danger }]}>{error}</ThemedText>}
-      {id !== null && <PrimaryButton title="Eliminar repostaje" variant="danger" onPress={onDelete} />}
+      {error && <ThemedText style={[styles.error, { color: theme.danger }]}>{t(error)}</ThemedText>}
+      {id !== null && <PrimaryButton title={t('refuels.deleteButton')} variant="danger" onPress={onDelete} />}
     </Screen>
   );
 }

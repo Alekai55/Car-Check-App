@@ -6,12 +6,8 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import type { Refuel } from '@/db/refuels';
 import { useTheme } from '@/hooks/use-theme';
-import { formatEuro, formatPricePerLiter } from '@/lib/format';
+import { useI18n } from '@/i18n';
 import { averageConsumption, averagePricePerLiter, consumptionSegments, fuelSpending } from '@/lib/stats';
-
-function formatConsumption(value: number): string {
-  return `${value.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L/100`;
-}
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
@@ -31,6 +27,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 
 export function RefuelStats({ refuels }: { refuels: Refuel[] }) {
   const theme = useTheme();
+  const { t, f } = useI18n();
 
   const stats = useMemo(() => {
     const segments = consumptionSegments(refuels);
@@ -47,18 +44,18 @@ export function RefuelStats({ refuels }: { refuels: Refuel[] }) {
     <GlassCard style={styles.card}>
       <View style={styles.row}>
         <Stat
-          label="Consumo medio"
-          value={stats.average === null ? '—' : formatConsumption(stats.average)}
-          hint={stats.last === null ? 'Faltan 2 depósitos llenos' : `Último: ${formatConsumption(stats.last)}`}
+          label={t('stats.avgConsumption')}
+          value={stats.average === null ? '—' : f.consumption(stats.average)}
+          hint={stats.last === null ? t('stats.needTwoFull') : t('stats.lastConsumption', { value: f.consumption(stats.last) })}
         />
-        <Stat label="Precio medio" value={stats.price === null ? '—' : formatPricePerLiter(stats.price)} />
+        <Stat label={t('stats.avgPrice')} value={stats.price === null ? '—' : f.pricePerLiter(stats.price)} />
       </View>
       <View style={[styles.divider, { backgroundColor: theme.backgroundSelected }]} />
       <View style={styles.row}>
-        <Stat label="Este mes" value={formatEuro(stats.spending.thisMonth)} />
+        <Stat label={t('stats.thisMonth')} value={f.euro(stats.spending.thisMonth)} />
         <Stat
-          label="Media mensual"
-          value={stats.spending.monthlyAverage === null ? '—' : formatEuro(stats.spending.monthlyAverage)}
+          label={t('stats.monthlyAverage')}
+          value={stats.spending.monthlyAverage === null ? '—' : f.euro(stats.spending.monthlyAverage)}
         />
       </View>
     </GlassCard>

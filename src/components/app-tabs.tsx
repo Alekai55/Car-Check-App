@@ -1,6 +1,7 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 
 import { useTheme } from '@/hooks/use-theme';
+import { useI18n } from '@/i18n';
 
 /**
  * SF Symbols on iOS. On Android, Material Symbols as PNGs (`assets/images/tabs`): outlined
@@ -28,26 +29,27 @@ const md = {
 
 export default function AppTabs() {
   const theme = useTheme();
+  const { t } = useI18n();
 
   return (
     <NativeTabs tintColor={theme.tint} minimizeBehavior="onScrollDown">
       <NativeTabs.Trigger name="refuels">
-        <NativeTabs.Trigger.Label>Repostajes</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('tabs.refuels')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'fuelpump', selected: 'fuelpump.fill' }} src={md.refuels} />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="washes">
-        <NativeTabs.Trigger.Label>Lavados</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('tabs.washes')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'drop', selected: 'drop.fill' }} src={md.washes} />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="maintenance">
-        <NativeTabs.Trigger.Label>Mantenimiento</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('tabs.maintenance')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'list.clipboard', selected: 'list.clipboard.fill' }} src={md.maintenance} />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Label>Ajustes</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('tabs.settings')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'gearshape', selected: 'gearshape.fill' }} src={md.settings} />
       </NativeTabs.Trigger>
     </NativeTabs>

@@ -9,19 +9,22 @@ import { PrimaryButton } from '@/components/primary-button';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { readAllData, replaceAllData } from '@/db/backup';
+import { useI18n } from '@/i18n';
 import { backupFileName, buildBackup, parseBackup, type BackupData } from '@/lib/backup';
 
 type Props = { onImported: () => void };
 
 const CLOUD_EXAMPLE = Platform.OS === 'ios' ? 'iCloud Drive' : 'Google Drive';
 
-function summary(data: BackupData): string {
-  return `${data.refuels.length} repostajes y ${data.washes.length} lavados`;
-}
-
 /** Export all data to a .json file (system share sheet) and import it back. */
 export function BackupSection({ onImported }: Props) {
   const db = useSQLiteContext();
+  const { t, tm } = useI18n();
+  const summary = (data: BackupData) =>
+    t('backup.summary', {
+      refuels: t('refuels.count', { count: data.refuels.length }),
+      washes: t('washes.count', { count: data.washes.length }),
+    });
   const [busy, setBusy] = useState(false);
 
   const onExport = async () => {
@@ -34,10 +37,10 @@ export function BackupSection({ onImported }: Props) {
       await Sharing.shareAsync(file.uri, {
         mimeType: 'application/json',
         UTI: 'public.json',
-        dialogTitle: 'Guardar copia de Car-Check',
+        dialogTitle: t('backup.dialogTitle'),
       });
     } catch (e) {
-      Alert.alert('No se pudo exportar', e instanceof Error ? e.message : String(e));
+      Alert.alert(t('backup.exportFailed'), e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
@@ -49,42 +52,41 @@ export function BackupSection({ onImported }: Props) {
       if (picked.canceled) return;
       const result = parseBackup(await picked.result.text());
       if (!result.ok) {
-        Alert.alert('Copia no válida', result.error);
+        Alert.alert(t('backup.invalidTitle'), tm(result.error));
         return;
       }
       Alert.alert(
-        'Importar copia',
-        `Se reemplazarán TODOS los datos actuales por los de la copia (${summary(result.data)}). Esto no se puede deshacer.`,
+        t('backup.importTitle'),
+        t('backup.importConfirm', { summary: summary(result.data) }),
         [
-          { text: 'Cancelar', style: 'cancel' },
+          { text: t('common.cancel'), style: 'cancel' },
           {
-            text: 'Reemplazar',
+            text: t('backup.replace'),
             style: 'destructive',
             onPress: async () => {
               await replaceAllData(db, result.data);
               onImported();
-              Alert.alert('Copia importada', `Se han cargado ${summary(result.data)}.`);
+              Alert.alert(t('backup.importedTitle'), t('backup.imported', { summary: summary(result.data) }));
             },
           },
         ],
       );
     } catch (e) {
-      Alert.alert('No se pudo importar', e instanceof Error ? e.message : String(e));
+      Alert.alert(t('backup.importFailed'), e instanceof Error ? e.message : String(e));
     }
   };
 
   return (
     <>
       <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionTitle}>
-        COPIA DE SEGURIDAD
+        {t('backup.section').toUpperCase()}
       </ThemedText>
       <GlassCard style={styles.card}>
         <ThemedText themeColor="textSecondary">
-          Guarda todos tus datos en un archivo (por ejemplo en {CLOUD_EXAMPLE}) para no perderlos al cambiar de móvil o
-          de app.
+          {t('backup.description', { cloud: CLOUD_EXAMPLE })}
         </ThemedText>
-        <PrimaryButton title="Exportar datos" onPress={onExport} disabled={busy} />
-        <PrimaryButton title="Importar copia" variant="secondary" onPress={onImport} disabled={busy} />
+        <PrimaryButton title={t('backup.export')} onPress={onExport} disabled={busy} />
+        <PrimaryButton title={t('backup.import')} variant="secondary" onPress={onImport} disabled={busy} />
       </GlassCard>
     </>
   );

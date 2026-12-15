@@ -1,7 +1,8 @@
 import type { NewRefuel } from '@/db/refuels';
 import type { Vehicle } from '@/db/vehicle';
 import type { NewWash, WashPlace, WashType } from '@/db/washes';
-import { WASH_PLACE_LABELS, WASH_TYPE_LABELS } from '@/lib/wash';
+import type { Message } from '@/i18n';
+import { WASH_PLACES, WASH_TYPES } from '@/lib/wash';
 
 export const BACKUP_APP = 'car-check';
 export const BACKUP_VERSION = 1;
@@ -18,7 +19,7 @@ export type Backup = BackupData & {
   exportedAt: string; // ISO timestamp
 };
 
-export type BackupParse = { ok: true; data: BackupData } | { ok: false; error: string };
+export type BackupParse = { ok: true; data: BackupData } | { ok: false; error: Message };
 
 export function buildBackup(data: BackupData, now: Date = new Date()): Backup {
   return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now.toISOString(), ...data };
@@ -57,8 +58,8 @@ function parseRefuel(r: unknown): NewRefuel | null {
 
 function parseWash(w: unknown): NewWash | null {
   if (!isObject(w) || !isIsoDate(w.date)) return null;
-  if (typeof w.type !== 'string' || !(w.type in WASH_TYPE_LABELS)) return null;
-  if (typeof w.place !== 'string' || !(w.place in WASH_PLACE_LABELS)) return null;
+  if (typeof w.type !== 'string' || !WASH_TYPES.includes(w.type as WashType)) return null;
+  if (typeof w.place !== 'string' || !WASH_PLACES.includes(w.place as WashPlace)) return null;
   if (w.price !== null && !isNonNegative(w.price)) return null;
   if (w.notes !== null && typeof w.notes !== 'string') return null;
   return {
@@ -76,27 +77,27 @@ export function parseBackup(text: string): BackupParse {
   try {
     json = JSON.parse(text);
   } catch {
-    return { ok: false, error: 'El archivo no es un JSON válido.' };
+    return { ok: false, error: { key: 'error.backupJson' } };
   }
 
-  if (!isObject(json) || json.app !== BACKUP_APP) return { ok: false, error: 'El archivo no es una copia de Car-Check.' };
-  if (json.version !== BACKUP_VERSION) return { ok: false, error: `Versión de copia no compatible (${String(json.version)}).` };
+  if (!isObject(json) || json.app !== BACKUP_APP) return { ok: false, error: { key: 'error.backupApp' } };
+  if (json.version !== BACKUP_VERSION) return { ok: false, error: { key: 'error.backupVersion', params: { version: String(json.version) } } };
 
   const vehicle = parseVehicle(json.vehicle);
-  if (!vehicle) return { ok: false, error: 'Los datos del vehículo no son válidos.' };
-  if (!Array.isArray(json.refuels) || !Array.isArray(json.washes)) return { ok: false, error: 'Faltan repostajes o lavados.' };
+  if (!vehicle) return { ok: false, error: { key: 'error.backupVehicle' } };
+  if (!Array.isArray(json.refuels) || !Array.isArray(json.washes)) return { ok: false, error: { key: 'error.backupLists' } };
 
   const refuels: NewRefuel[] = [];
   for (const [i, raw] of json.refuels.entries()) {
     const refuel = parseRefuel(raw);
-    if (!refuel) return { ok: false, error: `El repostaje nº ${i + 1} no es válido.` };
+    if (!refuel) return { ok: false, error: { key: 'error.backupRefuel', params: { n: i + 1 } } };
     refuels.push(refuel);
   }
 
   const washes: NewWash[] = [];
   for (const [i, raw] of json.washes.entries()) {
     const wash = parseWash(raw);
-    if (!wash) return { ok: false, error: `El lavado nº ${i + 1} no es válido.` };
+    if (!wash) return { ok: false, error: { key: 'error.backupWash', params: { n: i + 1 } } };
     washes.push(wash);
   }
 

@@ -155,3 +155,10 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Alcance:** solo llega el código JS y los recursos. Lo nativo (icono, splash, permisos, librerías nativas) pide `.apk` / `.ipa` nuevo. Las apps instaladas no reciben estas publicaciones (no tienen canal configurado): así una publicación nunca rompe una app instalada con nativo antiguo.
 - **Privacidad:** a Expo solo se sube el código; los datos siguen en el móvil.
 - **Alternativa descartada:** enviar las actualizaciones también a las apps instaladas (canal en `app.json`). Con `runtimeVersion` por versión de app, un cambio nativo sin subir la versión podría romperlas.
+
+## 2026-12-15 · Idiomas: español, catalán, gallego, euskera e inglés
+- **Decisión:** textos de la app en `src/i18n/translations/` (un archivo por idioma; `es.ts` es la fuente y TypeScript obliga a que los demás tengan las mismas claves). `useI18n()` da `t()` para textos, `tm()` para los mensajes que devuelve `src/lib` y `f` con fechas, números y euros en el idioma elegido.
+- **Idioma:** por defecto el del sistema (el primero de la lista del móvil que tengamos); si no hay ninguno, inglés. Se puede fijar en Ajustes. La elección se guarda con `expo-sqlite/kv-store` (ya incluido, lectura síncrona al arrancar).
+- **Dependencia nueva:** `expo-localization` (oficial, incluida en Expo Go) para leer los idiomas del móvil y enterarse si cambian. Alternativa descartada: `i18next` / `i18n-js` (más peso para una app pequeña; con un diccionario tipado basta).
+- **Lógica sin textos:** las validaciones de `src/lib` devuelven claves (`'error.refuelLiters'`), no frases, y las pantallas las traducen.
+- **Revisión:** catalán, gallego y euskera están traducidos por Claude; conviene que los revise alguien nativo.

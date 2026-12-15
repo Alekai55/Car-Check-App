@@ -6,6 +6,7 @@ import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Brand, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { useI18n } from '@/i18n';
 
 /**
  * Placeholder until maintenance records exist. The logo's clipboard with a single tick
@@ -15,18 +16,19 @@ import { useTheme } from '@/hooks/use-theme';
 const LOGO = 140;
 
 const UPCOMING = [
-  { icon: { ios: 'drop.halffull', android: 'oil_barrel' }, title: 'Cambio de aceite', detail: 'Fecha, km y próximo cambio' },
-  { icon: { ios: 'circle.circle', android: 'tire_repair' }, title: 'Neumáticos', detail: 'Cambios, presiones y rotaciones' },
-  { icon: { ios: 'checkmark.seal', android: 'verified' }, title: 'Revisiones e ITV', detail: 'Con aviso antes de que caduquen' },
+  { icon: { ios: 'drop.halffull', android: 'oil_barrel' }, title: 'maintenance.oil', detail: 'maintenance.oilDetail' },
+  { icon: { ios: 'circle.circle', android: 'tire_repair' }, title: 'maintenance.tires', detail: 'maintenance.tiresDetail' },
+  { icon: { ios: 'checkmark.seal', android: 'verified' }, title: 'maintenance.itv', detail: 'maintenance.itvDetail' },
 ] as const;
 
 export default function MaintenanceScreen() {
   const theme = useTheme();
+  const { t } = useI18n();
 
   return (
     <Screen contentContainerStyle={styles.content}>
       <View style={styles.hero}>
-        <View style={styles.tile} accessibilityRole="image" accessibilityLabel="Logo de Car-Check a medio completar">
+        <View style={styles.tile} accessibilityRole="image" accessibilityLabel={t('maintenance.logoLabel')}>
           <Image source={require('@/../assets/images/intro/car.png')} style={styles.layer} />
           <Image source={require('@/../assets/images/intro/board.png')} style={styles.layer} />
           <Image source={require('@/../assets/images/intro/line-0.png')} style={styles.layer} />
@@ -36,10 +38,10 @@ export default function MaintenanceScreen() {
           <Image source={require('@/../assets/images/intro/line-3.png')} style={styles.layer} />
         </View>
         <ThemedText type="title" style={styles.center}>
-          En mantenimiento
+          {t('maintenance.placeholderTitle')}
         </ThemedText>
         <ThemedText themeColor="textSecondary" style={[styles.center, styles.lead]}>
-          Aquí apuntarás lo que le haces al coche en el taller. De momento, esto es lo que viene:
+          {t('maintenance.placeholderLead')}
         </ThemedText>
       </View>
 
@@ -50,9 +52,9 @@ export default function MaintenanceScreen() {
             style={[styles.row, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderColor: theme.textSecondary }]}>
             <SymbolView name={item.icon} size={24} tintColor={theme.tint} />
             <View style={styles.rowText}>
-              <ThemedText type="smallBold">{item.title}</ThemedText>
+              <ThemedText type="smallBold">{t(item.title)}</ThemedText>
               <ThemedText type="small" themeColor="textSecondary">
-                {item.detail}
+                {t(item.detail)}
               </ThemedText>
             </View>
             <SymbolView name={{ ios: 'circle', android: 'radio_button_unchecked' }} size={20} tintColor={theme.textSecondary} />
