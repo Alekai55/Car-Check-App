@@ -13,6 +13,7 @@ import { PrimaryButton } from '@/components/primary-button';
 import { RecordRow } from '@/components/record-row';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { TwoColumns } from '@/components/two-columns';
 import { VehicleFields } from '@/components/vehicle-fields';
 import { Spacing } from '@/constants/theme';
 import { deleteDocument, listDocuments } from '@/db/documents';
@@ -92,7 +93,7 @@ export default function VehicleScreen() {
   };
 
   return (
-    <Screen keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled">
+    <Screen wide keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled">
       <Stack.Screen
         options={headerButtons({
           right: [
@@ -105,52 +106,61 @@ export default function VehicleScreen() {
         })}
       />
 
-      <GlassCard style={styles.summary}>
-        <SymbolView name={{ ios: 'car.fill', android: 'directions_car' }} size={36} tintColor={theme.tint} />
-        <View style={styles.summaryText}>
-          <ThemedText type="subtitle">{saved?.model || t('vehicle.yourCar')}</ThemedText>
-          <ThemedText themeColor="textSecondary">
-            {saved ? [saved.plate, f.km(saved.currentKm)].filter(Boolean).join(' · ') : t('common.loading')}
-          </ThemedText>
-        </View>
-      </GlassCard>
+      <TwoColumns
+        left={
+          <>
+            <GlassCard style={styles.summary}>
+              <SymbolView name={{ ios: 'car.fill', android: 'directions_car' }} size={36} tintColor={theme.tint} />
+              <View style={styles.summaryText}>
+                <ThemedText type="subtitle">{saved?.model || t('vehicle.yourCar')}</ThemedText>
+                <ThemedText themeColor="textSecondary">
+                  {saved ? [saved.plate, f.km(saved.currentKm)].filter(Boolean).join(' · ') : t('common.loading')}
+                </ThemedText>
+              </View>
+            </GlassCard>
 
-      <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionTitle}>
-        {t('vehicle.section').toUpperCase()}
-      </ThemedText>
-      <VehicleFields form={form} onChange={update} onSubmit={onSave} />
+            <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionTitle}>
+              {t('vehicle.section').toUpperCase()}
+            </ThemedText>
+            <VehicleFields form={form} onChange={update} onSubmit={onSave} />
 
-      <PrimaryButton title={t('common.save')} onPress={onSave} />
-      {message && (
-        <ThemedText
-          accessibilityLiveRegion="polite"
-          style={[styles.message, { color: message.error ? theme.danger : theme.tint }]}>
-          {t(message.text)}
-        </ThemedText>
-      )}
-
-      <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionTitle}>
-        {t('documents.section').toUpperCase()}
-      </ThemedText>
-      {documents.length === 0 && (
-        <ThemedText themeColor="textSecondary" style={styles.hint}>
-          {t('documents.emptyHint')}
-        </ThemedText>
-      )}
-      {documents.map((document) => (
-        <RecordRow
-          key={document.id}
-          href={{ pathname: '/vehicle/document', params: { id: document.id } }}
-          onPress={() => openDocument(document.fileName, document.mimeType, documentName(document), t('documents.openFailed'))}
-          onDelete={() => confirmDelete(document)}
-          hint={t('documents.rowHint')}>
-          <DocumentCard document={document} />
-        </RecordRow>
-      ))}
-      <PrimaryButton title={t('documents.add')} variant="secondary" onPress={() => router.push('/vehicle/document')} />
-      <ThemedText type="small" themeColor="textSecondary" style={styles.hint}>
-        {t('documents.private')}
-      </ThemedText>
+            <PrimaryButton title={t('common.save')} onPress={onSave} />
+            {message && (
+              <ThemedText
+                accessibilityLiveRegion="polite"
+                style={[styles.message, { color: message.error ? theme.danger : theme.tint }]}>
+                {t(message.text)}
+              </ThemedText>
+            )}
+          </>
+        }
+        right={
+          <>
+            <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionTitle}>
+              {t('documents.section').toUpperCase()}
+            </ThemedText>
+            {documents.length === 0 && (
+              <ThemedText themeColor="textSecondary" style={styles.hint}>
+                {t('documents.emptyHint')}
+              </ThemedText>
+            )}
+            {documents.map((document) => (
+              <RecordRow
+                key={document.id}
+                href={{ pathname: '/vehicle/document', params: { id: document.id } }}
+                onPress={() => openDocument(document.fileName, document.mimeType, documentName(document), t('documents.openFailed'))}
+                onDelete={() => confirmDelete(document)}
+                hint={t('documents.rowHint')}>
+                <DocumentCard document={document} />
+              </RecordRow>
+            ))}
+            <PrimaryButton title={t('documents.add')} variant="secondary" onPress={() => router.push('/vehicle/document')} />
+            <ThemedText type="small" themeColor="textSecondary" style={styles.hint}>
+              {t('documents.private')}
+            </ThemedText>
+          </>
+        }
+      />
     </Screen>
   );
 }

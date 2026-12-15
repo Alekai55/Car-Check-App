@@ -229,3 +229,7 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Qué:** al mantener pulsado el icono: "Añadir repostaje", "Añadir lavado" y "Gasolineras cerca". Abren la pantalla con Expo Router (`params.href`). Los títulos siguen el idioma de la app.
 - **Dependencia nueva:** `expo-quick-actions` 6.0.2, de Evan Bacon (Expo), no oficial del SDK pero la usada en proyectos Expo. Versión fijada (sin `^`). Alternativa: un plugin propio con `shortcuts.xml` en Android y código nativo en iOS para recibir el acceso directo.
 - **Expo Go:** sin el módulo nativo no hace nada. Iconos: SF Symbols en iOS; en Android, sin icono propio por ahora.
+
+## 2026-12-15 · Tablet en horizontal: dos columnas
+- **Decisión:** con la ventana a 900 dp o más, `RecordList` pone el resumen (estadísticas, gasolineras, último lavado) en una columna fija de 360 dp a la izquierda y la lista a la derecha. En Vehículo, los datos del coche y los documentos van lado a lado (`TwoColumns`). En vertical o en el móvil, todo sigue en una columna.
+- **Motivo:** aprovechar la tablet sin pantallas nuevas; las mismas pantallas se recolocan según el ancho.
