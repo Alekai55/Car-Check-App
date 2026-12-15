@@ -225,6 +225,10 @@ export const es = {
   'stations.cheapestBadge': 'La más barata',
   'stations.source': 'Precios del Ministerio para la Transición Ecológica, actualizados el {date}.',
   'stations.openHint': 'Abre la ruta en Mapas.',
+  'appearance.section': 'Apariencia',
+  'appearance.dynamic': 'Colores del fondo de pantalla',
+  'appearance.dynamicHint': 'Usa los colores de tu fondo de pantalla (Material You) en lugar del verde de Car-Check.',
+  'appearance.unavailable': 'Disponible en Android 12 o posterior.',
   'language.section': 'Idioma',
   'language.system': 'Igual que el sistema',
 

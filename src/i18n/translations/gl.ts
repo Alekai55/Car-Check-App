@@ -213,6 +213,10 @@ export const gl: Translations = {
   'stations.cheapestBadge': 'A máis barata',
   'stations.source': 'Prezos do Ministerio para a Transición Ecolóxica, actualizados o {date}.',
   'stations.openHint': 'Abre a ruta en Mapas.',
+  'appearance.section': 'Aparencia',
+  'appearance.dynamic': 'Cores do fondo de pantalla',
+  'appearance.dynamicHint': 'Usa as cores do teu fondo de pantalla (Material You) en vez do verde de Car-Check.',
+  'appearance.unavailable': 'Dispoñible en Android 12 ou posterior.',
   'language.section': 'Idioma',
   'language.system': 'Igual que o sistema',
 

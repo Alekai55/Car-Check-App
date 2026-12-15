@@ -213,6 +213,10 @@ export const en: Translations = {
   'stations.cheapestBadge': 'Cheapest',
   'stations.source': 'Prices from Spain\'s Ministry for the Ecological Transition, updated {date}.',
   'stations.openHint': 'Opens directions in Maps.',
+  'appearance.section': 'Appearance',
+  'appearance.dynamic': 'Wallpaper colours',
+  'appearance.dynamicHint': 'Use your wallpaper colours (Material You) instead of Car-Check green.',
+  'appearance.unavailable': 'Available on Android 12 or later.',
   'language.section': 'Language',
   'language.system': 'Same as system',
 
