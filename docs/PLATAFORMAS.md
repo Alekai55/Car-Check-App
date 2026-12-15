@@ -43,3 +43,6 @@ Anotar aquí lo que se vea al probar en cada dispositivo: qué gusta, qué falla
 - **Listas (2026-12-15, compartido):** `SectionList` agrupada por meses con el gasto del mes en la cabecera; virtualizada para historiales largos.
 - **Formularios (2026-12-15):** el error sale arriba en un aviso y se guarda el teclado. En iOS, barra "Siguiente / OK" sobre el teclado numérico (`InputAccessoryView`, que no existe en Android); en Android, la tecla "Siguiente" del propio teclado (`returnKeyType`). Vibración al guardar, avisar y borrar (`expo-haptics`).
 - **Botones en Android:** texto sin mayúsculas (Material 3) y onda al pulsar; en iOS se atenúan.
+
+### Web en la compilación nativa (2026-12-15)
+Al compilar el APK, Expo Router también genera una vez el manifiesto del servidor web (`web.output: "server"`) y carga los layouts para la web. Los controles de `@expo/ui` (SwiftUI y Compose) fallan al cargarse en la web, así que todo componente con versión `.ios`/`.android` que acabe dentro de un `_layout` necesita un `.web.tsx` sencillo (`date-field.web.tsx`, `segmented-field.web.tsx`). Comprobar antes de subir: `npx expo export:embed --platform android --dev false --entry-file node_modules/expo-router/entry.js --bundle-output /tmp/b.js --assets-dest /tmp/a`.
