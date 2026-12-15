@@ -16,6 +16,7 @@ import { useDeleteRecord } from '@/components/use-delete-record';
 import { WashCard } from '@/components/wash-card';
 import { Spacing } from '@/constants/theme';
 import { addWash, deleteWash, listWashes, type Wash } from '@/db/washes';
+import { useCollapseOnScroll } from '@/hooks/use-collapse-on-scroll';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { groupByMonth } from '@/lib/group';
@@ -25,6 +26,7 @@ export default function WashesScreen() {
   const db = useSQLiteContext();
   const theme = useTheme();
   const { t, tm, f } = useI18n();
+  const fab = useCollapseOnScroll();
   const [washes, setWashes] = useState<Wash[] | null>(null);
 
   const load = useCallback(() => {
@@ -73,6 +75,7 @@ export default function WashesScreen() {
       ) : (
         <>
           <RecordList
+            onScroll={fab.onScroll}
             sections={sections}
             keyOf={(wash) => String(wash.id)}
             header={
@@ -88,12 +91,15 @@ export default function WashesScreen() {
               </GlassCard>
             }
             renderItem={(wash) => (
-              <RecordRow href={{ pathname: '/washes/form', params: { id: wash.id } }} onDelete={() => remove(wash)}>
+              <RecordRow
+                href={{ pathname: '/washes/form', params: { id: wash.id } }}
+                duplicateHref={{ pathname: '/washes/form', params: { copy: wash.id } }}
+                onDelete={() => remove(wash)}>
                 <WashCard wash={wash} />
               </RecordRow>
             )}
           />
-          <AddAction label={t('washes.add')} onPress={add} />
+          <AddAction label={t('washes.add')} onPress={add} expanded={fab.expanded} />
         </>
       )}
       {snackbar}

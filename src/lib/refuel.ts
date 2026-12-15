@@ -34,6 +34,11 @@ export function refuelToForm(refuel: Refuel): RefuelForm {
   };
 }
 
+/** A new refuel like this one ("Duplicate"): same litres, price and tank, today, km to type. */
+export function duplicateRefuelForm(refuel: Refuel, today: Date = new Date()): RefuelForm {
+  return { ...refuelToForm(refuel), date: today, odometerKm: '' };
+}
+
 export type RefuelValidation = { ok: true; refuel: NewRefuel } | { ok: false; error: TranslationKey };
 
 /** Amount paid, rounded to cents. */

@@ -3,6 +3,7 @@ import type { Translations } from './es';
 export const eu: Translations = {
   'common.save': 'Gorde',
   'common.cancel': 'Utzi',
+  'common.duplicate': 'Bikoiztu',
   'common.delete': 'Ezabatu',
   'common.accept': 'Ados',
   'common.saved': 'Gordeta',
@@ -149,6 +150,7 @@ export const eu: Translations = {
   'vehicle.registrationDate': 'Matrikulazio-data',
   'vehicle.addDate': 'Gehitu',
   'vehicle.removeDate': 'Kendu data',
+  'vehicle.autosave': 'Aldaketak automatikoki gordetzen dira.',
   'documents.section': 'Dokumentazioa',
   'documents.add': 'Gehitu dokumentua',
   'documents.emptyHint': 'Gorde hemen asegurua, zirkulazio-baimena edo fitxa teknikoa, beti eskura izateko.',

@@ -42,6 +42,12 @@ export const Spacing = {
 /** Widest a screen's content gets (tablets, landscape). */
 export const MAX_CONTENT_WIDTH = 760;
 
+/** From this window width, summaries go in a side column next to the list (tablet in landscape). */
+export const TWO_COLUMN_MIN_WIDTH = 900;
+/** Width of that side column, and the widest the two columns get together. */
+export const SIDE_COLUMN_WIDTH = 360;
+export const MAX_TWO_COLUMN_WIDTH = 1200;
+
 export const Radius = {
   card: 24,
 } as const;

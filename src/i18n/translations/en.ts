@@ -3,6 +3,7 @@ import type { Translations } from './es';
 export const en: Translations = {
   'common.save': 'Save',
   'common.cancel': 'Cancel',
+  'common.duplicate': 'Duplicate',
   'common.delete': 'Delete',
   'common.accept': 'OK',
   'common.saved': 'Saved',
@@ -149,6 +150,7 @@ export const en: Translations = {
   'vehicle.registrationDate': 'Registration date',
   'vehicle.addDate': 'Add',
   'vehicle.removeDate': 'Remove date',
+  'vehicle.autosave': 'Changes are saved automatically.',
   'documents.section': 'Documents',
   'documents.add': 'Add document',
   'documents.emptyHint': 'Keep your insurance, registration and technical sheet here, always at hand.',

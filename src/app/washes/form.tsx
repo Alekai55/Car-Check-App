@@ -19,6 +19,7 @@ import { useFieldChain } from '@/hooks/use-field-chain';
 import { useI18n, type TranslationKey } from '@/i18n';
 import { toIsoDate } from '@/lib/format';
 import {
+  duplicateWashForm,
   EMPTY_WASH_FORM,
   validateWash,
   WASH_PLACES,
@@ -35,21 +36,26 @@ const TOOLBAR_ID = 'wash-form';
 export default function WashFormScreen() {
   const db = useSQLiteContext();
   const { t, f } = useI18n();
-  const params = useLocalSearchParams<{ id?: string }>();
+  // `copy`: a new wash filled in from another one (iOS context menu "Duplicate").
+  const params = useLocalSearchParams<{ id?: string; copy?: string }>();
   const id = params.id ? Number(params.id) : null;
+  const copyId = id === null && params.copy ? Number(params.copy) : null;
 
-  const [form, setForm] = useState<WashForm | null>(id === null ? EMPTY_WASH_FORM() : null);
+  const [form, setForm] = useState<WashForm | null>(id === null && copyId === null ? EMPTY_WASH_FORM() : null);
   const [error, setError] = useState<TranslationKey | null>(null);
   const [saving, setSaving] = useState(false);
   const chain = useFieldChain(2);
 
   useEffect(() => {
-    if (id === null) return;
-    getWash(db, id).then((wash) => {
-      if (wash) setForm(washToForm(wash));
-      else router.back();
-    });
-  }, [db, id]);
+    if (id !== null) {
+      getWash(db, id).then((wash) => {
+        if (wash) setForm(washToForm(wash));
+        else router.back();
+      });
+    } else if (copyId !== null) {
+      getWash(db, copyId).then((wash) => setForm(wash ? duplicateWashForm(wash) : EMPTY_WASH_FORM()));
+    }
+  }, [db, id, copyId]);
 
   if (form === null) return <ActivityIndicator style={styles.loading} />;
 

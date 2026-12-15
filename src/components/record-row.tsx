@@ -13,14 +13,17 @@ type Props = {
   onPress?: () => void;
   /** Screen-reader hint; by default "tap to edit, swipe to delete". */
   hint?: string;
+  /** A new record filled in from this one; adds "Duplicate" to the context menu. */
+  duplicateHref?: Href;
   children: ReactNode;
 };
 
 /**
- * iOS list row: tap to edit, touch and hold for the native context menu (Edit, Delete),
- * swipe left to delete. Android: `record-row.android.tsx`.
+ * iOS list row: tap to edit, swipe left to delete, touch and hold for the native context
+ * menu (Edit, Duplicate, Delete) with a preview of the record above it.
+ * Android: `record-row.android.tsx`.
  */
-export function RecordRow({ href, onDelete, onPress, hint, children }: Props) {
+export function RecordRow({ href, onDelete, onPress, hint, duplicateHref, children }: Props) {
   const { t } = useI18n();
 
   return (
@@ -43,10 +46,17 @@ export function RecordRow({ href, onDelete, onPress, hint, children }: Props) {
             {children}
           </Pressable>
         </Link.Trigger>
+        {/* Preview of the record's screen; not when a tap opens something else (a document). */}
+        {!onPress && <Link.Preview />}
         <Link.Menu>
           <Link.MenuAction icon="pencil" onPress={() => router.push(href)}>
             {t('common.edit')}
           </Link.MenuAction>
+          {duplicateHref && (
+            <Link.MenuAction icon="plus.square.on.square" onPress={() => router.push(duplicateHref)}>
+              {t('common.duplicate')}
+            </Link.MenuAction>
+          )}
           <Link.MenuAction icon="trash" destructive onPress={onDelete}>
             {t('common.delete')}
           </Link.MenuAction>

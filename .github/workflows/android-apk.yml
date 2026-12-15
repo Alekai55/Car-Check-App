@@ -38,6 +38,10 @@ jobs:
 
       - run: npm ci
 
+      # Pruebas de los cálculos (src/lib): si fallan, no se compila ni se fusiona.
+      - name: Pruebas
+        run: npm test -- --ci
+
       - name: Generar proyecto nativo Android
         run: npx expo prebuild --platform android --clean --no-install
 

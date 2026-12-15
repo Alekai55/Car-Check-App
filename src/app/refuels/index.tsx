@@ -14,6 +14,7 @@ import { Screen } from '@/components/screen';
 import { StationsLink } from '@/components/stations-link';
 import { useDeleteRecord } from '@/components/use-delete-record';
 import { addRefuel, deleteRefuel, listRefuels, type Refuel } from '@/db/refuels';
+import { useCollapseOnScroll } from '@/hooks/use-collapse-on-scroll';
 import { useI18n } from '@/i18n';
 import { groupByMonth } from '@/lib/group';
 import { refuelTotal } from '@/lib/refuel';
@@ -21,6 +22,7 @@ import { refuelTotal } from '@/lib/refuel';
 export default function RefuelsScreen() {
   const db = useSQLiteContext();
   const { t, f } = useI18n();
+  const fab = useCollapseOnScroll();
   const [refuels, setRefuels] = useState<Refuel[] | null>(null);
 
   const load = useCallback(() => {
@@ -73,6 +75,7 @@ export default function RefuelsScreen() {
       ) : (
         <>
           <RecordList
+            onScroll={fab.onScroll}
             sections={sections}
             keyOf={(refuel) => String(refuel.id)}
             header={
@@ -84,12 +87,13 @@ export default function RefuelsScreen() {
             renderItem={(refuel) => (
               <RecordRow
                 href={{ pathname: '/refuels/form', params: { id: refuel.id } }}
+                duplicateHref={{ pathname: '/refuels/form', params: { copy: refuel.id } }}
                 onDelete={() => remove(refuel)}>
                 <RefuelCard refuel={refuel} />
               </RecordRow>
             )}
           />
-          <AddAction label={t('refuels.add')} onPress={add} />
+          <AddAction label={t('refuels.add')} onPress={add} expanded={fab.expanded} />
         </>
       )}
       {snackbar}
