@@ -14,7 +14,7 @@ import { backupFileName, buildBackup, parseBackup, type BackupData } from '@/lib
 
 type Props = { onImported?: () => void };
 
-const CLOUD_EXAMPLE = Platform.OS === 'ios' ? 'iCloud Drive' : 'Google Drive';
+export const CLOUD_EXAMPLE = Platform.OS === 'ios' ? 'iCloud Drive' : 'Google Drive';
 
 /** Export all data to a .json file (system share sheet) and import it back. */
 export function useBackupActions({ onImported }: Props = {}) {
