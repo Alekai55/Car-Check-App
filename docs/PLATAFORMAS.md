@@ -18,7 +18,7 @@ Car-Check es una sola app con dos caras: la misma lógica y los mismos datos, y 
 | Formulario | Hoja modal con Cancelar/Guardar arriba | Pantalla completa o `ModalBottomSheet`, botón Guardar | iOS ✅ · Android ○ |
 | Fecha | `DatePicker` compacto de SwiftUI | `DateTimePicker` de Compose (diálogo de calendario Material) | iOS ✅ · Android ○ |
 | Opciones (tipo, lugar) | `Picker` segmentado de SwiftUI | `SegmentedButton` o `Chip` de Compose | iOS ✅ · Android ○ |
-| Eliminar | Menú contextual nativo con vista previa (`Link.Menu` + `Link.Preview`: Editar, Duplicar, Eliminar) y deslizar a la izquierda; alerta de confirmación | Deslizar a la izquierda y `Snackbar` con "Deshacer" 5 s, sin preguntar | iOS ✅ · Android ✅ |
+| Eliminar | Menú contextual nativo (`Link.Menu`: Editar, Duplicar, Eliminar) y deslizar a la izquierda; alerta de confirmación | Deslizar a la izquierda y `Snackbar` con "Deshacer" 5 s, sin preguntar | iOS ✅ · Android ✅ |
 | Colores | Paleta verde fija de `theme.ts` (claro/oscuro) | Verde por defecto; Material You (fondo de pantalla) opcional en Ajustes, Android 12+ | iOS ✅ · Android ✅ |
 | Pantalla grande | No aplica (iPhone, siempre en vertical) | Tablet: gira, contenido centrado a 760 dp, Mantenimiento en 3 columnas. Con 900 dp o más (horizontal): resumen a la izquierda y lista a la derecha (Repostajes, Lavados), y en Vehículo datos y documentos lado a lado | Android ✅ |
 | Abrir documento | Quick Look (`File.preview`) | La app que el usuario tenga para PDF o imágenes (`File.preview`) | iOS ✅ · Android ✅ |

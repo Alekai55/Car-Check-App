@@ -162,9 +162,6 @@ export default function VehicleScreen() {
               {t('vehicle.section').toUpperCase()}
             </ThemedText>
             <VehicleFields form={form} onChange={update} onSubmit={onSubmit} />
-            <ThemedText type="small" themeColor="textSecondary" style={styles.hint}>
-              {t('vehicle.autosave')}
-            </ThemedText>
             {message && (
               <ThemedText
                 accessibilityLiveRegion="polite"

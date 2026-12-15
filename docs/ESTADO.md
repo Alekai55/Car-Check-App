@@ -11,7 +11,7 @@
 - **Lavados:** lista por meses, último lavado.
 - **Mantenimiento:** aceite, neumáticos, presión, anticongelante, líquido de frenos e ITV (regla española por antigüedad). Intervalos por meses y km editables y avisos locales 30, 7 y 1 día antes y el mismo día.
 - **Vehículo:** datos del coche (se guardan solos), fecha de matriculación y **documentos** (seguro, permiso, ficha técnica u otros, en PDF o foto) con aviso de caducidad. El engranaje abre Ajustes (idioma y copia de seguridad; en iOS, formulario nativo de SwiftUI).
-- **Gestos:** iOS con menú contextual (vista previa, Editar, Duplicar, Eliminar) y deslizar para borrar (con confirmación); Android deslizar y "Deshacer", y el FAB se encoge al bajar por la lista. Vibración suave al guardar y en errores, barra Siguiente/Hecho sobre el teclado en iOS.
+- **Gestos:** iOS con menú contextual (Editar, Duplicar, Eliminar) y deslizar para borrar (con confirmación); Android deslizar y "Deshacer", y el FAB se encoge al bajar por la lista. Vibración suave al guardar y en errores, barra Siguiente/Hecho sobre el teclado en iOS.
 - **Android:** Material You opcional en Ajustes (apagado: verde de la app). **Tablet:** gira la pantalla y el contenido queda centrado; los móviles siempre en vertical.
 - **Mantenimiento** en cuadrícula (icono, nombre y estado); deslizar para borrar ya no deja ver el botón rojo detrás.
 - **Copia de seguridad v2** (`.json`): repostajes, lavados, mantenimiento e intervalos. Los archivos de los documentos no van dentro.
@@ -26,7 +26,7 @@ v1 vehículo, repostajes, lavados · v2–v3 ajustes previos · v4 borra el Daew
 - `Android APK` deja el `.apk` en cada PR y a mano. `iOS IPA (sin firmar)` se lanza a mano y se firma con Sideloadly.
 
 ## Siguiente paso
-1. Probar en iPhone y Android con Expo Go: Ajustes nativo en iOS (que el contenido no quede bajo la cabecera), Duplicar y vista previa, guardado automático en Vehículo, bienvenida, avisos (permiso de notificaciones), documentos (cámara y archivos), gasolineras (permiso de ubicación y descarga del Ministerio, que no se ha podido probar desde el entorno de desarrollo).
+1. Probar en iPhone y Android con Expo Go: Ajustes nativo en iOS (que el contenido no quede bajo la cabecera), Duplicar, guardado automático en Vehículo, bienvenida, avisos (permiso de notificaciones), documentos (cámara y archivos), gasolineras (permiso de ubicación y descarga del Ministerio, que no se ha podido probar desde el entorno de desarrollo).
 2. Cuando la app esté lista en los dos sistemas (decisión del usuario, 2026-12-15): lanzar `iOS IPA (sin firmar)` y `Android APK` e instalarlos. Ahí también los widgets, que no funcionan en Expo Go.
 3. Después: widgets y el resto de ideas apuntadas en `docs/VISION.md`.
 
