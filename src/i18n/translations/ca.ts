@@ -14,7 +14,7 @@ export const ca: Translations = {
   'tabs.refuels': 'Repostatges',
   'tabs.washes': 'Rentats',
   'tabs.maintenance': 'Manteniment',
-  'tabs.settings': 'Ajustos',
+  'tabs.vehicle': 'Vehicle',
 
   'refuels.title': 'Repostatges',
   'refuels.sheetTitle': 'Repostatge',
@@ -84,6 +84,7 @@ export const ca: Translations = {
   'maintenance.itvDetail': 'Amb avís abans que caduquin',
 
   'settings.title': 'Ajustos',
+  'vehicle.title': 'Vehicle',
   'vehicle.yourCar': 'El teu cotxe',
   'vehicle.section': 'Vehicle',
   'vehicle.model': 'Model',

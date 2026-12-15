@@ -14,7 +14,7 @@ export const en: Translations = {
   'tabs.refuels': 'Fuel',
   'tabs.washes': 'Washes',
   'tabs.maintenance': 'Maintenance',
-  'tabs.settings': 'Settings',
+  'tabs.vehicle': 'Vehicle',
 
   'refuels.title': 'Fuel',
   'refuels.sheetTitle': 'Refuel',
@@ -84,6 +84,7 @@ export const en: Translations = {
   'maintenance.itvDetail': 'With a reminder before they expire',
 
   'settings.title': 'Settings',
+  'vehicle.title': 'Vehicle',
   'vehicle.yourCar': 'Your car',
   'vehicle.section': 'Vehicle',
   'vehicle.model': 'Model',

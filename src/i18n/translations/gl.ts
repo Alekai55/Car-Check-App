@@ -14,7 +14,7 @@ export const gl: Translations = {
   'tabs.refuels': 'Repostaxes',
   'tabs.washes': 'Lavados',
   'tabs.maintenance': 'Mantemento',
-  'tabs.settings': 'Axustes',
+  'tabs.vehicle': 'Vehículo',
 
   'refuels.title': 'Repostaxes',
   'refuels.sheetTitle': 'Repostaxe',
@@ -84,6 +84,7 @@ export const gl: Translations = {
   'maintenance.itvDetail': 'Con aviso antes de que caduquen',
 
   'settings.title': 'Axustes',
+  'vehicle.title': 'Vehículo',
   'vehicle.yourCar': 'O teu coche',
   'vehicle.section': 'Vehículo',
   'vehicle.model': 'Modelo',

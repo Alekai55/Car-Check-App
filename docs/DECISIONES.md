@@ -162,3 +162,8 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 - **Dependencia nueva:** `expo-localization` (oficial, incluida en Expo Go) para leer los idiomas del móvil y enterarse si cambian. Alternativa descartada: `i18next` / `i18n-js` (más peso para una app pequeña; con un diccionario tipado basta).
 - **Lógica sin textos:** las validaciones de `src/lib` devuelven claves (`'error.refuelLiters'`), no frases, y las pantallas las traducen.
 - **Revisión:** catalán, gallego y euskera están traducidos por Claude; conviene que los revise alguien nativo.
+
+## 2026-12-15 · Pestaña Vehículo con engranaje de Ajustes
+- **Decisión:** la cuarta pestaña pasa de "Ajustes" a "Vehículo" (coche en el icono: `car` en iOS, `directions_car` de Material Symbols en Android, contorno y relleno). Tiene los datos del coche; el engranaje de la cabecera abre "Ajustes" (idioma y copia de seguridad) como pantalla de la misma pila.
+- **Motivo:** la pestaña habla del coche, que es lo que se consulta; los ajustes de la app se usan poco y no necesitan pestaña propia. Ahí irán también los documentos del vehículo.
+- **Detalle:** los campos del vehículo están en `VehicleFields`, para reutilizarlos en la bienvenida. "Guardado" desaparece a los 2 s.

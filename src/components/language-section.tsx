@@ -48,7 +48,7 @@ export function LanguageSection() {
 
 const styles = StyleSheet.create({
   sectionTitle: {
-    marginTop: Spacing.three,
+    marginTop: Spacing.one,
     marginLeft: Spacing.three,
     marginBottom: -Spacing.two,
   },

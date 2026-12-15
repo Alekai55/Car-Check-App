@@ -3,6 +3,13 @@ import type { TranslationKey } from '@/i18n';
 
 export type VehicleForm = { plate: string; model: string; currentKm: string };
 
+export const EMPTY_VEHICLE_FORM: VehicleForm = { plate: '', model: '', currentKm: '' };
+
+/** Stored vehicle -> editable form values. */
+export function vehicleToForm(vehicle: Vehicle): VehicleForm {
+  return { plate: vehicle.plate, model: vehicle.model, currentKm: vehicle.currentKm?.toString() ?? '' };
+}
+
 export type VehicleValidation = { ok: true; vehicle: Vehicle } | { ok: false; error: TranslationKey };
 
 /** Normalizes a Spanish plate: uppercase, no spaces or dashes ("8008 csk" -> "8008CSK"). */

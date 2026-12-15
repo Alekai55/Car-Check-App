@@ -14,7 +14,7 @@ export const eu: Translations = {
   'tabs.refuels': 'Erregaia',
   'tabs.washes': 'Garbiketak',
   'tabs.maintenance': 'Mantentzea',
-  'tabs.settings': 'Ezarpenak',
+  'tabs.vehicle': 'Ibilgailua',
 
   'refuels.title': 'Erregaia',
   'refuels.sheetTitle': 'Hornidura',
@@ -84,6 +84,7 @@ export const eu: Translations = {
   'maintenance.itvDetail': 'Iraungi aurretik abisatuta',
 
   'settings.title': 'Ezarpenak',
+  'vehicle.title': 'Ibilgailua',
   'vehicle.yourCar': 'Zure autoa',
   'vehicle.section': 'Ibilgailua',
   'vehicle.model': 'Modeloa',

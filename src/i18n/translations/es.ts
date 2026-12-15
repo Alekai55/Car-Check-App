@@ -19,7 +19,7 @@ export const es = {
   'tabs.refuels': 'Repostajes',
   'tabs.washes': 'Lavados',
   'tabs.maintenance': 'Mantenimiento',
-  'tabs.settings': 'Ajustes',
+  'tabs.vehicle': 'Vehículo',
 
   // Refuels
   'refuels.title': 'Repostajes',
@@ -95,6 +95,7 @@ export const es = {
 
   // Settings and vehicle
   'settings.title': 'Ajustes',
+  'vehicle.title': 'Vehículo',
   'vehicle.yourCar': 'Tu coche',
   'vehicle.section': 'Vehículo',
   'vehicle.model': 'Modelo',
