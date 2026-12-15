@@ -233,3 +233,22 @@ Formato: fecha, decisión, motivo, alternativas descartadas.
 ## 2026-12-15 · Tablet en horizontal: dos columnas
 - **Decisión:** con la ventana a 900 dp o más, `RecordList` pone el resumen (estadísticas, gasolineras, último lavado) en una columna fija de 360 dp a la izquierda y la lista a la derecha. En Vehículo, los datos del coche y los documentos van lado a lado (`TwoColumns`). En vertical o en el móvil, todo sigue en una columna.
 - **Motivo:** aprovechar la tablet sin pantallas nuevas; las mismas pantallas se recolocan según el ancho.
+
+## 2026-12-15 · Avisos 30, 7 y 1 día antes
+- **Decisión:** cada mantenimiento y documento con fecha avisa 30 días, 7 días y 1 día antes, y el mismo día, siempre a las 10:00. Antes era una semana antes y el día.
+- **Límite:** iOS guarda como mucho 64 avisos programados; la app programa los 60 más cercanos y vuelve a planificar cada vez que se abre, así que los lejanos entran solos más adelante (`src/lib/reminders.ts`).
+
+## 2026-12-15 · Pruebas automáticas de los cálculos
+- **Qué:** pruebas con Jest de las funciones puras de `src/lib/` (consumo, gasto, repostaje, mantenimiento e ITV, avisos, copia de seguridad, gasolineras, widget). Se lanzan con `npm test` y en cada PR, antes de compilar el APK: si fallan, el PR no se fusiona.
+- **Dependencias nuevas (solo de desarrollo, no van en la app):** `jest`, `jest-expo` (el preset oficial de Expo) y `@jest/globals`. Alternativa: probar a mano en el móvil cada cambio de cálculo.
+- **Zona horaria:** las pruebas se ejecutan con la hora de Madrid (`jest.global-setup.js`) para que las fechas den lo mismo en cualquier ordenador y se pruebe el cambio de hora.
+
+## 2026-12-15 · Datos del vehículo con guardado automático
+- **Decisión:** en Vehículo ya no hay botón Guardar: los cambios se guardan solos un momento después de dejar de escribir (0,8 s), al pulsar "Hecho" en el teclado y al salir de la pestaña. Si algo no es válido se muestra el error y no se guarda. Igual en iOS y Android.
+
+## 2026-12-15 · Ajustes de iOS con formulario nativo
+- **Decisión:** en iOS, Ajustes es un `Form` de SwiftUI (`@expo/ui/swift-ui`): secciones agrupadas como en la app Ajustes del iPhone, idioma con lista de selección y botones de copia con iconos. En Android siguen las tarjetas Material (con Material You). Componente `settings-content.tsx` / `.android.tsx` (y `.web.tsx` para la exportación web).
+
+## 2026-12-15 · Duplicar y vista previa (iOS), FAB que se encoge (Android)
+- **iOS:** al mantener pulsado un repostaje o un lavado sale la vista previa de su ficha y el menú con Editar, **Duplicar** y Eliminar. Duplicar abre uno nuevo con los mismos datos para hoy (en repostajes, los km se dejan vacíos). Funciones `duplicateRefuelForm` y `duplicateWashForm`.
+- **Android:** Duplicar está como acción de accesibilidad (TalkBack); las listas de Material no usan menús contextuales. El FAB se encoge al botón redondo al bajar por la lista y vuelve a mostrar el texto al subir (`useCollapseOnScroll`).

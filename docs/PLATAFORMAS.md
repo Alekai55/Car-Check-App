@@ -13,18 +13,19 @@ Car-Check es una sola app con dos caras: la misma lógica y los mismos datos, y 
 |---|---|---|---|
 | Pestañas | `NativeTabs`: `UITabBar` de cristal que se minimiza al hacer scroll, iconos SF Symbols | `NativeTabs`: barra de navegación Material, iconos Material Symbols. En tablet: barra lateral (navigation rail) | iOS ✅ · Android ○ |
 | Cabecera | Título grande que se encoge, cabecera transparente de cristal | Top app bar (mediana o grande) con color al hacer scroll | iOS ✅ · Android ○ |
-| Acción "Añadir" | Botón `+` nativo (`UIBarButtonItem`) en la cabecera; botón grande solo con la lista vacía | FAB extendido abajo a la derecha (`add-action.android.tsx`) | iOS ✅ · Android ✅ |
+| Acción "Añadir" | Botón `+` nativo (`UIBarButtonItem`) en la cabecera; botón grande solo con la lista vacía | FAB extendido abajo a la derecha (`add-action.android.tsx`); se encoge a redondo al bajar por la lista y vuelve al subir | iOS ✅ · Android ✅ |
 | Tarjetas | `GlassView` (cristal teñido de verde) | Tarjeta "filled" de Material 3: superficie tonal sin borde | iOS ✅ · Android ✅ |
 | Formulario | Hoja modal con Cancelar/Guardar arriba | Pantalla completa o `ModalBottomSheet`, botón Guardar | iOS ✅ · Android ○ |
 | Fecha | `DatePicker` compacto de SwiftUI | `DateTimePicker` de Compose (diálogo de calendario Material) | iOS ✅ · Android ○ |
 | Opciones (tipo, lugar) | `Picker` segmentado de SwiftUI | `SegmentedButton` o `Chip` de Compose | iOS ✅ · Android ○ |
-| Eliminar | Menú contextual nativo (`Link.Menu`: Editar, Eliminar) y deslizar a la izquierda; alerta de confirmación | Deslizar a la izquierda y `Snackbar` con "Deshacer" 5 s, sin preguntar | iOS ✅ · Android ✅ |
+| Eliminar | Menú contextual nativo con vista previa (`Link.Menu` + `Link.Preview`: Editar, Duplicar, Eliminar) y deslizar a la izquierda; alerta de confirmación | Deslizar a la izquierda y `Snackbar` con "Deshacer" 5 s, sin preguntar | iOS ✅ · Android ✅ |
 | Colores | Paleta verde fija de `theme.ts` (claro/oscuro) | Verde por defecto; Material You (fondo de pantalla) opcional en Ajustes, Android 12+ | iOS ✅ · Android ✅ |
 | Pantalla grande | No aplica (iPhone, siempre en vertical) | Tablet: gira, contenido centrado a 760 dp, Mantenimiento en 3 columnas. Con 900 dp o más (horizontal): resumen a la izquierda y lista a la derecha (Repostajes, Lavados), y en Vehículo datos y documentos lado a lado | Android ✅ |
 | Abrir documento | Quick Look (`File.preview`) | La app que el usuario tenga para PDF o imágenes (`File.preview`) | iOS ✅ · Android ✅ |
 | Gasolinera en el mapa | Apple Maps con la ruta (`maps.apple.com`) | Enlace `geo:` a la app de mapas que se tenga (Google Maps u otra) | iOS ✅ · Android ✅ |
 | Widget | Widget pequeño y mediano con SwiftUI (`summary.ios.tsx`), fondo verde fijo | Widget 2×2 redimensionable con Compose (`summary.android.tsx`) | iOS y Android: hecho, se prueba con IPA/APK |
 | Accesos directos del icono | Quick Actions con SF Symbols | App shortcuts (sin icono propio todavía) | Hecho, se prueba con IPA/APK |
+| Ajustes | `Form` de SwiftUI con secciones agrupadas (idioma, copia) | Tarjetas Material (idioma, Material You, copia) | iOS ✅ · Android ✅ |
 | Exclusivas (más adelante) | Live Activity, Siri/Atajos | — | ○ |
 
 ## Orden de trabajo
